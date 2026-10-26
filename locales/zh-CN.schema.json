@@ -8,6 +8,13 @@
  * ------------------------------------------------------------
  */
 {
+  "account_sheet": {
+    "name": "客户账户卡片",
+    "enable": "使用象牙白与金色账户卡片",
+    "button_background": "按钮背景",
+    "button_text": "按钮文字",
+    "serif_heading": "使用经典衬线标题"
+  },
   "gemstone_search": {
     "banner_image": "Search banner image",
     "accent_color": "Search accent color"

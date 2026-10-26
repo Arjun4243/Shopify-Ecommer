@@ -8,6 +8,13 @@
  * ------------------------------------------------------------
  */
 {
+  "account_sheet": {
+    "name": "Asiakastilin kortti",
+    "enable": "Käytä norsunluunväristä ja kultaista tilikorttia",
+    "button_background": "Painikkeen tausta",
+    "button_text": "Painikkeen teksti",
+    "serif_heading": "Käytä klassisia päätteellisiä otsikoita"
+  },
   "gemstone_search": {
     "banner_image": "Search banner image",
     "accent_color": "Search accent color"

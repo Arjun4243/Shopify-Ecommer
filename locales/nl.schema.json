@@ -8,6 +8,13 @@
  * ------------------------------------------------------------
  */
 {
+  "account_sheet": {
+    "name": "Klantaccountkaart",
+    "enable": "Ivoorkleurige en gouden accountkaart gebruiken",
+    "button_background": "Knopachtergrond",
+    "button_text": "Knoptekst",
+    "serif_heading": "Klassieke schreefkoppen gebruiken"
+  },
   "gemstone_search": {
     "banner_image": "Search banner image",
     "accent_color": "Search accent color"

@@ -8,6 +8,13 @@
  * ------------------------------------------------------------
  */
 {
+  "account_sheet": {
+    "name": "Tarjeta de cuenta del cliente",
+    "enable": "Usar tarjeta de cuenta en marfil y dorado",
+    "button_background": "Fondo del botón",
+    "button_text": "Texto del botón",
+    "serif_heading": "Usar títulos con serifas clásicas"
+  },
   "gemstone_search": {
     "banner_image": "Search banner image",
     "accent_color": "Search accent color"

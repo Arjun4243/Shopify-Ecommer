@@ -8,6 +8,13 @@
  * ------------------------------------------------------------
  */
 {
+  "account_sheet": {
+    "name": "お客様アカウントカード",
+    "enable": "アイボリーとゴールドのアカウントカードを使用",
+    "button_background": "ボタンの背景",
+    "button_text": "ボタンのテキスト",
+    "serif_heading": "クラシックなセリフ体の見出しを使用"
+  },
   "gemstone_search": {
     "banner_image": "Search banner image",
     "accent_color": "Search accent color"

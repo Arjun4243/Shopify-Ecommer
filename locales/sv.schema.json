@@ -8,6 +8,13 @@
  * ------------------------------------------------------------
  */
 {
+  "account_sheet": {
+    "name": "Kundkontokort",
+    "enable": "Använd elfenbensfärgat och gyllene kontokort",
+    "button_background": "Knappbakgrund",
+    "button_text": "Knapptext",
+    "serif_heading": "Använd klassiska serifrubriker"
+  },
   "gemstone_search": {
     "banner_image": "Search banner image",
     "accent_color": "Search accent color"

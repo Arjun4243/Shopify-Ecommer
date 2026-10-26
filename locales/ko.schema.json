@@ -8,6 +8,13 @@
  * ------------------------------------------------------------
  */
 {
+  "account_sheet": {
+    "name": "고객 계정 카드",
+    "enable": "아이보리 및 골드 계정 카드 사용",
+    "button_background": "버튼 배경",
+    "button_text": "버튼 텍스트",
+    "serif_heading": "클래식 세리프 제목 사용"
+  },
   "gemstone_search": {
     "banner_image": "Search banner image",
     "accent_color": "Search accent color"

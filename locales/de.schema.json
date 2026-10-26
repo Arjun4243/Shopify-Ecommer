@@ -8,6 +8,13 @@
  * ------------------------------------------------------------
  */
 {
+  "account_sheet": {
+    "name": "Kundenkontokarte",
+    "enable": "Elfenbeinfarbene und goldene Kontokarte verwenden",
+    "button_background": "Schaltflächenhintergrund",
+    "button_text": "Schaltflächentext",
+    "serif_heading": "Klassische Serifenschrift für Überschriften verwenden"
+  },
   "gemstone_search": {
     "banner_image": "Search banner image",
     "accent_color": "Search accent color"

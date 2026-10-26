@@ -8,6 +8,13 @@
  * ------------------------------------------------------------
  */
 {
+  "account_sheet": {
+    "name": "بطاقة حساب العميل",
+    "enable": "استخدام بطاقة الحساب العاجية والذهبية",
+    "button_background": "خلفية الزر",
+    "button_text": "نص الزر",
+    "serif_heading": "استخدام عناوين بخط كلاسيكي"
+  },
   "gemstone_search": {
     "banner_image": "Search banner image",
     "accent_color": "Search accent color"

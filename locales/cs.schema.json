@@ -8,6 +8,13 @@
  * ------------------------------------------------------------
  */
 {
+  "account_sheet": {
+    "name": "Karta zákaznického účtu",
+    "enable": "Použít krémovou a zlatou kartu účtu",
+    "button_background": "Pozadí tlačítka",
+    "button_text": "Text tlačítka",
+    "serif_heading": "Použít klasické patkové nadpisy"
+  },
   "gemstone_search": {
     "banner_image": "Search banner image",
     "accent_color": "Search accent color"
