@@ -101,7 +101,7 @@
         <summary>Discount</summary>
         <div class="sales-filter__options" data-sales-options="discount"></div>
       </details>
-      <details class="sales-filter">
+      <details class="sales-filter" open>
         <summary>Price</summary>
         <div class="sales-price-range" data-sales-price-range>
           <label class="sales-price-range__label" for="SalesPriceRange-{{ section.id }}">
@@ -114,15 +114,15 @@
           </div>
         </div>
       </details>
-      <details class="sales-filter">
+      <details class="sales-filter" open>
         <summary>Gemstone Type</summary>
         <div class="sales-filter__options" data-sales-options="gemstoneType"></div>
       </details>
-      <details class="sales-filter">
+      <details class="sales-filter" open>
         <summary>Shape</summary>
         <div class="sales-filter__options" data-sales-options="shape"></div>
       </details>
-      <details class="sales-filter">
+      <details class="sales-filter" open>
         <summary>Color</summary>
         <div class="sales-filter__options" data-sales-options="color"></div>
       </details>
@@ -151,12 +151,13 @@
               <option value="price-asc">Price: low to high</option>
               <option value="price-desc">Price: high to low</option>
               <option value="title-asc">Name: A to Z</option>
+              <option value="title-desc">Name: Z to A</option>
             </select>
           </label>
         </div>
       </div>
 
-      <div class="sales-page__grid" data-sales-grid>
+      <div class="sales-page__grid responsive-product-grid" data-sales-grid>
         {% if source_collection != blank and source_collection.products_count > 0 %}
           {% paginate source_collection.products by products_limit %}
             {% for product in source_collection.products %}
@@ -246,6 +247,15 @@
       const filterCloseButtons = page.querySelectorAll('[data-sales-filter-close]');
       const mobileMedia = window.matchMedia('(max-width: 900px)');
       let filterToggleReturn = null;
+
+      // Keep every Sales filter expanded on initial render, including after a refresh
+      // where the browser may restore a previously collapsed details state.
+      page.querySelectorAll('.sales-filter').forEach((filter) => {
+        filter.open = true;
+        filter.addEventListener('toggle', () => {
+          if (!filter.open) filter.open = true;
+        });
+      });
 
       const state = {
         productType: new Set(),
@@ -379,6 +389,7 @@
           if (state.sort === 'price-asc') return Number(a.dataset.price) - Number(b.dataset.price);
           if (state.sort === 'price-desc') return Number(b.dataset.price) - Number(a.dataset.price);
           if (state.sort === 'title-asc') return a.dataset.title.localeCompare(b.dataset.title);
+          if (state.sort === 'title-desc') return b.dataset.title.localeCompare(a.dataset.title);
           return Number(b.dataset.discount) - Number(a.dataset.discount);
         });
 
@@ -450,6 +461,8 @@
     document.addEventListener('shopify:section:load', (event) => initAllSalesPages(event.target));
   })();
 {% endjavascript %}
+
+{% render 'resource-list-styles' %}
 
 {% stylesheet %}
   .sales-page {
@@ -819,7 +832,6 @@
 
   .sales-page__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, 174px);
     gap: 28px 26px;
     justify-content: start;
     margin-top: 16px;
@@ -829,12 +841,6 @@
     margin: 30px 0 0;
     color: #6b7280;
     font-weight: 700;
-  }
-
-  @media screen and (max-width: 1180px) {
-    .sales-page__grid {
-      grid-template-columns: repeat(auto-fill, 174px);
-    }
   }
 
   @media screen and (max-width: 900px) {
@@ -940,10 +946,7 @@
       flex-wrap: wrap;
     }
 
-    .sales-page__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px 14px;
-    }
+
   }
 
   @media screen and (max-width: 560px) {
