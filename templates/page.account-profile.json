@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "account_profile": {
+      "type": "account-profile",
+      "settings": {
+        "tagline": "Fine jewellery & gemstones",
+        "sidebar_image": "shopify://shop_images/About-banner.webp"
+      }
+    }
+  },
+  "order": ["account_profile"]
+}
