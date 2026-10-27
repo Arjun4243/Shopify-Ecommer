@@ -1807,6 +1807,45 @@
     ]
   },
   {
+    "name": "t:mobile_search_dock.name",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "mobile_search_dock_enabled",
+        "label": "t:mobile_search_dock.enable",
+        "default": true
+      },
+      {
+        "type": "color",
+        "id": "mobile_search_dock_background",
+        "label": "t:settings.background_color",
+        "default": "#ffffff",
+        "visible_if": "{{ settings.mobile_search_dock_enabled }}"
+      },
+      {
+        "type": "color",
+        "id": "mobile_search_dock_border",
+        "label": "t:settings.border_color",
+        "default": "#bf9453",
+        "visible_if": "{{ settings.mobile_search_dock_enabled }}"
+      },
+      {
+        "type": "color",
+        "id": "mobile_search_dock_button_background",
+        "label": "t:mobile_search_dock.button_background",
+        "default": "#063d2e",
+        "visible_if": "{{ settings.mobile_search_dock_enabled }}"
+      },
+      {
+        "type": "color",
+        "id": "mobile_search_dock_button_text",
+        "label": "t:mobile_search_dock.button_text",
+        "default": "#ffffff",
+        "visible_if": "{{ settings.mobile_search_dock_enabled }}"
+      }
+    ]
+  },
+  {
     "name": "t:names.popovers_and_modals",
     "settings": [
       {

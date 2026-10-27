@@ -8,6 +8,12 @@
  * ------------------------------------------------------------
  */
 {
+  "mobile_search_dock": {
+    "name": "Mobile action bar",
+    "enable": "Show fixed mobile action bar",
+    "button_background": "Action button background",
+    "button_text": "Action icon color"
+  },
   "account_sheet": {
     "name": "Customer account card",
     "enable": "Use ivory and gold account card",

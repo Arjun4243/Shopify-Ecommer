@@ -162,12 +162,6 @@
           </span>
         {% endif %}
       </shopify-account>
-      <template data-account-cart-shortcut-template>
-        <a href="{{ routes.cart_url }}" target="_top" data-account-cart-shortcut>
-          {{ 'icon-cart.svg' | inline_asset_content | replace: '<svg ', '<svg class="icon" width="16" height="16" focusable="false" ' }}
-          <span>{{ 'content.cart_title' | t }}</span>
-        </a>
-      </template>
     </div>
   {% endif %}
 
@@ -305,21 +299,6 @@
     inset-block-start: var(--shopify-account-dialog-position-top);
     inset-block-end: auto;
     margin-block: 0;
-  }
-
-  shopify-account::part(theme-account-cart-row) {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--gap-xs);
-  }
-
-  shopify-account::part(theme-account-shortcut) {
-    min-width: 0;
-    min-height: var(--minimum-touch-target);
-    padding-inline: var(--padding-2xs);
-    gap: var(--gap-2xs);
-    overflow-wrap: anywhere;
-    white-space: normal;
   }
 
   .account-sheet--jewel {
