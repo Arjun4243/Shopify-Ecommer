@@ -162,6 +162,12 @@
           </span>
         {% endif %}
       </shopify-account>
+      <template data-account-cart-shortcut-template>
+        <a href="{{ routes.cart_url }}" target="_top" data-account-cart-shortcut>
+          {{ 'icon-cart.svg' | inline_asset_content | replace: '<svg ', '<svg class="icon" width="16" height="16" focusable="false" ' }}
+          <span>{{ 'content.cart_title' | t }}</span>
+        </a>
+      </template>
     </div>
   {% endif %}
 
@@ -175,6 +181,7 @@
       aria-label="{{ 'accessibility.cart' | t }}"
       aria-describedby="cart-bubble-text"
       data-testid="cart-drawer-trigger"
+      data-header-cart-trigger
     >
       {{ cart_icon }}
     </button>
@@ -182,6 +189,7 @@
     <a
       href="{{ routes.cart_url }}"
       class="header-actions__action action__cart{% if display_style == 'text' %} header-actions__text-style{% endif %}"
+      data-header-cart-trigger
       aria-label="{{ 'accessibility.cart' | t }}"
       aria-describedby="cart-bubble-text"
     >
@@ -280,7 +288,7 @@
     --shopify-account-color-text: var(--color-foreground);
     --shopify-account-color-accent: var(--color-primary-button-background);
     --shopify-account-color-accent-text: var(--color-primary-button-text);
-    --shopify-account-dialog-position-top: var(--account-offset-top);
+    --shopify-account-dialog-position-top: calc(var(--account-offset-top, 60px) + var(--gap-xs));
 
     &:not(:defined) {
       min-width: 44px;
@@ -291,6 +299,27 @@
       /* Match the line height of the other buttons */
       line-height: normal;
     }
+  }
+
+  shopify-account::part(dialog) {
+    inset-block-start: var(--shopify-account-dialog-position-top);
+    inset-block-end: auto;
+    margin-block: 0;
+  }
+
+  shopify-account::part(theme-account-cart-row) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap-xs);
+  }
+
+  shopify-account::part(theme-account-shortcut) {
+    min-width: 0;
+    min-height: var(--minimum-touch-target);
+    padding-inline: var(--padding-2xs);
+    gap: var(--gap-2xs);
+    overflow-wrap: anywhere;
+    white-space: normal;
   }
 
   .account-sheet--jewel {
@@ -336,6 +365,22 @@
   }
 
   @media screen and (max-width: 749px) {
+    /* Override the platform's mobile bottom sheet and its slide-in transform. */
+    shopify-account::part(dialog) {
+      position: fixed !important;
+      inset: auto !important;
+      inset-block-start: calc(var(--account-trigger-bottom, var(--header-height, 60px)) + var(--gap-xs, 8px)) !important;
+      inset-inline-end: 12px !important;
+      margin: 0 !important;
+      width: min(360px, calc(100vw - 24px));
+      min-height: 0 !important;
+      max-height: calc(100dvh - var(--account-trigger-bottom, var(--header-height, 60px)) - var(--gap-xs, 8px) - 12px);
+      overflow-y: auto;
+      transform: none !important;
+      translate: none !important;
+      animation: none !important;
+    }
+
     .account-sheet--jewel {
       --shopify-account-radius-dialog: 22px;
     }
