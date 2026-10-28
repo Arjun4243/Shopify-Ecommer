@@ -595,7 +595,8 @@
     "input_style": "Invoerstijl",
     "selected_button_style": "Geselecteerde knopstijl",
     "open_by_default": "Standaard geopend",
-    "title_preset": "Titelvoorinstelling"
+    "title_preset": "Titelvoorinstelling",
+    "tablet_aspect_ratio": "Beeldverhouding op tablet"
   },
   "options": {
     "apple": "Apple",

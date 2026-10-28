@@ -430,6 +430,32 @@
     gap: 10px;
   }
 
+  @media screen and (min-width: 768px) and (max-width: 1199px) {
+    .gemstone-spec-panel {
+      margin-block-start: var(--margin-lg);
+    }
+
+    .gemstone-spec-panel__tabs {
+      grid-template-columns: repeat(6, max-content);
+      scroll-padding-inline: 14px;
+    }
+
+    .gemstone-spec-panel__table div,
+    .gemstone-spec-panel__price-row div {
+      grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+    }
+
+    .gemstone-spec-panel__table,
+    .gemstone-spec-panel__price-row {
+      margin-inline: 12px;
+    }
+
+    .gemstone-spec-panel__tab:focus-visible {
+      outline: var(--focus-outline-width) solid currentColor;
+      outline-offset: calc(-1 * var(--focus-outline-offset));
+    }
+  }
+
   @media screen and (max-width: 989px) {
     .gemstone-spec-panel__grid {
       grid-template-columns: 1fr;

@@ -595,7 +595,8 @@
     "input_style": "Estilo de campo",
     "selected_button_style": "Estilo de botón seleccionado",
     "open_by_default": "Abrir de forma predeterminada",
-    "title_preset": "Preajuste del título"
+    "title_preset": "Preajuste del título",
+    "tablet_aspect_ratio": "Relación de aspecto en tablet"
   },
   "options": {
     "apple": "Apple",

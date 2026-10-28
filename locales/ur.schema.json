@@ -1106,7 +1106,8 @@
     "top_row_background": "اوپری قطار کا پس منظر",
     "top_row_text": "اوپری قطار کا متن",
     "bottom_row_background": "نچلی قطار کا پس منظر",
-    "bottom_row_text": "نچلی قطار کا متن"
+    "bottom_row_text": "نچلی قطار کا متن",
+    "tablet_aspect_ratio": "ٹیبلٹ پر تصویر کا تناسب"
   },
   "text_defaults": {
     "accordion_heading": "ایکارڈین کی سرخی",

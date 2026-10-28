@@ -595,7 +595,8 @@
     "input_style": "Inmatningsstil",
     "selected_button_style": "Vald knappstil",
     "open_by_default": "Öppen som standard",
-    "title_preset": "Förinställning för rubrik"
+    "title_preset": "Förinställning för rubrik",
+    "tablet_aspect_ratio": "Bildförhållande på surfplatta"
   },
   "options": {
     "apple": "Apple",

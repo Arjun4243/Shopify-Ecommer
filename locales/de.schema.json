@@ -595,7 +595,8 @@
     "input_style": "Eingabestil",
     "selected_button_style": "Ausgewählter Button-Stil",
     "open_by_default": "Standardmäßig geöffnet",
-    "title_preset": "Titelvoreinstellung"
+    "title_preset": "Titelvoreinstellung",
+    "tablet_aspect_ratio": "Seitenverhältnis auf Tablets"
   },
   "options": {
     "apple": "Apfel",

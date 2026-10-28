@@ -316,6 +316,32 @@
   }
 
   /* Wider sidebar for large screens */
+  @media screen and (min-width: 768px) and (max-width: 1199px) {
+    .product-information {
+      padding-inline: 0;
+    }
+
+    .product-information__grid:not(.product-information__grid--half, .product-information--media-none) {
+      column-gap: min(var(--gap), 24px);
+
+      &.product-information--media-left {
+        grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+      }
+
+      &.product-information--media-right {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.42fr);
+      }
+
+      &.product-information--media-left,
+      &.product-information--media-right {
+        > .product-information__media,
+        > .product-details {
+          padding-inline: 0;
+        }
+      }
+    }
+  }
+
   @media screen and (min-width: 1200px) {
     .product-information__grid:not(
         .product-information__grid--half,

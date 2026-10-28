@@ -1106,7 +1106,8 @@
     "top_row_background": "خلفية الصف العلوي",
     "top_row_text": "نص الصف العلوي",
     "bottom_row_background": "خلفية الصف السفلي",
-    "bottom_row_text": "نص الصف السفلي"
+    "bottom_row_text": "نص الصف السفلي",
+    "tablet_aspect_ratio": "نسبة أبعاد الصورة على الجهاز اللوحي"
   },
   "text_defaults": {
     "accordion_heading": "عنوان القائمة المنسدلة",
