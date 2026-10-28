@@ -1,0 +1,79 @@
+{% doc %}
+  Renders Judge.me's synced average rating and review count on a product card.
+  Without a product, includes the styles for cards loaded after an empty grid.
+  @param {product} [product_resource] - Product whose published reviews are shown.
+  @example
+  {% render 'product-card-rating', product_resource: product %}
+{% enddoc %}
+
+{% liquid
+  assign review_count = product_resource.metafields.reviews.rating_count.value | default: 0 | plus: 0
+  assign review_rating = product_resource.metafields.reviews.rating.value
+  assign rating = review_rating.rating
+  assign scale_max = review_rating.scale_max | default: 5 | plus: 0.0
+  if rating != blank and scale_max > 0
+    assign normalized_rating = rating | times: 5.0 | divided_by: scale_max | at_least: 0 | at_most: 5
+  endif
+%}
+
+{% if review_count > 0 and rating != blank and scale_max > 0 %}
+  <div
+    class="product-card-rating"
+    role="img"
+    aria-label="{{ 'accessibility.rating' | t: rating: normalized_rating }}; {{ review_count }} {{ 'content.reviews' | t }}"
+  >
+    <span class="product-card-rating__stars" aria-hidden="true">
+      {% for star in (1..5) %}
+        {% assign star_fill = normalized_rating | minus: star | plus: 1 | at_least: 0 | at_most: 1 | times: 100 %}
+        <svg viewBox="0 0 24 24" width="14" height="14" style="--card-star-fill: {{ star_fill }}%;" focusable="false">
+          <path class="product-card-rating__empty" d="m12 2.5 2.9 5.9 6.5 1-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5-4.7-4.6 6.5-1Z"/>
+          <path class="product-card-rating__filled" d="m12 2.5 2.9 5.9 6.5 1-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5-4.7-4.6 6.5-1Z"/>
+        </svg>
+      {% endfor %}
+    </span>
+    <span aria-hidden="true">({{ review_count }})</span>
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .product-card-rating {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    color: var(--color-foreground);
+    font-size: 0.75rem;
+    font-weight: var(--font-body--weight);
+    line-height: 1.4;
+  }
+
+  .product-card-rating__stars {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: 1px;
+    color: #d99816;
+  }
+
+  .product-card-rating__stars svg {
+    display: block;
+    width: 14px;
+    height: 14px;
+  }
+
+  .product-card-rating__empty {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+
+  .product-card-rating__filled {
+    fill: currentColor;
+    clip-path: inset(0 calc(100% - var(--card-star-fill)) 0 0);
+  }
+
+  .product-card-rating__stars:dir(rtl) .product-card-rating__filled {
+    clip-path: inset(0 0 0 calc(100% - var(--card-star-fill)));
+  }
+{% endstylesheet %}

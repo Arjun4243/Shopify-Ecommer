@@ -354,10 +354,23 @@
                 "show_shop_reviews": false,
                 "empty_state": "empty_widget"
               }
+            },
+            "average_review_rating": {
+              "type": "review",
+              "name": "Average review rating",
+              "settings": {
+                "stars_style": "outline",
+                "show_number": false,
+                "text_color": "#d99816",
+                "type_preset": "h4",
+                "width": "fit-content",
+                "alignment": "left"
+              }
             }
           },
           "block_order": [
-            "judge_me_reviews_review_widget_7azaGY"
+            "judge_me_reviews_review_widget_7azaGY",
+            "average_review_rating"
           ]
         }
       },
