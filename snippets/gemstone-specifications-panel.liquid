@@ -1,6 +1,7 @@
 {% doc %}
   Renders the gemstone specifications panel beneath the product media gallery.
   @param {product} product_resource - Product object used for gemstone details.
+  @param {string} [reviews_content] - Review app blocks rendered by the containing product section.
   @example
   {% render 'gemstone-specifications-panel', product_resource: product %}
 {% enddoc %}
@@ -23,6 +24,9 @@
   assign product_description = product_resource.description
 
   assign has_panel_details = false
+  if reviews_content != blank
+    assign has_panel_details = true
+  endif
   if product_description != blank or gemstone_type != blank or gemstone_group != blank or actual_carat_weight != blank or dimensions != blank or shape != blank or gemstone_cut != blank or color != blank or country_of_origin != blank or treatment != blank or certification_status != blank or price_per_carat != blank
     assign has_panel_details = true
   endif
@@ -175,7 +179,11 @@
       <div class="gemstone-spec-panel__panel" role="tabpanel" id="GemstonePanelReviews" aria-labelledby="GemstoneTabReviews" data-gemstone-panel="reviews" hidden>
         <article class="gemstone-spec-panel__card gemstone-spec-panel__card--copy">
           <h2 class="gemstone-spec-panel__heading">{{ 'products.gemstone.reviews_tab' | t }}</h2>
-          <p class="gemstone-spec-panel__note gemstone-spec-panel__note--standalone">{{ 'products.gemstone.reviews_note' | t }}</p>
+          {% if reviews_content != blank %}
+            <div class="gemstone-spec-panel__reviews">{{ reviews_content }}</div>
+          {% else %}
+            <p class="gemstone-spec-panel__note gemstone-spec-panel__note--standalone">{{ 'products.gemstone.reviews_note' | t }}</p>
+          {% endif %}
         </article>
       </div>
 
@@ -255,6 +263,16 @@
 
   .gemstone-spec-panel__panel[hidden] {
     display: none;
+  }
+
+  .gemstone-spec-panel__reviews {
+    min-width: 0;
+    padding: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .gemstone-spec-panel__reviews > .group-block > .group-block-content {
+    padding: 0;
   }
 
   .gemstone-spec-panel__grid {
