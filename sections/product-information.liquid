@@ -24,10 +24,6 @@
   {% content_for 'blocks' %}
 {% endcapture %}
 
-{% capture reviews_content %}
-  {% content_for 'block', type: 'group', id: 'product-reviews', closest.product: closest.product %}
-{% endcapture %}
-
 <nav class="product-breadcrumb" aria-label="Breadcrumb">
   <a href="{{ routes.root_url }}">Home</a>
   <span aria-hidden="true">&gt;</span>
@@ -199,8 +195,7 @@
   settings: section.settings,
   media_gallery: media_gallery,
   product_details: product_details,
-  additional_blocks: additional_blocks,
-  reviews_content: reviews_content
+  additional_blocks: additional_blocks
 %}
 
 {% stylesheet %}

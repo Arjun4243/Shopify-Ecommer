@@ -120,9 +120,6 @@
     "
   >
     {{ children }}
-    {% unless children contains 'rating-wrapper' %}
-      {% render 'product-card-rating', product_resource: product %}
-    {% endunless %}
   </div>
 </product-card>
 

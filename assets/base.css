@@ -638,8 +638,8 @@ footer :is(p, li, blockquote, figcaption, label, input, textarea, select, button
   font-family: Jost, sans-serif;
 }
 
-.content-for-layout *:not(.jdgm-star, .jm-star-rating__font-icon),
-footer *:not(.jdgm-star, .jm-star-rating__font-icon) {
+.content-for-layout *,
+footer * {
   font-family: Jost, sans-serif !important;
 }
 

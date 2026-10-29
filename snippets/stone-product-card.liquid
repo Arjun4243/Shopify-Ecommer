@@ -132,7 +132,6 @@ Uses product.metafields.custom.sale_discount_percentage or compare-at pricing fo
       {% if show_sale_badge %}
         <span class="stone-product-card__price-compare">{{ compare_at_price | money }}</span>
       {% endif %}
-      {% render 'product-card-rating', product_resource: product %}
     </div>
   </div>
 </product-card>
@@ -339,10 +338,6 @@ Uses product.metafields.custom.sale_discount_percentage or compare-at pricing fo
     color: #81858d;
     font-weight: 700;
     text-decoration: line-through;
-  }
-
-  .stone-product-card__price > .product-card-rating {
-    flex-basis: 100%;
   }
 
   .stone-product-card__price-current--sale {
