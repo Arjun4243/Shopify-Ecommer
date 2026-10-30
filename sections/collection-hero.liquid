@@ -2,7 +2,7 @@
   Section contract.
   Renders the dynamic collection hero for gemstone collection templates.
   @example
-  <!-- Uses collection title, description, custom.banner_image, and collection image fallback. -->
+  <!-- Uses collection content and an editable banner override for the all-products collection. -->
 {% endcomment %}
 
 {% liquid
@@ -10,6 +10,10 @@
 
   if banner_image == blank
     assign banner_image = collection.image
+  endif
+
+  if collection.handle == 'all' and section.settings.all_products_banner_image != blank
+    assign banner_image = section.settings.all_products_banner_image
   endif
 
   assign gemstones_url = '/pages/gemstones'
@@ -343,7 +347,13 @@
   "enabled_on": {
     "templates": ["collection"]
   },
-  "settings": [],
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "all_products_banner_image",
+      "label": "t:collection_hero.all_products_banner_image"
+    }
+  ],
   "presets": [
     {
       "name": "t:names.collection_hero"

@@ -10,7 +10,9 @@
   "sections": {
     "collection_hero": {
       "type": "collection-hero",
-      "settings": {}
+      "settings": {
+        "all_products_banner_image": "shopify://shop_images/Collection-banner.webp"
+      }
     },
     "main": {
       "type": "main-collection",
