@@ -39,6 +39,9 @@ Uses product.metafields.custom.sale_discount_percentage or compare-at pricing fo
   endif
 
   assign detail_count = 0
+  assign review_rating = product.metafields.reviews.rating.value.rating | default: 0
+  assign review_count = product.metafields.reviews.rating_count.value | default: 0
+  assign review_rating_percent = review_rating | times: 20
 %}
 
 <product-card
@@ -125,6 +128,23 @@ Uses product.metafields.custom.sale_discount_percentage or compare-at pricing fo
           <span>{{ carat_text | escape }}</span>
         {% endif %}
       </p>
+    {% endif %}
+
+    {% if review_count > 0 %}
+      <div class="stone-product-card__review-badge">
+        <span
+          class="stone-product-card__review-stars"
+          role="img"
+          aria-label="{{ 'accessibility.rating' | t: rating: review_rating | escape }}"
+          style="--stone-product-card-review-rating: {{ review_rating_percent }}%;"
+        >
+          <span class="stone-product-card__review-stars-base" aria-hidden="true">★★★★★</span>
+          <span class="stone-product-card__review-stars-fill" aria-hidden="true">★★★★★</span>
+        </span>
+        <span class="stone-product-card__review-count">
+          {{ review_count }} {{ 'content.reviews' | t }}
+        </span>
+      </div>
     {% endif %}
 
     <div class="stone-product-card__price">
@@ -319,6 +339,45 @@ Uses product.metafields.custom.sale_discount_percentage or compare-at pricing fo
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .stone-product-card__review-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-width: 0;
+    color: var(--color-foreground);
+    font-size: 0.75rem;
+    line-height: 1.25;
+  }
+
+  .stone-product-card__review-stars {
+    position: relative;
+    display: inline-block;
+    flex: none;
+    color: #d4d8df;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+
+  .stone-product-card__review-stars-base,
+  .stone-product-card__review-stars-fill {
+    display: block;
+  }
+
+  .stone-product-card__review-stars-fill {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    width: var(--stone-product-card-review-rating);
+    overflow: hidden;
+    color: #d99816;
+    white-space: nowrap;
+  }
+
+  .stone-product-card__review-count {
     white-space: nowrap;
   }
 
