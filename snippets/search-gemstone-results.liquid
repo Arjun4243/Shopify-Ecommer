@@ -15,6 +15,7 @@
 %}
 <script src="{{ 'search-gemstone-results.js' | asset_url }}" type="module"></script>
 {% render 'resource-list-styles' %}
+{% render 'catalog-price-styles' %}
 {% paginate search.results by 250 %}
   {% assign products = search.results | where: 'object_type', 'product' %}
   <search-gemstone-results-component
@@ -38,12 +39,15 @@
         {% if forloop.first %}
       <details class="search-catalog__facet" open>
         <summary>{{ 'gemstone_search.price' | t }}</summary>
-        <div class="search-catalog__price-inputs">
+        <div class="search-catalog__price-inputs" hidden>
           <label>{{ 'gemstone_search.min_price' | t }}<input ref="minPrice" type="number" min="0" step="0.01" on:input="/apply"></label>
           <label>{{ 'gemstone_search.max_price' | t }}<input ref="maxPrice" type="number" min="0" step="0.01" on:input="/apply"></label>
         </div>
-        <label class="search-catalog__range-label">{{ 'gemstone_search.max_price' | t }}<input ref="priceRange" type="range" step="0.01" on:input="/handlePriceRange"></label>
-        <p class="search-catalog__price-caption" ref="priceCaption"></p>
+        <div class="catalog-price">
+          <label class="catalog-price__label" for="SearchPriceRange-{{ section.id }}">{{ 'catalog_price.up_to' | t }} <span ref="priceCaption"></span></label>
+          <input id="SearchPriceRange-{{ section.id }}" class="catalog-price__slider" ref="priceRange" type="range" step="0.01" on:input="/handlePriceRange" aria-label="{{ 'gemstone_search.max_price' | t }}">
+          <div class="catalog-price__values"><span ref="priceMinLabel"></span><span ref="priceMaxLabel"></span></div>
+        </div>
       </details>
         {% endif %}
       {% endfor %}

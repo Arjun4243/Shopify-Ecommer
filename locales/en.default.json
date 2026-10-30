@@ -8,6 +8,9 @@
  * ------------------------------------------------------------
  */
 {
+  "catalog_price": {
+    "up_to": "Up to"
+  },
   "customer_profile": {
     "description": "Your personal details and saved addresses, all in one place.",
     "personal_details": "Personal details",

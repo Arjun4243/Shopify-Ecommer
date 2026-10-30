@@ -330,7 +330,7 @@ if (!customElements.get('facet-inputs-component')) {
  * @property {HTMLElement} [rangeWrapper] - The range slider wrapper
  * @property {HTMLElement} [minRangeValue] - The minimum price value label
  * @property {HTMLElement} [maxRangeValue] - The maximum price value label
- * @property {HTMLElement} [maxRangeBubble] - The maximum price value bubble
+ * @property {HTMLElement} [selectedRangeValue] - The selected maximum price label
  */
 
 /**
@@ -444,6 +444,7 @@ class PriceFacetComponent extends Component {
   #formatRangeValue(value) {
     const symbol = this.dataset.currencySymbol ?? '';
     const formatted = new Intl.NumberFormat(undefined, {
+      minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     }).format(value);
 
@@ -492,21 +493,19 @@ class PriceFacetComponent extends Component {
   }
 
   #syncRangeUi() {
-    const { minRange, maxRange, rangeWrapper, minRangeValue, maxRangeValue, maxRangeBubble } = this.refs;
+    const { minRange, maxRange, rangeWrapper, minRangeValue, maxRangeValue, selectedRangeValue } = this.refs;
     if (!minRange || !maxRange) return;
 
     const rangeMax = this.#parseRangeValue(maxRange.max, 0);
     const min = this.#parseRangeValue(minRange.value, 0);
     const max = this.#parseRangeValue(maxRange.value, rangeMax);
-    const minPercent = rangeMax > 0 ? Math.min(Math.max((min / rangeMax) * 100, 0), 100) : 0;
-    const maxPercent = rangeMax > 0 ? Math.min(Math.max((max / rangeMax) * 100, 0), 100) : 100;
-
-    rangeWrapper?.style.setProperty('--price-range-min-percent', `${minPercent}%`);
-    rangeWrapper?.style.setProperty('--price-range-max-percent', `${maxPercent}%`);
-    maxRangeBubble?.style.setProperty('--price-range-bubble-percent', `${maxPercent}%`);
+    const progress = rangeMax > min ? ((max - min) / (rangeMax - min)) * 100 : 100;
+    rangeWrapper?.style.setProperty('--catalog-price-progress', `${progress}%`);
+    maxRange.min = String(min);
 
     if (minRangeValue) minRangeValue.textContent = this.#formatRangeValue(min);
-    if (maxRangeValue) maxRangeValue.textContent = this.#formatRangeValue(max);
+    if (maxRangeValue) maxRangeValue.textContent = this.#formatRangeValue(rangeMax);
+    if (selectedRangeValue) selectedRangeValue.textContent = this.#formatRangeValue(max);
   }
 
   /**

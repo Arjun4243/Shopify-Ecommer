@@ -11,6 +11,7 @@ Renders a filterable gemstone product listing for a product gemstone group.
 @example
 {% render 'stone-product-listing', group_handle: 'precious', heading: 'Gemstones', subtitle: 'Discover natural gemstones', section_id: section.id %}
 {% enddoc %}
+{% render 'catalog-price-styles' %}
 
 {% liquid
   assign source_collection = source_collection | default: collections.all
@@ -76,19 +77,14 @@ Renders a filterable gemstone product listing for a product gemstone group.
 
       <details class="stone-filter" open>
         <summary>Price</summary>
-        <div class="stone-price-range" data-price-range>
-          <label class="stone-price-range__label" for="StonePriceRange-{{ group_handle | handleize }}">
-            Up to
-            {% if request.page_type == 'collection' and collection.handle == 'all' %}
-              <span data-price-range-highest-label></span>
-            {% else %}
-              <span data-price-range-selected-label></span>
-            {% endif %}
+        <div class="catalog-price" data-price-range>
+          <label class="catalog-price__label" for="StonePriceRange-{{ section_id }}-{{ group_handle | handleize }}">
+            {{ 'catalog_price.up_to' | t }} <span data-price-range-selected-label></span>
           </label>
-          <div class="stone-price-range__track" data-price-range-track>
-            <input id="StonePriceRange-{{ group_handle | handleize }}" type="range" data-price-range-max aria-label="Maximum price">
+          <div class="catalog-price__track" data-price-range-track>
+            <input id="StonePriceRange-{{ section_id }}-{{ group_handle | handleize }}" class="catalog-price__slider" type="range" data-price-range-max aria-label="{{ 'accessibility.price_filter_high' | t }}">
           </div>
-          <div class="stone-price-range__values">
+          <div class="catalog-price__values">
             <span data-price-range-min-label></span>
             <span data-price-range-max-label></span>
           </div>
@@ -251,7 +247,6 @@ Renders a filterable gemstone product listing for a product gemstone group.
     const priceRangeMinLabel = listing.querySelector('[data-price-range-min-label]');
     const priceRangeMaxLabel = listing.querySelector('[data-price-range-max-label]');
     const priceRangeSelectedLabel = listing.querySelector('[data-price-range-selected-label]');
-    const priceRangeHighestLabel = listing.querySelector('[data-price-range-highest-label]');
     const sort = listing.querySelector('[data-stone-sort]');
     const clearButtons = listing.querySelectorAll('[data-stone-clear]');
     const typeRail = listing.querySelector('[data-type-rail]');
@@ -307,12 +302,10 @@ Renders a filterable gemstone product listing for a product gemstone group.
     };
 
     const prices = items.map((item) => Number(item.dataset.price || 0) / 100).filter((price) => Number.isFinite(price) && price >= 0);
-    const minPrice = prices.length ? Math.floor(Math.min(...prices)) : 0;
+    const minPrice = prices.length ? Math.min(...prices) : 0;
     const highestPrice = prices.length ? Math.max(...prices) : 0;
-    const maxPrice = Math.ceil(highestPrice);
-    const formatPrice = (price) => `Rs. ${moneyFormat.format(Math.round(Number(price) || 0))}`;
-
-    if (priceRangeHighestLabel) priceRangeHighestLabel.textContent = `Rs. ${moneyFormat.format(highestPrice)}`;
+    const maxPrice = highestPrice;
+    const formatPrice = (price) => `Rs. ${moneyFormat.format(Number(price) || 0)}`;
 
     const syncPriceRangeUi = (max) => {
       if (!priceMaxRange || !priceRangeTrack) return;
@@ -320,16 +313,16 @@ Renders a filterable gemstone product listing for a product gemstone group.
       const maxPercent = Math.max(0, Math.min(((max - minPrice) / total) * 100, 100));
 
       priceMaxRange.value = String(max);
-      priceRangeTrack.style.setProperty('--stone-price-max', `${maxPercent}%`);
+      priceMaxRange.style.setProperty('--catalog-price-progress', `${maxPercent}%`);
       if (priceRangeMinLabel) priceRangeMinLabel.textContent = formatPrice(minPrice);
-      if (priceRangeMaxLabel) priceRangeMaxLabel.textContent = formatPrice(max);
+      if (priceRangeMaxLabel) priceRangeMaxLabel.textContent = formatPrice(maxPrice);
       if (priceRangeSelectedLabel) priceRangeSelectedLabel.textContent = formatPrice(max);
     };
 
     if (priceMaxRange) {
       priceMaxRange.min = minPrice;
       priceMaxRange.max = maxPrice;
-      priceMaxRange.step = 1;
+      priceMaxRange.step = 0.01;
       syncPriceRangeUi(maxPrice);
     }
 
@@ -781,132 +774,6 @@ Renders a filterable gemstone product listing for a product gemstone group.
 
   .stone-filter__option em {
     font-style: normal;
-  }
-
-  .stone-price-range {
-    margin-top: 14px;
-  }
-
-  .stone-price-range__label,
-  .stone-price-range__values {
-    display: flex;
-    justify-content: space-between;
-    color: #4b5563;
-    font-size: 13px;
-    line-height: 1.35;
-  }
-
-  .stone-price-range__label {
-    margin-bottom: 14px;
-  }
-
-  .stone-price-range__values {
-    margin-top: 12px;
-  }
-
-  .stone-price-range__track {
-    --stone-price-max: 100%;
-    --stone-price-track-height: 5px;
-    --stone-price-thumb-size: 24px;
-    --stone-price-active: #0b8df7;
-    --stone-price-active-dark: #0674dd;
-    --stone-price-track: #dbe7f5;
-
-    position: relative;
-    min-height: var(--stone-price-thumb-size);
-  }
-
-  .stone-price-range__track::before,
-  .stone-price-range__track::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    height: var(--stone-price-track-height);
-    border-radius: 999px;
-    transform: translateY(-50%);
-    pointer-events: none;
-  }
-
-  .stone-price-range__track::before {
-    left: 0;
-    right: calc(100% - var(--stone-price-max));
-    z-index: 1;
-    background: linear-gradient(90deg, var(--stone-price-active), var(--stone-price-active-dark));
-  }
-
-  .stone-price-range__track::after {
-    left: 0;
-    right: 0;
-    z-index: 0;
-    background: var(--stone-price-track);
-  }
-
-  .stone-price-range input[type="range"] {
-    position: absolute;
-    top: 50%;
-    left: 0;
-    z-index: 2;
-    width: 100%;
-    height: var(--stone-price-track-height);
-    margin: 0;
-    padding: 0;
-    background: transparent;
-    color: var(--stone-price-active);
-    pointer-events: none;
-    transform: translateY(-50%);
-    -webkit-appearance: none;
-    appearance: none;
-  }
-
-  .stone-price-range input[type="range"]::-webkit-slider-runnable-track {
-    height: var(--stone-price-track-height);
-    border-radius: 999px;
-    background: transparent;
-  }
-
-  .stone-price-range input[type="range"]::-moz-range-track {
-    height: var(--stone-price-track-height);
-    border-radius: 999px;
-    background: transparent;
-  }
-
-  .stone-price-range input[type="range"]::-webkit-slider-thumb {
-    width: var(--stone-price-thumb-size);
-    height: var(--stone-price-thumb-size);
-    border: 4px solid #fff;
-    border-radius: 50%;
-    background: var(--stone-price-active);
-    box-shadow: 0 3px 10px rgb(11 141 247 / 24%);
-    cursor: pointer;
-    pointer-events: auto;
-    -webkit-appearance: none;
-    appearance: none;
-    margin-top: calc((var(--stone-price-thumb-size) - var(--stone-price-track-height)) / -2);
-  }
-
-  .stone-price-range input[type="range"]::-moz-range-thumb {
-    width: var(--stone-price-thumb-size);
-    height: var(--stone-price-thumb-size);
-    border: 4px solid #fff;
-    border-radius: 50%;
-    background: var(--stone-price-active);
-    box-shadow: 0 3px 10px rgb(11 141 247 / 24%);
-    cursor: pointer;
-    pointer-events: auto;
-  }
-
-  .stone-price-range input[type="range"]:focus-visible {
-    outline: none;
-  }
-
-  .stone-price-range input[type="range"]:focus-visible::-webkit-slider-thumb {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
-  }
-
-  .stone-price-range input[type="range"]:focus-visible::-moz-range-thumb {
-    outline: 2px solid currentColor;
-    outline-offset: 2px;
   }
 
   .stone-listing__main {
