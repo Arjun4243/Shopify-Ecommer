@@ -78,7 +78,12 @@ Renders a filterable gemstone product listing for a product gemstone group.
         <summary>Price</summary>
         <div class="stone-price-range" data-price-range>
           <label class="stone-price-range__label" for="StonePriceRange-{{ group_handle | handleize }}">
-            Up to <span data-price-range-selected-label></span>
+            Up to
+            {% if request.page_type == 'collection' and collection.handle == 'all' %}
+              <span data-price-range-highest-label></span>
+            {% else %}
+              <span data-price-range-selected-label></span>
+            {% endif %}
           </label>
           <div class="stone-price-range__track" data-price-range-track>
             <input id="StonePriceRange-{{ group_handle | handleize }}" type="range" data-price-range-max aria-label="Maximum price">
@@ -246,6 +251,7 @@ Renders a filterable gemstone product listing for a product gemstone group.
     const priceRangeMinLabel = listing.querySelector('[data-price-range-min-label]');
     const priceRangeMaxLabel = listing.querySelector('[data-price-range-max-label]');
     const priceRangeSelectedLabel = listing.querySelector('[data-price-range-selected-label]');
+    const priceRangeHighestLabel = listing.querySelector('[data-price-range-highest-label]');
     const sort = listing.querySelector('[data-stone-sort]');
     const clearButtons = listing.querySelectorAll('[data-stone-clear]');
     const typeRail = listing.querySelector('[data-type-rail]');
@@ -300,10 +306,13 @@ Renders a filterable gemstone product listing for a product gemstone group.
       filterDrawer?.querySelector('[data-stone-filter-close]')?.focus();
     };
 
-    const prices = items.map((item) => Number(item.dataset.price || 0) / 100).filter((price) => price > 0);
+    const prices = items.map((item) => Number(item.dataset.price || 0) / 100).filter((price) => Number.isFinite(price) && price >= 0);
     const minPrice = prices.length ? Math.floor(Math.min(...prices)) : 0;
-    const maxPrice = prices.length ? Math.ceil(Math.max(...prices)) : 0;
+    const highestPrice = prices.length ? Math.max(...prices) : 0;
+    const maxPrice = Math.ceil(highestPrice);
     const formatPrice = (price) => `Rs. ${moneyFormat.format(Math.round(Number(price) || 0))}`;
+
+    if (priceRangeHighestLabel) priceRangeHighestLabel.textContent = `Rs. ${moneyFormat.format(highestPrice)}`;
 
     const syncPriceRangeUi = (max) => {
       if (!priceMaxRange || !priceRangeTrack) return;
