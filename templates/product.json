@@ -31,12 +31,6 @@
           },
           "blocks": {}
         },
-        "scarcity_ai_visitors_counter_pvc_product_Kjz3Wj": {
-          "type": "shopify://apps/scarcity-ai-visitors-counter/blocks/pvc-product/4a6bd5a7-c11b-48d0-ad06-ec540fdd25e9",
-          "settings": {
-            "raised_style": true
-          }
-        },
         "media-gallery": {
           "type": "_product-media-gallery",
           "static": true,
@@ -375,8 +369,7 @@
         }
       },
       "block_order": [
-        "disclosures_g9mWze",
-        "scarcity_ai_visitors_counter_pvc_product_Kjz3Wj"
+        "disclosures_g9mWze"
       ],
       "settings": {
         "content_width": "content-center-aligned",
