@@ -474,6 +474,12 @@
               },
               "blocks": {}
             },
+            "gemstone_summary": {
+              "type": "product-card-gemstone-summary",
+              "name": "Gemstone summary",
+              "settings": {},
+              "blocks": {}
+            },
             "price_gLWgA6": {
               "type": "price",
               "settings": {
@@ -500,6 +506,7 @@
           "block_order": [
             "product_card_gallery_DNizbJ",
             "product_title_M7MJkb",
+            "gemstone_summary",
             "price_gLWgA6"
           ]
         }

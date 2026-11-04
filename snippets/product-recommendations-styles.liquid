@@ -16,7 +16,46 @@
   }
 
   .product-recommendations .product-media-container.media-fit img {
+    object-fit: contain !important;
     object-position: center;
+  }
+
+  .product-recommendations .product-card .card-gallery {
+    border-radius: 8px;
+    background-color: #f4f4f4;
+  }
+
+  .product-recommendations .product-card a[ref='productTitleLink'] {
+    display: block;
+    min-width: 0;
+  }
+
+  .product-recommendations .product-card a[ref='productTitleLink'] .text-block {
+    overflow: hidden;
+    color: #111827;
+    font-size: 0.9375rem;
+    font-weight: 800;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .product-recommendations .product-card a[ref='productTitleLink'] .text-block > * {
+    margin: 0;
+  }
+
+  .product-recommendations .product-card-gemstone-summary {
+    color: #6b7280;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .product-recommendations .product-card product-price {
+    color: #008000;
+    font-size: 0.875rem;
+    font-weight: 800;
+    line-height: 1.3;
   }
 
   .product-recommendations__skeleton-item {
