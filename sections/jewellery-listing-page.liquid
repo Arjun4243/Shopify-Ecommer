@@ -1,3 +1,9 @@
+{% comment %}
+  Section contract. Renders a jewellery catalog with price, color, and shape filters.
+  @example
+  Assign to a jewellery category page template.
+{% endcomment %}
+{% render 'catalog-price-styles' %}
 <div class="jewellery-page" data-jewellery-page data-currency="{{ cart.currency.iso_code }}">
   {% assign target_group_handle = section.settings.collection_group | replace: '_', '-' | handleize %}
 
@@ -32,7 +38,7 @@
   {% liquid
     assign product_collection = section.settings.products_collection
     assign source_collection = collections.all
-    assign lowest_product_price = 0
+    assign lowest_product_price = nil
     assign highest_product_price = 0
     assign matching_products_count = 0
     assign quick_add_enabled = false
@@ -74,7 +80,7 @@
         {% assign matching_products_count = matching_products_count | plus: 1 %}
 
         {% if matching_products_count <= section.settings.products_limit %}
-          {% if lowest_product_price == 0 or product.price < lowest_product_price %}
+          {% if lowest_product_price == nil or product.price < lowest_product_price %}
             {% assign lowest_product_price = product.price %}
           {% endif %}
 
@@ -85,7 +91,7 @@
       {% endif %}
     {% endfor %}
 
-  {% assign lowest_filter_price = lowest_product_price | divided_by: 100.0 | floor %}
+  {% assign lowest_filter_price = lowest_product_price | default: 0 | divided_by: 100.0 | floor %}
   {% assign highest_filter_price = highest_product_price | divided_by: 100.0 | ceil %}
 
   {% if highest_filter_price == 0 %}
@@ -102,13 +108,14 @@
         </div>
       </div>
 
-      <div class="jewellery-filters__group">
+      <div class="jewellery-filters__group catalog-price">
         <h3>Price</h3>
-        <label class="jewellery-filters__range-label" for="JewelleryPriceRange">
-          Up to {{ highest_filter_price | times: 100 | money }}
+        <label class="catalog-price__label" for="JewelleryPriceRange-{{ section.id }}">
+          {{ 'catalog_price.up_to' | t }} <span data-price-selected-output>{{ highest_filter_price | times: 100 | money }}</span>
         </label>
         <input
-          id="JewelleryPriceRange"
+          id="JewelleryPriceRange-{{ section.id }}"
+          class="catalog-price__slider"
           type="range"
           min="{{ lowest_filter_price }}"
           max="{{ highest_filter_price }}"
@@ -116,7 +123,7 @@
           step="1"
           data-price-filter
         >
-        <div class="jewellery-filters__range-values">
+        <div class="catalog-price__values">
           <span>{{ lowest_filter_price | times: 100 | money }}</span>
           <span data-price-output>{{ highest_filter_price | times: 100 | money }}</span>
         </div>
@@ -1234,7 +1241,7 @@
     if (page.dataset.jewelleryPageInitialized === 'true') return;
 
     const priceFilter = page.querySelector('[data-price-filter]');
-    const priceOutput = page.querySelector('[data-price-output]');
+    const priceOutput = page.querySelector('[data-price-selected-output]');
     const colorFilters = page.querySelectorAll('[data-color-filter]');
     const shapeFilters = page.querySelectorAll('[data-shape-filter]');
     const clearButton = page.querySelector('[data-clear-filters]');
@@ -1301,6 +1308,10 @@
       if (!priceFilter) return;
 
       const maxPrice = Number(priceFilter.value);
+      const minPrice = Number(priceFilter.min);
+      const rangeMax = Number(priceFilter.max);
+      const progress = rangeMax > minPrice ? ((maxPrice - minPrice) / (rangeMax - minPrice)) * 100 : 100;
+      priceFilter.style.setProperty('--catalog-price-progress', `${progress}%`);
       const colors = selectedValues(colorFilters);
       const shapes = selectedValues(shapeFilters);
 

@@ -1,0 +1,97 @@
+{% doc %}
+  Shared appearance for single maximum-price sliders across catalog filters.
+  @example
+  {% render 'catalog-price-styles' %}
+{% enddoc %}
+{% stylesheet %}
+  .catalog-price {
+    --catalog-price-accent: #087bff;
+    --catalog-price-progress: 100%;
+    --catalog-price-direction: to right;
+    --catalog-price-track: #dbe7f5;
+    --catalog-price-thumb-size: 20px;
+    --catalog-price-track-size: 9px;
+
+    min-inline-size: 0;
+    margin-block-start: 14px;
+    color: var(--color-foreground-muted);
+  }
+
+  [dir='rtl'] .catalog-price {
+    --catalog-price-direction: to left;
+  }
+
+  .catalog-price .catalog-price__label {
+    display: block;
+    margin: 0 0 6px;
+    color: inherit;
+    font-size: var(--storefront-filter-option-size, 1rem);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .catalog-price .catalog-price__slider {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--catalog-price-accent);
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .catalog-price__slider::-webkit-slider-runnable-track {
+    block-size: var(--catalog-price-track-size);
+    border-radius: 999px;
+    background: linear-gradient(var(--catalog-price-direction), var(--catalog-price-accent) var(--catalog-price-progress), var(--catalog-price-track) var(--catalog-price-progress));
+  }
+
+  .catalog-price__slider::-moz-range-track {
+    block-size: var(--catalog-price-track-size);
+    border-radius: 999px;
+    background: linear-gradient(var(--catalog-price-direction), var(--catalog-price-accent) var(--catalog-price-progress), var(--catalog-price-track) var(--catalog-price-progress));
+  }
+
+  .catalog-price__slider::-webkit-slider-thumb {
+    inline-size: var(--catalog-price-thumb-size);
+    block-size: var(--catalog-price-thumb-size);
+    margin-block-start: calc((var(--catalog-price-track-size) - var(--catalog-price-thumb-size)) / 2);
+    border: 0;
+    border-radius: 50%;
+    background: var(--catalog-price-accent);
+    box-shadow: none;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .catalog-price__slider::-moz-range-thumb {
+    inline-size: var(--catalog-price-thumb-size);
+    block-size: var(--catalog-price-thumb-size);
+    border: 0;
+    border-radius: 50%;
+    background: var(--catalog-price-accent);
+    box-shadow: none;
+  }
+
+  .catalog-price .catalog-price__slider:focus-visible {
+    outline: 2px solid var(--catalog-price-accent);
+    outline-offset: 2px;
+  }
+
+  .catalog-price .catalog-price__values {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    margin: 0;
+    color: inherit;
+    font-size: var(--storefront-filter-option-size, 0.875rem);
+    line-height: 1.5;
+  }
+{% endstylesheet %}

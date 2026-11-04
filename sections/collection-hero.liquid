@@ -2,7 +2,7 @@
   Section contract.
   Renders the dynamic collection hero for gemstone collection templates.
   @example
-  <!-- Uses collection title, description, custom.banner_image, and collection image fallback. -->
+  <!-- Uses collection content, an editable all-products banner, and a bundled image fallback. -->
 {% endcomment %}
 
 {% liquid
@@ -10,6 +10,10 @@
 
   if banner_image == blank
     assign banner_image = collection.image
+  endif
+
+  if collection.handle == 'all' and section.settings.all_products_banner_image != blank
+    assign banner_image = section.settings.all_products_banner_image
   endif
 
   assign gemstones_url = '/pages/gemstones'
@@ -20,7 +24,16 @@
 
 <section class="collection-hero" aria-labelledby="collection-hero-title-{{ section.id }}">
   <div class="collection-hero__media">
-    {% if banner_image != blank %}
+    {% if collection.handle == 'all' and section.settings.all_products_banner_image == blank %}
+      <img
+        src="{{ 'collection-all-banner.jpg' | asset_url }}"
+        width="2048"
+        height="768"
+        loading="eager"
+        fetchpriority="high"
+        alt="{{ collection.title | escape }}"
+      >
+    {% elsif banner_image != blank %}
       {{
         banner_image
         | image_url: width: 2200
@@ -343,7 +356,13 @@
   "enabled_on": {
     "templates": ["collection"]
   },
-  "settings": [],
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "all_products_banner_image",
+      "label": "t:collection_hero.all_products_banner_image"
+    }
+  ],
   "presets": [
     {
       "name": "t:names.collection_hero"

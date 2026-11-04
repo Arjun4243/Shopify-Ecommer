@@ -13,10 +13,12 @@ import { Component } from '@theme/component';
  * @property {HTMLInputElement} maxPrice
  * @property {HTMLInputElement} priceRange
  * @property {HTMLElement} priceCaption
+ * @property {HTMLElement} priceMinLabel
+ * @property {HTMLElement} priceMaxLabel
  * @extends {Component<SearchRefs>}
  */
 class SearchGemstoneResults extends Component {
-  requiredRefs = ['grid', 'filters', 'tools', 'count', 'empty', 'sort', 'minPrice', 'maxPrice', 'priceRange', 'priceCaption'];
+  requiredRefs = ['grid', 'filters', 'tools', 'count', 'empty', 'sort', 'minPrice', 'maxPrice', 'priceRange', 'priceCaption', 'priceMinLabel', 'priceMaxLabel'];
   #controller;
   #groups = ['type', 'weight', 'shape', 'color'];
   #bounds = [0, 0];
@@ -137,7 +139,12 @@ class SearchGemstoneResults extends Component {
     const max = this.refs.maxPrice.value === '' ? this.#bounds[1] : Number(this.refs.maxPrice.value);
     this.refs.priceRange.value = String(max);
     const formatter = new Intl.NumberFormat(document.documentElement.lang || undefined, { style: 'currency', currency: this.dataset.currency || 'INR' });
-    this.refs.priceCaption.textContent = formatter.format(min) + ' – ' + formatter.format(max);
+    this.refs.priceCaption.textContent = formatter.format(max);
+    this.refs.priceMinLabel.textContent = formatter.format(this.#bounds[0]);
+    this.refs.priceMaxLabel.textContent = formatter.format(this.#bounds[1]);
+    const span = this.#bounds[1] - this.#bounds[0];
+    const progress = span > 0 ? ((max - this.#bounds[0]) / span) * 100 : 100;
+    this.refs.priceRange.style.setProperty('--catalog-price-progress', `${progress}%`);
     const matches = (card, except = '') => {
       const price = Number(card.dataset.price) / 100;
       return price >= min && price <= max && this.#groups.every((group) => group === except || selections.get(group).size === 0 || selections.get(group).has(this.#value(card, group)));

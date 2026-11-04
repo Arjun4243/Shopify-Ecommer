@@ -21,6 +21,9 @@
     "button_text": "Button text",
     "serif_heading": "Use classic serif headings"
   },
+  "collection_hero": {
+    "all_products_banner_image": "All products banner image"
+  },
   "gemstone_search": {
     "banner_image": "Search banner image",
     "accent_color": "Search accent color"
