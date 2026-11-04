@@ -10,6 +10,15 @@
     display: block;
   }
 
+  .product-recommendations .product-media-container.media-fit {
+    --product-media-fit: contain !important;
+    background-color: #f4eadc;
+  }
+
+  .product-recommendations .product-media-container.media-fit img {
+    object-position: center;
+  }
+
   .product-recommendations__skeleton-item {
     aspect-ratio: 3 / 4;
     background-color: var(--color-foreground);
