@@ -38,6 +38,12 @@
     }
   }
 
+  @media screen and (min-width: 1200px) {
+    .product-recommendations .responsive-product-grid:not(.product-grid--organic, [product-grid-view='zoom-out'], [product-grid-view='mobile-single'], .stone-listing__grid--list) {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
   product-recommendations:has([data-has-recommendations='false']) {
     display: none;
   }
