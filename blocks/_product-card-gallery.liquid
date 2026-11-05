@@ -86,6 +86,7 @@
 
 {% render 'product-card-gallery-zoom-details-styles' %}
 {% render 'product-badges-styles' %}
+{% render 'product-card-wishlist-styles' %}
 
 {% javascript %}
   const productCardWishlistStorageKey = 'raza-gems-wishlist';
@@ -160,45 +161,6 @@
     box-shadow: 0 8px 18px rgb(17 24 39 / 14%);
   }
 
-  .product-card-wishlist {
-    position: absolute;
-    z-index: 3;
-    inset-block-start: 8px;
-    inset-inline-end: 8px;
-    display: grid;
-    place-items: center;
-    width: 36px;
-    height: 36px;
-    padding: 0;
-    border: 0;
-    border-radius: 999px;
-    background: #ffffff;
-    color: #111827;
-    cursor: pointer;
-    box-shadow: 0 8px 18px rgb(17 24 39 / 14%);
-  }
-
-  .product-card-wishlist svg {
-    width: 21px;
-    height: 21px;
-    fill: currentColor;
-  }
-
-  .product-card-wishlist__fill {
-    display: none;
-  }
-
-  .product-card-wishlist.is-active {
-    color: #c82f4a;
-  }
-
-  .product-card-wishlist.is-active .product-card-wishlist__outline {
-    display: none;
-  }
-
-  .product-card-wishlist.is-active .product-card-wishlist__fill {
-    display: block;
-  }
 {% endstylesheet %}
 
 {% schema %}
