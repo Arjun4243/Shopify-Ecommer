@@ -44,6 +44,11 @@
     margin: 0;
   }
 
+  /* Keep the gemstone detail visually paired with its product title. */
+  .product-recommendations .product-card a[ref='productTitleLink'] + .product-card-gemstone-summary {
+    margin-block-start: -4px;
+  }
+
   .product-recommendations .product-card-gemstone-summary {
     color: #6b7280;
     font-size: 0.875rem;
