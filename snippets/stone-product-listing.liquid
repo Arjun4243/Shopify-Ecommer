@@ -6,7 +6,6 @@ Renders a filterable gemstone product listing for a product gemstone group.
 @param {string} section_id - Parent section id for quick-add.
 @param {object} [source_collection] - Collection to list products from.
 @param {boolean} [show_type_filter] - Whether to show gemstone type filter controls.
-@param {boolean} [show_view_controls] - Whether to show grid/list view controls.
 @param {boolean} [show_listing_header] - Whether to show the listing breadcrumb, heading, and subtitle.
 @example
 {% render 'stone-product-listing', group_handle: 'precious', heading: 'Gemstones', subtitle: 'Discover natural gemstones', section_id: section.id %}
@@ -23,9 +22,6 @@ Renders a filterable gemstone product listing for a product gemstone group.
   endif
   unless show_type_filter == false
     assign show_type_filter = true
-  endunless
-  unless show_view_controls == false
-    assign show_view_controls = true
   endunless
   unless show_listing_header == false
     assign show_listing_header = true
@@ -147,11 +143,6 @@ Renders a filterable gemstone product listing for a product gemstone group.
               <option value="title-desc">Name: Z to A</option>
             </select>
           </label>
-          {% if show_view_controls %}
-            <button type="button" class="is-active" data-view-mode="grid" aria-label="Grid view">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z" /></svg>
-            </button>
-          {% endif %}
         </div>
       </div>
 
@@ -250,7 +241,6 @@ Renders a filterable gemstone product listing for a product gemstone group.
     const sort = listing.querySelector('[data-stone-sort]');
     const clearButtons = listing.querySelectorAll('[data-stone-clear]');
     const typeRail = listing.querySelector('[data-type-rail]');
-    const viewButtons = listing.querySelectorAll('[data-view-mode]');
     const filterDrawer = listing.querySelector('[data-stone-filter-drawer]');
     const filterToggle = listing.querySelector('[data-stone-filter-toggle]');
     const filterCloseButtons = listing.querySelectorAll('[data-stone-filter-close]');
@@ -496,13 +486,6 @@ Renders a filterable gemstone product listing for a product gemstone group.
         listing.querySelectorAll('[data-filter-check]').forEach((checkbox) => { checkbox.checked = false; });
         listing.querySelectorAll('[data-type-tile]').forEach((tile, index) => tile.classList.toggle('is-active', index === 0));
         apply();
-      });
-    });
-
-    viewButtons.forEach((button) => {
-      button.addEventListener('click', () => {
-        viewButtons.forEach((control) => control.classList.toggle('is-active', control === button));
-        grid.classList.toggle('stone-listing__grid--list', button.dataset.viewMode === 'list');
       });
     });
 
@@ -819,29 +802,6 @@ Renders a filterable gemstone product listing for a product gemstone group.
   .stone-listing__sort select {
     width: auto;
     min-width: 150px;
-  }
-
-  .stone-listing__tools button {
-    display: grid;
-    place-items: center;
-    width: 42px;
-    height: 42px;
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
-    background: #fff;
-    color: #303640;
-  }
-
-  .stone-listing__tools button.is-active {
-    border-color: #b47a00;
-    background: #b47a00;
-    color: #fff;
-  }
-
-  .stone-listing__tools svg {
-    width: 18px;
-    height: 18px;
-    fill: currentColor;
   }
 
   .stone-type-rail {
