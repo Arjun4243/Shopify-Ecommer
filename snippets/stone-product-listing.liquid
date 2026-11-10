@@ -368,15 +368,19 @@ Renders a filterable gemstone product listing for a product gemstone group.
     renderCheckboxes('carat', caratRanges, 'carat');
 
     if (typeRail) {
-      typeRail.innerHTML = [
-        `<button type="button" class="is-active" data-type-tile="">All</button>`,
-        ...typeOptions.map((option) => `
+      const typeTiles = typeOptions.map((option) => `
           <button type="button" data-type-tile="${option.key}">
             ${option.image ? `<img src="${option.image}" alt="">` : ''}
             <span>${option.label}</span>
           </button>
-        `),
-      ].join('');
+        `).join('');
+
+      typeRail.innerHTML = `
+        <button type="button" class="stone-type-rail__all is-active" data-type-tile="">All</button>
+        <div class="stone-type-rail__scroll">
+          <div class="stone-type-rail__items">${typeTiles}</div>
+        </div>
+      `;
     }
 
     const clampPrices = () => {
@@ -806,17 +810,28 @@ Renders a filterable gemstone product listing for a product gemstone group.
 
   .stone-type-rail {
     display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 10px;
+    margin: 18px 0 26px;
+  }
+
+  .stone-type-rail__scroll {
+    min-width: 0;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+
+  .stone-type-rail__scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .stone-type-rail__items {
+    display: grid;
     grid-auto-columns: 76px;
     grid-auto-flow: column;
     gap: 10px;
-    overflow-x: auto;
-    margin: 18px 0 26px;
-    padding-bottom: 4px;
-   scrollbar-width: thin;
-  }
-
-  .stone-type-rail::-webkit-scrollbar {
-    display: none;
+    width: max-content;
   }
 
   .stone-type-rail button {
