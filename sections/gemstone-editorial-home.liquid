@@ -9,7 +9,6 @@
   assign certification_group = section.settings.certification_group | handleize
   assign article_limit = section.settings.article_count | default: 4
   assign page_blog = section.settings.blog
-  assign newsletter_form_id = 'GemEditorialNewsletterForm-' | append: section.id
 %}
 
 <div class="gem-editorial" data-gem-editorial>
@@ -242,42 +241,6 @@
     </div>
   </section>
 
-  <section class="gem-editorial__newsletter" aria-labelledby="GemEditorialNewsletter-{{ section.id }}">
-    <div>
-      <p class="gem-editorial__eyebrow gem-editorial__eyebrow--gold">
-        {{ section.settings.newsletter_eyebrow | escape }}
-      </p>
-      <h2 id="GemEditorialNewsletter-{{ section.id }}">{{ section.settings.newsletter_heading | escape }}</h2>
-      <p>{{ section.settings.newsletter_description | escape }}</p>
-    </div>
-    {% form 'customer', id: newsletter_form_id, class: 'gem-editorial__newsletter-form' %}
-      <input type="hidden" name="contact[tags]" value="newsletter">
-      <label class="visually-hidden" for="GemEditorialNewsletterEmail-{{ section.id }}">
-        {{- 'sections.gemstone_editorial_home.email_label' | t -}}
-      </label>
-      <input
-        id="GemEditorialNewsletterEmail-{{ section.id }}"
-        type="email"
-        name="contact[email]"
-        value="{{ form.email | escape }}"
-        autocomplete="email"
-        placeholder="{{ 'sections.gemstone_editorial_home.email_placeholder' | t }}"
-        required
-      >
-      <button class="gem-editorial__button" type="submit">{{ section.settings.newsletter_button | escape }}</button>
-      {% if form.posted_successfully? %}
-        <p class="gem-editorial__form-message" role="status">
-          {{ 'sections.gemstone_editorial_home.newsletter_success' | t }}
-        </p>
-      {% endif %}
-      {% if form.errors %}
-        <p class="gem-editorial__form-message" role="alert">
-          {{ form.errors.translated_fields.email | capitalize }}
-          {{ form.errors.messages.email }}
-        </p>
-      {% endif %}
-    {% endform %}
-  </section>
 </div>
 
 {% stylesheet %}
@@ -455,8 +418,7 @@
   .gem-editorial__section-heading h2,
   .gem-editorial__benefits-heading h2,
   .gem-editorial__about-copy h2,
-  .gem-editorial__certification-copy h2,
-  .gem-editorial__newsletter h2 {
+  .gem-editorial__certification-copy h2 {
     margin-top: 0.2rem;
     font-family: var(--font-heading--family, Georgia, serif);
     font-size: clamp(1.3rem, 2.3vw, 2rem);
@@ -700,46 +662,6 @@
     background: var(--gem-editorial-green);
     border-color: var(--gem-editorial-green);
   }
-  .gem-editorial__newsletter {
-    display: grid;
-    grid-template-columns: 1fr minmax(260px, 0.9fr);
-    align-items: center;
-    gap: clamp(18px, 4vw, 48px);
-    padding: clamp(22px, 3vw, 38px) var(--gem-editorial-gutter);
-    background: #fff;
-  }
-  .gem-editorial__newsletter > div > p:last-child {
-    margin-top: 0.35rem;
-    color: #77786f;
-    font-size: 0.72rem;
-  }
-  .gem-editorial__newsletter-form {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 0.6rem;
-  }
-  .gem-editorial__newsletter-form input[type='email'] {
-    width: 100%;
-    min-width: 0;
-    min-height: 42px;
-    border: 1px solid #e3ddd2;
-    border-radius: 99px;
-    padding-inline: 1rem;
-    background: #fff;
-    color: var(--gem-editorial-ink);
-    font: inherit;
-    font-size: 0.72rem;
-  }
-  .gem-editorial__newsletter-form .gem-editorial__button {
-    margin: 0;
-    cursor: pointer;
-  }
-  .gem-editorial__form-message {
-    grid-column: 1 / -1;
-    color: var(--gem-editorial-green);
-    font-size: 0.72rem;
-  }
   .gem-editorial :is(a, button, input):focus-visible {
     outline: 2px solid var(--gem-editorial-gold);
     outline-offset: 3px;
@@ -843,15 +765,6 @@
     .gem-editorial__about-image {
       min-height: 190px;
       max-height: 230px;
-    }
-    .gem-editorial__newsletter {
-      grid-template-columns: 1fr;
-    }
-    .gem-editorial__newsletter-form {
-      grid-template-columns: 1fr;
-    }
-    .gem-editorial__newsletter-form .gem-editorial__button {
-      justify-self: start;
     }
   }
   @media (max-width: 380px) {

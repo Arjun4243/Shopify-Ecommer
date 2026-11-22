@@ -31,6 +31,7 @@
 {% render 'quantity-selector-styles' %}
 {% render 'variant-picker-styles' %}
 {% render 'product-badges-styles' %}
+{% render 'product-card-wishlist-styles' %}
 {% render 'resource-list-styles' %}
 {% render 'product-recommendations-styles' %}
 <product-recommendations
@@ -288,7 +289,7 @@
       "min": 3,
       "max": 10,
       "step": 1,
-      "default": 4
+      "default": 5
     },
     {
       "type": "range",
@@ -297,7 +298,7 @@
       "min": 1,
       "max": 8,
       "step": 1,
-      "default": 4
+      "default": 5
     },
     {
       "type": "select",
@@ -463,8 +464,8 @@
         "recommendation_type": "related",
         "layout_type": "grid",
         "carousel_on_mobile": false,
-        "max_products": 4,
-        "columns": 4,
+        "max_products": 5,
+        "columns": 5,
         "mobile_columns": "2",
         "columns_gap": 12,
         "rows_gap": 24,
@@ -489,14 +490,14 @@
           "name": "t:names.product_card",
           "static": true,
           "settings": {
-            "product_card_gap": 4
+            "product_card_gap": 8
           },
           "blocks": {
             "product-card-gallery": {
               "type": "_product-card-gallery",
               "name": "t:names.product_card_media",
               "settings": {
-                "image_ratio": "landscape",
+                "image_ratio": "square",
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
@@ -530,6 +531,11 @@
                 "padding-inline-end": 0
               }
             },
+            "gemstone_summary": {
+              "type": "product-card-gemstone-summary",
+              "name": "Gemstone summary",
+              "settings": {}
+            },
             "price": {
               "type": "price",
               "name": "t:names.product_price",
@@ -552,7 +558,7 @@
               }
             }
           },
-          "block_order": ["product-card-gallery", "product_title", "price"]
+          "block_order": ["product-card-gallery", "product_title", "gemstone_summary", "price"]
         }
       },
       "block_order": ["header"]

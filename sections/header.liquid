@@ -851,9 +851,9 @@
     }
 
     @media screen and (max-width: 749px) {
-      --header-mobile-bookend: 38px;
+      --header-mobile-bookend: 40px;
       --header-template-columns: var(--header-mobile-bookend) var(--header-mobile-bookend) 1fr
-        var(--header-mobile-bookend) calc(var(--header-mobile-bookend) * 2);
+        var(--header-mobile-bookend) calc(var(--header-mobile-bookend) * 3);
 
       grid-template-areas: 'leftA leftB center rightA rightB';
       grid-column: span 3;
@@ -887,9 +887,9 @@
   /* not ideal but we need to duplicate these styles for when touch comes into play
     We could avoid the duplication using js to set the data-menu-style attribute on small screens instead of using @media queries */
   #header-component[data-menu-style='drawer'] .header__columns {
-    --header-mobile-bookend: 38px;
+    --header-mobile-bookend: 40px;
     --header-template-columns: var(--header-mobile-bookend) var(--header-mobile-bookend) 1fr
-      var(--header-mobile-bookend) calc(var(--header-mobile-bookend) * 2);
+      var(--header-mobile-bookend) calc(var(--header-mobile-bookend) * 3);
 
     grid-template-areas: 'leftA leftB center rightA rightB';
     grid-column: span 3;
@@ -940,7 +940,7 @@
     }
 
     .header__row--top header-actions {
-      width: calc(var(--header-mobile-bookend) * 2);
+      width: calc(var(--header-mobile-bookend) * 3);
       justify-content: flex-end;
     }
   }

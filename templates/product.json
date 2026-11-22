@@ -436,7 +436,7 @@
               "type": "_product-card-gallery",
               "name": "t:names.product_card_media",
               "settings": {
-                "image_ratio": "landscape",
+                "image_ratio": "square",
                 "border": "none",
                 "border_width": 1,
                 "border_opacity": 100,
@@ -474,6 +474,12 @@
               },
               "blocks": {}
             },
+            "gemstone_summary": {
+              "type": "product-card-gemstone-summary",
+              "name": "Gemstone summary",
+              "settings": {},
+              "blocks": {}
+            },
             "price_gLWgA6": {
               "type": "price",
               "settings": {
@@ -500,6 +506,7 @@
           "block_order": [
             "product_card_gallery_DNizbJ",
             "product_title_M7MJkb",
+            "gemstone_summary",
             "price_gLWgA6"
           ]
         }
@@ -513,8 +520,8 @@
         "recommendation_type": "related",
         "layout_type": "grid",
         "carousel_on_mobile": false,
-        "max_products": 4,
-        "columns": 4,
+        "max_products": 5,
+        "columns": 5,
         "mobile_columns": "2",
         "columns_gap": 12,
         "rows_gap": 24,

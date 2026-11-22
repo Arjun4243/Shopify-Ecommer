@@ -33,6 +33,7 @@
     if (!window.matchMedia('(min-width: 990px)').matches) return;
 
     var dialogs = [];
+    var shouldSqueeze = false;
     for (var i = 0; i < drawerIds.length; i++) {
       var drawer = document.getElementById(drawerIds[i]);
       if (!drawer) continue;
@@ -53,6 +54,8 @@
         dialogs.push(dialog);
       }
 
+      if (!drawer.hasAttribute('data-overlay')) shouldSqueeze = true;
+
       // Let each drawer type handle its own restore (e.g. shopify-chat mode).
       // Synchronous dispatch — listeners attached during earlier parsing run immediately.
       drawer.dispatchEvent(new CustomEvent('theme-drawer:restoring'));
@@ -62,7 +65,7 @@
     // Only squeeze if at least one drawer was actually restored — saved
     // drawer IDs may not exist on every page (e.g. cart-drawer on /cart).
     var pageWrapper = document.querySelector('.page-wrapper');
-    if (pageWrapper && dialogs.length > 0) {
+    if (pageWrapper && dialogs.length > 0 && shouldSqueeze) {
       pageWrapper.style.transition = 'none';
       pageWrapper.classList.add('page-wrapper--drawer-open');
     }
@@ -84,25 +87,20 @@
 >
   const pageWrapper = document.querySelector('.page-wrapper');
   const squeezeQuery = window.matchMedia('(min-width: 990px)');
+  const hasSqueezingDrawer = () => Boolean(document.querySelector('theme-drawer[open]:not([data-overlay])'));
 
   // ── Squeeze coordination ──
   // Listens to all drawers. Only squeezes on wide viewports.
   document.addEventListener('theme-drawer:open', () => {
-    if (squeezeQuery.matches) {
-      pageWrapper?.classList.add('page-wrapper--drawer-open');
-    }
+    pageWrapper?.classList.toggle('page-wrapper--drawer-open', squeezeQuery.matches && hasSqueezingDrawer());
   });
 
   document.addEventListener('theme-drawer:close', () => {
-    const openDrawer = document.querySelector('theme-drawer[open]');
-    if (!openDrawer) {
-      pageWrapper?.classList.remove('page-wrapper--drawer-open');
-    }
+    pageWrapper?.classList.toggle('page-wrapper--drawer-open', squeezeQuery.matches && hasSqueezingDrawer());
   });
 
   squeezeQuery.addEventListener('change', () => {
-    const openDrawer = document.querySelector('theme-drawer[open]');
-    pageWrapper?.classList.toggle('page-wrapper--drawer-open', Boolean(openDrawer) && squeezeQuery.matches);
+    pageWrapper?.classList.toggle('page-wrapper--drawer-open', squeezeQuery.matches && hasSqueezingDrawer());
   });
 
   // ── State persistence ──

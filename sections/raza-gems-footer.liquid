@@ -140,7 +140,7 @@
           {% for block in section.blocks %}
             {% if block.type == 'feature' %}
               <div class="raza-footer__feature" {{ block.shopify_attributes }}>
-                <span class="raza-footer__feature-icon">{{ block.settings.icon }}</span>
+                <span class="raza-footer__feature-icon" aria-hidden="true">{{ block.settings.icon }}</span>
                 <span>{{ block.settings.label }}</span>
               </div>
             {% endif %}
@@ -408,6 +408,11 @@
     background: transparent;
     color: #ffffff;
     border-radius: 999px 0 0 999px;
+  }
+
+  .raza-footer__form input::placeholder {
+    color: rgb(255 255 255 / 78%);
+    opacity: 1;
   }
 
   .raza-footer__form input:hover,
@@ -769,7 +774,7 @@
       "type": "feature",
       "name": "Trust feature",
       "settings": [
-        { "type": "text", "id": "icon", "label": "Icon", "default": "*" },
+        { "type": "text", "id": "icon", "label": "Icon", "default": "✓" },
         { "type": "text", "id": "label", "label": "Label", "default": "Certified Quality" }
       ]
     }
@@ -799,10 +804,10 @@
         { "type": "company_link", "settings": { "label": "Careers" } },
         { "type": "company_link", "settings": { "label": "Terms & Condition" } },
         { "type": "company_link", "settings": { "label": "Privacy Policy" } },
-        { "type": "feature", "settings": { "icon": "*", "label": "Natural Gemstones" } },
-        { "type": "feature", "settings": { "icon": "*", "label": "Certified Quality" } },
-        { "type": "feature", "settings": { "icon": "*", "label": "Worldwide Shipping" } },
-        { "type": "feature", "settings": { "icon": "*", "label": "Trusted by Thousands" } }
+        { "type": "feature", "settings": { "icon": "✓", "label": "Natural Gemstones" } },
+        { "type": "feature", "settings": { "icon": "✓", "label": "Certified Quality" } },
+        { "type": "feature", "settings": { "icon": "✓", "label": "Worldwide Shipping" } },
+        { "type": "feature", "settings": { "icon": "✓", "label": "Trusted by Thousands" } }
       ]
     }
   ]
