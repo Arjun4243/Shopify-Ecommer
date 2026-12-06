@@ -7,6 +7,7 @@
   @param {string} [data-testid] - The data-testid attribute that is set on the overflow-list element.
   @param {string} [more-attributes] - The attributes that are applied on the more button slot.
   @param {string} [more-button-attributes] - The attributes that are applied directly on the more button element.
+  @param {string} [more-label-key] - Translation key for the overflow button label.
 {%- enddoc -%}
 
 <overflow-list
@@ -50,7 +51,7 @@
               {{ more-button-attributes }}
             {% endif %}
           >
-            {{ 'actions.more' | t }}
+            {{ more-label-key | default: 'actions.more' | t }}
           </button>
         </li>
       </slot>
