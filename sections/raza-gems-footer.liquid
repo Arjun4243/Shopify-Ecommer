@@ -9,7 +9,7 @@
 
   <div class="raza-footer__shade"></div>
 
-  <div class="raza-footer__inner page-width">
+  <div class="raza-footer__inner">
     <div class="raza-footer__main">
       <div class="raza-footer__brand">
         {% for block in section.blocks %}
@@ -241,6 +241,8 @@
   .raza-footer__inner {
     position: relative;
     z-index: 1;
+    width: min(var(--page-content-width, 1400px), calc(100% - (var(--page-margin, 16px) * 2)));
+    margin-inline: auto;
     padding: 48px 24px 24px;
   }
 
