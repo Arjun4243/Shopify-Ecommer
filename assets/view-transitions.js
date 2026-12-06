@@ -1,5 +1,5 @@
 (function () {
-  // In-app WebViews (Android Facebook, Instagram, TikTok, etc.) ship a Chromium
+  // In-app WebViews (Android Facebook, Instagram, etc.) ship a Chromium
   // WebView build that fails to paint during cross-document (MPA) View
   // Transitions and can freeze or white-screen the storefront on navigation.
   // June 2026 testing. Remove check if ever resolved.
@@ -125,7 +125,7 @@
     const ua = userAgent || '';
     const androidWebView = /\bAndroid\b/i.test(ua) && /;\s?wv\)/i.test(ua);
     const knownInAppBrowser =
-      /\b(FBAN|FBAV|FB_IAB|FBIOS|Instagram|musical_ly|Bytedance|BytedanceWebview|trill|TikTok)(?:\b|_)/i.test(ua);
+      /\b(FBAN|FBAV|FB_IAB|FBIOS|Instagram|musical_ly|Bytedance|BytedanceWebview|trill)(?:\b|_)/i.test(ua);
     return androidWebView || knownInAppBrowser;
   }
 

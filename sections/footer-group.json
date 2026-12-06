@@ -90,14 +90,6 @@
             "url": "https://www.youtube.com/"
           }
         },
-        "social_tiktok": {
-          "type": "social_link",
-          "settings": {
-            "icon": "tiktok",
-            "label": "TikTok",
-            "url": "https://www.tiktok.com/"
-          }
-        },
         "orders_contact": {
           "type": "orders_link",
           "settings": {
@@ -208,7 +200,6 @@
         "social_facebook",
         "social_pinterest",
         "social_youtube",
-        "social_tiktok",
         "orders_contact",
         "orders_blog",
         "orders_faq",

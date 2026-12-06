@@ -696,7 +696,6 @@
     "social_snapchat": "Social: Snapchat",
     "social_spotify": "Social: Spotify",
     "social_threads": "Social: Threads",
-    "social_tiktok": "Social: TikTok",
     "social_tumblr": "Social: Tumblr",
     "social_twitter": "Social: X (Twitter)",
     "social_whatsapp": "Social: WhatsApp",
@@ -730,7 +729,6 @@
     "thumbnails": "Thumbnails",
     // Typography spacing option for line height and letter spacing
     "tight": "Tight",
-    "tiktok": "TikTok",
     "top": "Top",
     "top_left": "Top left",
     "top_right": "Top right",
