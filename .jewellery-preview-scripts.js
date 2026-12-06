@@ -840,7 +840,7 @@
 
 
       
-        /* Foreground / text — explicit or smart-contrasted */
+        /* Foreground / text ï¿½ explicit or smart-contrasted */
         --color: #000000;
         --color-rgb: 0 0 0;
         --color-foreground: #000000;
@@ -854,7 +854,7 @@
 
     
       .color-custom-popover {
-        /* Form-related tokens stay on .color-custom only — .text-block is a prose
+        /* Form-related tokens stay on .color-custom only ï¿½ .text-block is a prose
            container (text/announcement/inline-text/blog-post-description/
            collection-link/price/sku) and never holds form inputs. */
         --input-disabled-background-color: rgb(0 0 0 / var(--opacity-10));
@@ -891,7 +891,7 @@
 
 
       
-        /* Foreground / text — explicit or smart-contrasted */
+        /* Foreground / text ï¿½ explicit or smart-contrasted */
         --color: #000000;
         --color-rgb: 0 0 0;
         --color-foreground: #000000;
@@ -905,7 +905,7 @@
 
     
       .color-custom-drawer {
-        /* Form-related tokens stay on .color-custom only — .text-block is a prose
+        /* Form-related tokens stay on .color-custom only ï¿½ .text-block is a prose
            container (text/announcement/inline-text/blog-post-description/
            collection-link/price/sku) and never holds form inputs. */
         --input-disabled-background-color: rgb(0 0 0 / var(--opacity-10));
@@ -942,7 +942,7 @@
 
 
       
-        /* Foreground / text — explicit or smart-contrasted */
+        /* Foreground / text ï¿½ explicit or smart-contrasted */
         --color: #000000;
         --color-rgb: 0 0 0;
         --color-foreground: #000000;
@@ -956,7 +956,7 @@
 
     
       .color-custom-badge-sale {
-        /* Form-related tokens stay on .color-custom only — .text-block is a prose
+        /* Form-related tokens stay on .color-custom only ï¿½ .text-block is a prose
            container (text/announcement/inline-text/blog-post-description/
            collection-link/price/sku) and never holds form inputs. */
         --input-disabled-background-color: rgb(0 0 0 / var(--opacity-10));
@@ -993,7 +993,7 @@
 
 
       
-        /* Foreground / text — explicit or smart-contrasted */
+        /* Foreground / text ï¿½ explicit or smart-contrasted */
         --color: #000000;
         --color-rgb: 0 0 0;
         --color-foreground: #000000;
@@ -1007,7 +1007,7 @@
 
     
       .color-custom-badge-sold-out {
-        /* Form-related tokens stay on .color-custom only — .text-block is a prose
+        /* Form-related tokens stay on .color-custom only ï¿½ .text-block is a prose
            container (text/announcement/inline-text/blog-post-description/
            collection-link/price/sku) and never holds form inputs. */
         --input-disabled-background-color: rgb(0 0 0 / var(--opacity-10));
@@ -1169,7 +1169,7 @@ Shopify.SignInWithShop.User.recognized = false;</script>
   window.Shopify.MCP.enabled = true;
   window.Shopify.MCP.shop = "4ps5b6-hv.myshopify.com";
   window.Shopify.MCP.mcpEndpoint = "https:\/\/4ps5b6-hv.myshopify.com\/api\/mcp";
-  window.Shopify.MCP.tools = [{"name":"search_shop_policies_and_faqs","description":"Used to get facts about the stores policies, products, or services.\nSome examples of questions you can ask are:\n  - What is your return policy?\n  - What is your shipping policy?\n  - What is your phone number?\n  - What are your hours of operation?\"\nSet policy_types to also get the store's written policies (full text and URL).\n","inputSchema":{"$schema":"https:\/\/json-schema.org\/draft\/2020-12\/schema","type":"object","properties":{"query":{"type":"string","description":"A natural language query."},"context":{"type":"string","description":"Additional information about the request such as user demographics, mood, location, or other relevant details that could help in tailoring the response appropriately."},"policy_types":{"type":"array","items":{"type":"string","enum":["refund","shipping","privacy","terms_of_service","terms_of_sale","subscription","legal_notice","contact"]},"description":"Policy kinds to fetch, chosen from the user's question — e.g. [\"refund\"] for returns\/exchanges\/damaged items, [\"contact\"] for phone\/hours\/address. Include every kind the question touches. Omit it to get only FAQ answers."}},"required":["query"]}}];
+  window.Shopify.MCP.tools = [{"name":"search_shop_policies_and_faqs","description":"Used to get facts about the stores policies, products, or services.\nSome examples of questions you can ask are:\n  - What is your return policy?\n  - What is your shipping policy?\n  - What is your phone number?\n  - What are your hours of operation?\"\nSet policy_types to also get the store's written policies (full text and URL).\n","inputSchema":{"$schema":"https:\/\/json-schema.org\/draft\/2020-12\/schema","type":"object","properties":{"query":{"type":"string","description":"A natural language query."},"context":{"type":"string","description":"Additional information about the request such as user demographics, mood, location, or other relevant details that could help in tailoring the response appropriately."},"policy_types":{"type":"array","items":{"type":"string","enum":["refund","shipping","privacy","terms_of_service","terms_of_sale","subscription","legal_notice","contact"]},"description":"Policy kinds to fetch, chosen from the user's question ï¿½ e.g. [\"refund\"] for returns\/exchanges\/damaged items, [\"contact\"] for phone\/hours\/address. Include every kind the question touches. Omit it to get only FAQ answers."}},"required":["query"]}}];
 </script>
 <script>(()=>{var d="shopify:webmcp_adapter_loaded",n=Symbol.for("shopify.webmcp_adapter_loading");function s(c,a,{win:r=window,doc:o=document}={}){function p(){try{return r.localStorage.getItem(d)==="true"}catch{return!1}}function l(){try{r.localStorage.setItem(d,"true")}catch{}}function u(){return typeof(o.modelContext||r.navigator?.modelContext)?.registerTool=="function"}function f(){if(r[n]||!u())return;let t=o.head||o.getElementsByTagName("head")[0];if(!t)return;let e=o.createElement("script");e.type="module",e.crossOrigin="anonymous",a&&(e.integrity=a),e.src=c,e.addEventListener("load",l,{once:!0}),e.addEventListener("error",()=>{r[n]=!1},{once:!0}),t.appendChild(e),r[n]=!0}function _(t){let e=o.getElementById("shopify-origin-trials");if(!e||r.__shopifyOriginTrialsDone){t();return}e.addEventListener("load",t,{once:!0}),e.addEventListener("error",t,{once:!0})}function i(){_(()=>r.setTimeout(f,0))}function m(){o.addEventListener("DOMContentLoaded",i,{once:!0})}p()?i():m()}s("\/\/4ps5b6-hv.myshopify.com\/cdn\/shopifycloud\/storefront\/assets\/storefront\/webmcp-23c12384.js","sha256-r8Pww6V2udgtSdaVbcRtdZ4Kg+gXP7aLPZOtQSJPrbM=");})();
 </script>
@@ -1468,9 +1468,9 @@ first.parentNode.insertBefore(script, first);
   document.addEventListener('theme-drawer:close', (event) => {
     if (/** @type {Element} */ (event.target).id !== 'chat-drawer') return;
     // If mode is still managed, this is a theme-initiated close (backdrop /
-    // Escape) — close the chat so the FAB appears. If mode is already
+    // Escape) ï¿½ close the chat so the FAB appears. If mode is already
     // standalone, the close was triggered by an undock (enter-standalone sets
-    // mode before closing the drawer) — leave the chat open as a floating panel.
+    // mode before closing the drawer) ï¿½ leave the chat open as a floating panel.
     if (shopifyChat?.getAttribute('mode') === 'managed') {
       shopifyChat?.removeAttribute('open');
     }
@@ -1478,7 +1478,7 @@ first.parentNode.insertBefore(script, first);
   });
 
   document.addEventListener('shopify-chat:enter-managed', () => {
-    // Captured at event-fire time — the dock-transition animation hint below
+    // Captured at event-fire time ï¿½ the dock-transition animation hint below
     // depends on state as it was when the event was dispatched.
     const isStandaloneAndOpen = shopifyChat?.hasAttribute('open') && shopifyChat?.getAttribute('mode') === 'standalone';
 
@@ -1516,7 +1516,7 @@ first.parentNode.insertBefore(script, first);
 
   // After the chat upgrades it self-restores its preferred mode from
   // sessionStorage. Reconcile any mismatch with the theme-drawer's state
-  // — the drawer is the source of truth for which mode the chat should
+  // ï¿½ the drawer is the source of truth for which mode the chat should
   // be in (open ? managed, closed ? standalone).
   customElements.whenDefined('shopify-chat').then(() => {
     const mode = chatDrawer?.hasAttribute('open') ? 'managed' : 'standalone';
@@ -1611,7 +1611,7 @@ first.parentNode.insertBefore(script, first);
 
 
       
-        /* Foreground / text — explicit or smart-contrasted */
+        /* Foreground / text ï¿½ explicit or smart-contrasted */
         --color: #000000;
         --color-rgb: 0 0 0;
         --color-foreground: #000000;
@@ -1625,7 +1625,7 @@ first.parentNode.insertBefore(script, first);
 
     
       .color-custom-top-sections--27614856347943__header_section {
-        /* Form-related tokens stay on .color-custom only — .text-block is a prose
+        /* Form-related tokens stay on .color-custom only ï¿½ .text-block is a prose
            container (text/announcement/inline-text/blog-post-description/
            collection-link/price/sku) and never holds form inputs. */
         --input-disabled-background-color: rgb(0 0 0 / var(--opacity-10));
@@ -1651,7 +1651,8 @@ first.parentNode.insertBefore(script, first);
       
         
           
-              
+              
+
 
 
     <div
@@ -1682,7 +1683,7 @@ first.parentNode.insertBefore(script, first);
 
 
       
-        /* Foreground / text — explicit or smart-contrasted */
+        /* Foreground / text ï¿½ explicit or smart-contrasted */
         --color: #000000;
         --color-rgb: 0 0 0;
         --color-foreground: #000000;
@@ -1696,7 +1697,7 @@ first.parentNode.insertBefore(script, first);
 
     
       .color-custom-AYmFwL1VCUVZsSTBoT__header-menu-1 {
-        /* Form-related tokens stay on .color-custom only — .text-block is a prose
+        /* Form-related tokens stay on .color-custom only ï¿½ .text-block is a prose
            container (text/announcement/inline-text/blog-post-description/
            collection-link/price/sku) and never holds form inputs. */
         --input-disabled-background-color: rgb(0 0 0 / var(--opacity-10));
@@ -1806,7 +1807,8 @@ first.parentNode.insertBefore(script, first);
   var(--menu-font-2xl--line-height);
 
 --menu-top-level-font-color: var(--color-foreground); --menu-top-level-font-color-rgb: var(--color-foreground-rgb);
---menu-parent-font-family: var(--font-heading--family); --menu-parent-font-style:
+
+--menu-parent-font-family: var(--font-heading--family); --menu-parent-font-style:
 var(--font-heading--style); --menu-parent-font-weight: var(--font-heading--weight); --menu-parent-font-case:
 none;
 
@@ -1829,13 +1831,15 @@ none;
           role="list"
         >
             
-            
+            
+
               
               <li
                 style="--menu-drawer-animation-index: 1;"
                 class="menu-drawer__list-item--deep"
               >
-                <a
+                
+<a
                     id="HeaderDrawer-home"
                     href="/"
                     class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element gemora-mobile-drawer__item"
@@ -1988,7 +1992,8 @@ none;
                 style="--menu-drawer-animation-index: 5;"
                 class="menu-drawer__list-item--deep"
               >
-                <a
+                
+<a
                     id="HeaderDrawer-sale"
                     href="/pages/sales"
                     class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element gemora-mobile-drawer__item"
@@ -2328,7 +2333,8 @@ none;
                 style="--menu-drawer-animation-index: 7;"
                 class="menu-drawer__list-item--deep"
               >
-                <a
+                
+<a
                     id="HeaderDrawer-contact"
                     href="/pages/contact"
                     class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element gemora-mobile-drawer__item"
@@ -2768,7 +2774,8 @@ none;
       
         
           
-              
+              
+
 
 
     
@@ -2790,7 +2797,7 @@ none;
 
 
       
-        /* Foreground / text — explicit or smart-contrasted */
+        /* Foreground / text ï¿½ explicit or smart-contrasted */
         --color: #000000;
         --color-rgb: 0 0 0;
         --color-foreground: #000000;
@@ -2804,7 +2811,7 @@ none;
 
     
       .color-custom-AYmFwL1VCUVZsSTBoT__header-menu {
-        /* Form-related tokens stay on .color-custom only — .text-block is a prose
+        /* Form-related tokens stay on .color-custom only ï¿½ .text-block is a prose
            container (text/announcement/inline-text/blog-post-description/
            collection-link/price/sku) and never holds form inputs. */
         --input-disabled-background-color: rgb(0 0 0 / var(--opacity-10));
@@ -3203,7 +3210,7 @@ none;
 
 
 <span class="mega-menu__link-copy">
-  <span class="wrap-text mega-menu__link-label">Gomed </span>
+  <span class="wrap-text mega-menu__link-label">Gomedï¿½</span>
   
 </span>
 
@@ -4849,7 +4856,8 @@ none;
 
   
     <div class="header__row header__navigation-bar-row">
-      
+      
+
 
 
     
@@ -4893,7 +4901,7 @@ none;
         /**
          * Sets `--header-height` and `--header-group-height` to measured values before first paint.
          *
-         * A few CSS rules position content relative to the header at first paint — a hero sized to
+         * A few CSS rules position content relative to the header at first paint ï¿½ a hero sized to
          * the remaining viewport, a transparent header's negative margin. Without a measured value
          * those rules use the `60px` fallback from `sections/header.liquid`, and the content visibly
          * jumps once `header.js` corrects the values after load.
@@ -4903,7 +4911,7 @@ none;
          * which any new first-paint consumer must render too.
          *
          * Measures once per page; after load, header.js's ResizeObservers keep the values fresh.
-         * The group-height walk mimics calculateHeaderGroupHeight() in utilities.js — keep them
+         * The group-height walk mimics calculateHeaderGroupHeight() in utilities.js ï¿½ keep them
          * in sync.
          */
         window.measureHeaderHeights = (function () {
@@ -4929,7 +4937,7 @@ none;
              * A transparent header is absolutely positioned, so the loop above counts its section
              * wrapper as 0px. When a section follows it in the group, header.liquid pushes that
              * section down by the header's height using a margin, which offsetHeight also
-             * excludes — so the header's height has to be added back manually.
+             * excludes ï¿½ so the header's height has to be added back manually.
              */
             if (header.hasAttribute('transparent') && header.parentElement?.nextElementSibling) {
               headerGroupHeight += headerHeight;
@@ -4967,7 +4975,7 @@ none;
         /**
          * Sets `--transparent-header-offset-boolean` when the first section must offset itself
          * under a transparent header. The non-offset case relies on the `0` default declared in
-         * sections/header.liquid — unlike updateTransparentHeaderOffset() in utilities.js, which
+         * sections/header.liquid ï¿½ unlike updateTransparentHeaderOffset() in utilities.js, which
          * re-runs on editor changes and must write '0' to reset a previously written '1'.
          */
         (function updateTransparentHeaderOffset() {
@@ -5352,7 +5360,7 @@ rgb(var(--color-border-rgb) / 1.0); --border-radius: 0px;
           <span class="trust-benefits__heading">Certified Gemstones</span>
           <span class="trust-benefits__text">GIA, IGI, GRS &amp; More</span>
         </span>
-        <span class="trust-benefits__chevron" aria-hidden="true">›</span>
+        <span class="trust-benefits__chevron" aria-hidden="true">ï¿½</span>
       </article>
     
       <article class="trust-benefits__item" >
@@ -5366,7 +5374,7 @@ rgb(var(--color-border-rgb) / 1.0); --border-radius: 0px;
           <span class="trust-benefits__heading">100% Authentic</span>
           <span class="trust-benefits__text">Natural &amp; Untreated</span>
         </span>
-        <span class="trust-benefits__chevron" aria-hidden="true">›</span>
+        <span class="trust-benefits__chevron" aria-hidden="true">ï¿½</span>
       </article>
     
       <article class="trust-benefits__item" >
@@ -5380,7 +5388,7 @@ rgb(var(--color-border-rgb) / 1.0); --border-radius: 0px;
           <span class="trust-benefits__heading">Worldwide Shipping</span>
           <span class="trust-benefits__text">Insured &amp; Secure</span>
         </span>
-        <span class="trust-benefits__chevron" aria-hidden="true">›</span>
+        <span class="trust-benefits__chevron" aria-hidden="true">ï¿½</span>
       </article>
     
       <article class="trust-benefits__item" >
@@ -5394,7 +5402,7 @@ rgb(var(--color-border-rgb) / 1.0); --border-radius: 0px;
           <span class="trust-benefits__heading">Trusted Since 2026</span>
           <span class="trust-benefits__text">Dubai Based Company</span>
         </span>
-        <span class="trust-benefits__chevron" aria-hidden="true">›</span>
+        <span class="trust-benefits__chevron" aria-hidden="true">ï¿½</span>
       </article>
     
   </div>
@@ -8346,8 +8354,8 @@ rgb(var(--color-border-rgb) / 1.0); --border-radius: 0px;
     
     <div class="gem-editorial__hero-shade"></div>
     <div class="gem-editorial__hero-content">
-      <p class="gem-editorial__eyebrow">Raza Gems · Dubai</p>
-      <h1 id="GemEditorialHero-template--27614856675623__gemstone_editorial_home">Ethically sourced gemstones from the world’s best origins</h1>
+      <p class="gem-editorial__eyebrow">Raza Gems ï¿½ Dubai</p>
+      <h1 id="GemEditorialHero-template--27614856675623__gemstone_editorial_home">Ethically sourced gemstones from the worldï¿½s best origins</h1>
       <p class="gem-editorial__hero-copy">Discover natural gemstones from Sri Lanka, Burma, Zambia, Mozambique and beyond.</p>
     </div>
     <nav class="gem-editorial__origins" aria-label="Explore gemstone origins">
@@ -8773,7 +8781,7 @@ Tanzanite is a blue-to-violet variety of the mineral zoisite. Discovered in 1967
               
               <p class="gem-editorial__article-meta">
                 <time datetime="2026-10-18">Oct 18, 2026</time>
-                <span aria-hidden="true">·</span><span>My Store Admin</span>
+                <span aria-hidden="true">ï¿½</span><span>My Store Admin</span>
               </p>
               <a class="gem-editorial__read-link" href="/blogs/news/why-tanzanite-is-one-of-the-worlds-most-fascinating-gemstones">Read More
                 <span aria-hidden="true">?</span></a
@@ -8801,7 +8809,7 @@ Tanzanite is a blue-to-violet variety of the mineral zoisite. Discovered in 1967
               
               <p class="gem-editorial__article-meta">
                 <time datetime="2026-10-17">Oct 17, 2026</time>
-                <span aria-hidden="true">·</span><span>My Store Admin</span>
+                <span aria-hidden="true">ï¿½</span><span>My Store Admin</span>
               </p>
               <a class="gem-editorial__read-link" href="/blogs/news/jewellery">Read More
                 <span aria-hidden="true">?</span></a
@@ -8834,7 +8842,7 @@ This shift reflects a broader trend toward personalization, creativity, and inte
               
               <p class="gem-editorial__article-meta">
                 <time datetime="2026-10-17">Oct 17, 2026</time>
-                <span aria-hidden="true">·</span><span>My Store Admin</span>
+                <span aria-hidden="true">ï¿½</span><span>My Store Admin</span>
               </p>
               <a class="gem-editorial__read-link" href="/blogs/news/why-gen-z-is-buying-loose-gemstones-instead-of-traditional-rings">Read More
                 <span aria-hidden="true">?</span></a
@@ -9517,7 +9525,7 @@ rgb(var(--color-border-rgb) / 1.0); --border-radius: 0px;
               
               <a
                 class="raza-footer__contact"
-                href="tel:+971585858602"
+                href="tel:+971585838454"
                 
               >
                 <span class="raza-footer__contact-icon" aria-hidden="true">
@@ -9525,7 +9533,7 @@ rgb(var(--color-border-rgb) / 1.0); --border-radius: 0px;
                       <svg viewBox="0 0 24 24"><path d="M7 5 5.6 6.4c-.8.8-.8 2.1-.2 3.2a22 22 0 0 0 9 9c1.1.6 2.4.6 3.2-.2L19 17l-4-3-2 2c-2.1-1.1-3.9-2.9-5-5l2-2-3-4Z"/></svg>
                     
                 </span>
-                <span>+971585858602</span>
+                <span>+971585838454</span>
               </a>
             
           
@@ -10224,14 +10232,14 @@ rgb(var(--color-border-rgb) / 1.0); --border-radius: 0px;
 ></script>
 
 <script>
-  /* Runs synchronously during HTML parsing — opens the correct drawer on first
+  /* Runs synchronously during HTML parsing ï¿½ opens the correct drawer on first
      paint if navigation state was saved, so it renders with the rest of the page. */
   (function () {
     var drawerIds = (sessionStorage.getItem('theme-drawer-open') || '').split(',').filter(Boolean);
     if (!drawerIds.length) return;
 
     // Only restore on wide viewports (squeeze mode). On narrow viewports the
-    // drawer is a modal overlay — let it start closed after navigation rather
+    // drawer is a modal overlay ï¿½ let it start closed after navigation rather
     // than re-opening a fullscreen dialog the user may have left behind.
     if (!window.matchMedia('(min-width: 990px)').matches) return;
 
@@ -10243,7 +10251,7 @@ rgb(var(--color-border-rgb) / 1.0); --border-radius: 0px;
       drawer.setAttribute('open', '');
 
       // Set [open] directly so the CSS slide-in applies without triggering
-      // the browser's dialog focusing steps — on wide viewports the drawer is
+      // the browser's dialog focusing steps ï¿½ on wide viewports the drawer is
       // a sidebar, not a modal, so focus should stay where it is.
       // The instant class suppresses the slide-in transition for the initial restore.
       // Set --drawer-stack-order so z-index layering matches the original order.
@@ -10257,12 +10265,12 @@ rgb(var(--color-border-rgb) / 1.0); --border-radius: 0px;
       }
 
       // Let each drawer type handle its own restore (e.g. shopify-chat mode).
-      // Synchronous dispatch — listeners attached during earlier parsing run immediately.
+      // Synchronous dispatch ï¿½ listeners attached during earlier parsing run immediately.
       drawer.dispatchEvent(new CustomEvent('theme-drawer:restoring'));
     }
 
     // Apply squeeze immediately, bypassing the margin transition.
-    // Only squeeze if at least one drawer was actually restored — saved
+    // Only squeeze if at least one drawer was actually restored ï¿½ saved
     // drawer IDs may not exist on every page (e.g. cart-drawer on /cart).
     var pageWrapper = document.querySelector('.page-wrapper');
     if (pageWrapper && dialogs.length > 0) {
