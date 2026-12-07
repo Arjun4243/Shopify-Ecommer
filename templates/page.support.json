@@ -25,7 +25,7 @@
           "settings": {
             "image": "shopify://shop_images/Support-Shop-1.webp",
             "image_url": "",
-            "image_alt": "Raza Gems Gold and Diamond Park branch interior",
+            "image_alt": "Orelle Gemstones and Jewellery LLC, Dubai Gold and Diamond Park branch interior",
             "title": "Gold & Diamond Park Branch, Dubai",
             "address": "Address : Dubai",
             "email": "info@razagems.com",
@@ -39,7 +39,7 @@
           "settings": {
             "image": "shopify://shop_images/Support-Shop-2.webp",
             "image_url": "",
-            "image_alt": "Raza Gems Gold Souq branch interior",
+            "image_alt": "Orelle Gemstones and Jewellery LLC, Dubai Gold Souq branch interior",
             "title": "Gold Souq Branch, Dubai",
             "address": "Address : Dubai",
             "email": "info@razagems.com",
@@ -70,7 +70,7 @@
       ],
       "settings": {
         "heading": "Our Branches",
-        "description": "<p>Visit Raza Gems across Dubai for natural gemstones, jewelry craftsmanship, and custom cutting support.</p>",
+        "description": "<p>Visit Orelle Gemstones and Jewellery LLC, Dubai across Dubai for natural gemstones, jewelry craftsmanship, and custom cutting support.</p>",
         "button_label": "Get Directions",
         "rotate_degrees": 3,
         "autoplay_speed": 3,

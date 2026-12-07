@@ -141,7 +141,7 @@ def build():
             prompt = ('Use case: product-mockup. Create one square ecommerce catalog photograph of a single loose round brilliant-cut red ruby gemstone, face-up centered, occupying 65% of the frame, on a clean warm off-white background with a subtle contact shadow. Precisely circular outer silhouette, realistic ruby red body color, crisp believable triangular facets and natural small internal inclusions. Soft studio lighting, sharp gem detail. No jewellery, no hands, no text, no watermark, no logos. This is illustrative sample catalog imagery, not a photograph of a verified stone.')
         products.append({
             'handle': handle, 'title': title, 'descriptionHtml': description,
-            'vendor': 'Raza Gems - Sample Catalog', 'productType': 'Loose Gemstone',
+            'vendor': 'Orelle Gemstones and Jewellery LLC, Dubai - Sample Catalog', 'productType': 'Loose Gemstone',
             'status': 'DRAFT', 'sku': number, 'price': f'{weight * (120 + color_index * 25):.2f}',
             'price_note': 'Illustrative amount in store currency, not an appraisal.',
             'tags': ['demo-gemstones', 'sample-not-for-sale', f'origin:{slug(country)}', f'certificate:{slug(lab)}',

@@ -217,7 +217,7 @@
               },
               "blocks": {}
             },
-            "gemstone_details_RazaGems": {
+            "gemstone_details_main": {
               "type": "gemstone-details",
               "settings": {
                 "show_product_status": true,
@@ -309,7 +309,7 @@
             "group_icgrde",
             "divider_VJhene",
             "variant_picker_R3rGDr",
-            "gemstone_details_RazaGems",
+            "gemstone_details_main",
             "buy_buttons_eYQEYi"
           ]
         },

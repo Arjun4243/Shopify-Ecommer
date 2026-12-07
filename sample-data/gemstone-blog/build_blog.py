@@ -58,7 +58,7 @@ def build():
             for url in references
         ) + '</ul></aside>'
         record = {
-            'handle': handle, 'title': title, 'author': {'name': 'Raza Gems Editorial'},
+            'handle': handle, 'title': title, 'author': {'name': 'Orelle Gemstones and Jewellery LLC, Dubai Editorial'},
             'summary': f'<p>{escape(metadata["Summary"])}</p>',
             'body': body_html + '\n' + reference_html,
             'tags': [topic, 'Gemstone Guides'], 'isPublished': False,
