@@ -39,12 +39,17 @@
                 assign contact_tag = 'div'
                 assign contact_href = ''
                 assign contact_text = block.settings.text
+                if block.settings.icon == 'phone' and settings.store_phone != blank
+                  assign contact_tag = 'a'
+                  assign contact_href = 'tel:' | append: settings.store_phone | remove: ' ' | escape
+                  assign contact_text = settings.store_phone
+                endif
                 if block.settings.icon == 'email' and settings.store_email != blank
                   assign contact_tag = 'a'
                   assign contact_href = 'mailto:' | append: settings.store_email | escape
                   assign contact_text = settings.store_email
                 endif
-                if block.settings.link != blank and block.settings.icon != 'email'
+                if block.settings.link != blank and block.settings.icon != 'email' and block.settings.icon != 'phone'
                   assign contact_tag = 'a'
                   assign contact_href = block.settings.link
                 endif

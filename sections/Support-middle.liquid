@@ -64,12 +64,12 @@
                 </li>
               {% endif %}
 
-              {% if block.settings.phone != blank %}
+              {% if settings.store_phone != blank %}
                 <li>
                   <span aria-hidden="true">
                     <svg viewBox="0 0 24 24"><path d="M7.11 4.05c.48-.15.99.06 1.23.5l1.35 2.52c.22.41.16.92-.15 1.27L8.35 9.7a10.2 10.2 0 0 0 5.95 5.95l1.36-1.19c.35-.31.86-.37 1.27-.15l2.52 1.35c.44.24.65.75.5 1.23l-.74 2.38c-.15.48-.59.8-1.09.8A15.19 15.19 0 0 1 2.93 4.88c0-.5.32-.94.8-1.09l2.38-.74Z" /></svg>
                   </span>
-                  <a href="tel:{{ block.settings.phone | remove: ' ' | escape }}">{{ block.settings.phone }}</a>
+                  <a href="tel:{{ settings.store_phone | remove: ' ' | escape }}">{{ settings.store_phone | escape }}</a>
                 </li>
               {% endif %}
 

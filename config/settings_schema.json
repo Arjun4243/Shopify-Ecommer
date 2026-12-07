@@ -65,6 +65,13 @@
         "label": "Store email address",
         "default": "info@orelle.ae",
         "info": "This email is used for displayed contact links across the theme."
+      },
+      {
+        "type": "text",
+        "id": "store_phone",
+        "label": "Store phone number",
+        "default": "+971585838454",
+        "info": "This phone number is used for displayed contact links across the theme."
       }
     ]
   },
