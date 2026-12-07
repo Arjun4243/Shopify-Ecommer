@@ -1,12 +1,4 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
+
 {
   "sections": {
     "return_exchange_policy": {
@@ -22,7 +14,7 @@
         "help_text": "<p>Our Customer Service Team is always here to help you.<br>Feel free to contact us for any return or exchange related queries.</p>",
         "address": "Address : Dubai",
         "phone": "+971585838454",
-        "email": "info@razagems.com"
+        "email": "info@orelle.ae"
       },
       "blocks": {
         "exchange_policy": {

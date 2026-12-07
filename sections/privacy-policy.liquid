@@ -59,7 +59,7 @@
                     <h2>{{ block.settings.title }}</h2>
                   {% endif %}
                   {% if block.settings.description != blank %}
-                    <div class="privacy-policy-card__description">{{ block.settings.description }}</div>
+                    <div class="privacy-policy-card__description">{{ block.settings.description | replace: 'info@orelle.ae', settings.store_email }}</div>
                   {% endif %}
                 </div>
               </article>
@@ -71,7 +71,7 @@
         <div class="privacy-policy-card__number" aria-hidden="true">1</div>
         <div class="privacy-policy-card__rule" aria-hidden="true"></div>
         <div class="privacy-policy-card__content privacy-policy-card__content--page">
-          {{ page.content }}
+          {{ page.content | replace: 'info@orelle.ae', settings.store_email }}
         </div>
       </article>
     {% endif %}

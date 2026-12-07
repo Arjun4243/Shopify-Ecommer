@@ -38,7 +38,13 @@
               {% liquid
                 assign contact_tag = 'div'
                 assign contact_href = ''
-                if block.settings.link != blank
+                assign contact_text = block.settings.text
+                if block.settings.icon == 'email' and settings.store_email != blank
+                  assign contact_tag = 'a'
+                  assign contact_href = 'mailto:' | append: settings.store_email | escape
+                  assign contact_text = settings.store_email
+                endif
+                if block.settings.link != blank and block.settings.icon != 'email'
                   assign contact_tag = 'a'
                   assign contact_href = block.settings.link
                 endif
@@ -62,7 +68,7 @@
                       <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
                   {% endcase %}
                 </span>
-                <span>{{ block.settings.text }}</span>
+                <span>{{ contact_text }}</span>
               </{{ contact_tag }}>
             {% endif %}
           {% endfor %}
@@ -784,7 +790,7 @@
         { "type": "contact_item", "settings": { "icon": "headset", "text": "Call our Helpline Number or Write us at email for order related queries" } },
         { "type": "contact_item", "settings": { "icon": "pin", "text": "Address : Dubai" } },
         { "type": "contact_item", "settings": { "icon": "phone", "text": "+971585838454" } },
-        { "type": "contact_item", "settings": { "icon": "email", "text": "info@razagems.com" } },
+        { "type": "contact_item", "settings": { "icon": "email", "text": "info@orelle.ae" } },
         { "type": "social_link", "settings": { "icon": "instagram", "label": "Instagram" } },
         { "type": "social_link", "settings": { "icon": "facebook", "label": "Facebook" } },
         { "type": "social_link", "settings": { "icon": "youtube", "label": "YouTube" } },

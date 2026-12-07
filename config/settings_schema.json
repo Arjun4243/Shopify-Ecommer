@@ -57,6 +57,18 @@
     ]
   },
   {
+    "name": "Contact information",
+    "settings": [
+      {
+        "type": "text",
+        "id": "store_email",
+        "label": "Store email address",
+        "default": "info@orelle.ae",
+        "info": "This email is used for displayed contact links across the theme."
+      }
+    ]
+  },
+  {
     "name": "t:names.colors",
     "settings": [
       {

@@ -140,14 +140,14 @@
             <a href="tel:{{ section.settings.phone | remove: ' ' }}">{{ section.settings.phone }}</a>
           </p>
         {% endif %}
-        {% if section.settings.email != blank %}
+        {% if settings.store_email != blank %}
           <p>
             <span aria-hidden="true">
               <svg viewBox="0 0 24 24" focusable="false">
                 <path d="M3 5h18v14H3V5Zm2 3.1V17h14V8.1l-7 5.1-7-5.1Zm1.7-1.1 5.3 3.8L17.3 7H6.7Z" />
               </svg>
             </span>
-            <a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>
+            <a href="mailto:{{ settings.store_email | escape }}">{{ settings.store_email | escape }}</a>
           </p>
         {% endif %}
       </div>
@@ -780,7 +780,7 @@
       "type": "text",
       "id": "email",
       "label": "Email",
-      "default": "info@razagems.com"
+      "default": "info@orelle.ae"
     }
   ],
   "blocks": [
