@@ -44,7 +44,9 @@
     "out_of_stock": "Out of stock",
     "carat_unit": "ct",
     "empty": "No products match your search and filters.",
-    "page_filters": "Filters apply to products on this page. Use pagination to browse more search results."
+    "page_filters": "Filters apply to products on this page. Use pagination to browse more search results.",
+    "result_count": "显示 {{ count }} 个结果",
+    "title_descending": "名称：Z 到 A"
   },
   "blocks": {
     "load_video": "加载视频：{{ description }}",
@@ -122,7 +124,8 @@
     "price_filter_low": "低价",
     "price_filter_high": "高价",
     "view_disclosure_information_for_product": "查看 {{ product_title }} 的披露信息",
-    "show_submenu": "显示 {{ title }} 子菜单"
+    "show_submenu": "显示 {{ title }} 子菜单",
+    "wishlist": "愿望清单"
   },
   "actions": {
     "add_to_cart": "添加到购物车",
@@ -370,7 +373,64 @@
       "laboratory": "Laboratory",
       "certificate_number": "Certificate number",
       "certificate_file": "Certificate file",
-      "view_certificate": "View certificate"
+      "view_certificate": "View certificate",
+      "spec_panel_label": "宝石规格及产品详情",
+      "product_information_tabs": "产品信息选项卡",
+      "description_tab": "描述",
+      "description_empty": "产品详情即将更新。",
+      "additional_information_tab": "附加信息",
+      "reviews_tab": "评论",
+      "write_review": "撰写评论",
+      "reviews_note": "此宝石的客户评价和评分将显示在此处。",
+      "shipping_returns_tab": "配送与退货",
+      "sku": "库存单位",
+      "sku_not_available": "不适用",
+      "cut": "切",
+      "certificate": "证书",
+      "gemstone_specifications": "宝石规格",
+      "weight_carats": "重量（克拉）",
+      "assurance_badges": "宝石保证徽章",
+      "unheated_natural": "未经加热 & 天然",
+      "certified_natural": "天然认证",
+      "trusted_collectors": "收藏家信赖之选",
+      "worldwide_shipping": "全球配送",
+      "people_viewing": "{{ count }} 人正在查看此内容",
+      "highlights": "要点回顾",
+      "highlight_rare": "罕见的天然星光效果",
+      "highlight_natural": "100%天然宝石",
+      "highlight_transparency": "出色的色彩和透明度",
+      "highlight_collection": "非常适合作为高级珠宝或收藏品",
+      "highlight_quality": "来自 Orelle Gemstones and Jewellery LLC, Dubai 的值得信赖的品质",
+      "price_per_carat": "每克拉价格",
+      "price_value": "价格与价值",
+      "price_value_note": "对于一颗天然、未经处理、星芒强烈的红宝石而言，其性价比极高，且市场需求旺盛。",
+      "purchase_tools": "产品购买工具",
+      "wishlist": "愿望清单",
+      "add_to_wishlist": "添加到愿望清单",
+      "added_to_wishlist": "已添加到愿望清单",
+      "wishlist_empty": "您的愿望清单是空的。",
+      "wishlist_title": "我的愿望清单",
+      "wishlist_saved_favourites": "您的收藏夹",
+      "wishlist_intro": "记录您喜爱的宝石和珠宝。",
+      "wishlist_count": {
+        "one": "您的愿望清单中有 1 件商品",
+        "other": "您的愿望清单中有 {{ count }} 个商品"
+      },
+      "share_wishlist": "分享心愿单",
+      "wishlist_empty_title": "您的愿望清单是空的",
+      "wishlist_empty_body": "保存您喜爱的宝石和珠宝，在此查看。",
+      "remove_from_wishlist": "从愿望清单中移除 {{ product }}",
+      "view_product": "查看产品",
+      "ask_question": "提出一个问题",
+      "share": "分享",
+      "whatsapp_message": "您好，我想咨询一下 {{ product }}：{{ url }}",
+      "enquire_whatsapp": "在 WhatsApp 上咨询",
+      "chat_with_team": "与我们的团队咨询这颗宝石",
+      "policy_badges": "商店政策徽章",
+      "return_policy": "15天退货政策",
+      "secure_payment": "安全支付",
+      "worldwide_delivery": "全球配送",
+      "genuine_gemstones": "100%天然宝石"
     },
     "product": {
       "add_to_cart": "添加到购物车",
@@ -407,7 +467,16 @@
       "comments_heading": {
         "one": "{{ count }} 条评论",
         "other": "{{ count }} 条评论"
-      }
+      },
+      "table_of_contents": "目录",
+      "related_articles": "相关文章",
+      "load_more": "更多文章",
+      "promo_eyebrow": "探索我们的",
+      "promo_title": "宝石系列",
+      "promo_button": "选购宝石",
+      "toc_promo_eyebrow": "探索",
+      "toc_promo_title": "稀有宝石",
+      "toc_promo_button": "查看全部"
     },
     "comment_form": {
       "email": "电子邮件",
@@ -419,6 +488,28 @@
       "post": "发布评论",
       "success_moderated": "评论已发布，等待审核",
       "success": "评论已发布"
+    },
+    "gemstone": {
+      "title": "学习宝石知识",
+      "intro": "了解宝石的功效、使用方法、珠宝创意等更多内容",
+      "search_label": "搜索文章",
+      "search_placeholder": "搜索文章、宝石、珠宝创意……",
+      "search_button": "搜索",
+      "topics": "专题",
+      "all_articles": "所有文章",
+      "read_more": "阅读更多",
+      "empty_search": "没有文章符合您的搜索条件。"
     }
+  },
+  "sections": {
+    "gemstone_editorial_home": {
+      "origins_label": "探索宝石产地",
+      "email_label": "电子邮箱地址",
+      "email_placeholder": "请输入您的电子邮件地址",
+      "newsletter_success": "感谢您的订阅。"
+    }
+  },
+  "catalog_price": {
+    "up_to": "最高可达"
   }
 }

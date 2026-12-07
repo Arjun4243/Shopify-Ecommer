@@ -244,7 +244,7 @@
     document.addEventListener('shopify:section:unload', onWishlistSectionUnload);
   }
 
-  const renderRazaGemsWishlist = () => {
+  const renderOrelle Gemstones and Jewellery LLC, DubaiWishlist = () => {
     if (!wishlistPage) return;
 
     const grid = wishlistPage.querySelector('[data-wishlist-grid]');
@@ -290,14 +290,14 @@
     if (removeButton) {
       const wishlist = getWishlistItems().filter((product) => product.handle !== removeButton.dataset.wishlistRemove);
       setWishlistItems(wishlist);
-      renderRazaGemsWishlist();
+      renderOrelle Gemstones and Jewellery LLC, DubaiWishlist();
       window.dispatchEvent(new CustomEvent('raza-gems:wishlist-updated', { detail: { count: wishlist.length } }));
     }
   });
 
-  renderRazaGemsWishlist();
-  window.addEventListener('raza-gems:wishlist-updated', renderRazaGemsWishlist);
-  window.addEventListener('storage', renderRazaGemsWishlist);
+  renderOrelle Gemstones and Jewellery LLC, DubaiWishlist();
+  window.addEventListener('raza-gems:wishlist-updated', renderOrelle Gemstones and Jewellery LLC, DubaiWishlist);
+  window.addEventListener('storage', renderOrelle Gemstones and Jewellery LLC, DubaiWishlist);
 {% endjavascript %}
 
 {% stylesheet %}

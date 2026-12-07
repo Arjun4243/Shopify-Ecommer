@@ -60,7 +60,7 @@ export function shouldDisableCrossDocumentViewTransitions(userAgent = navigator.
   const ua = userAgent || '';
   const androidWebView = /\bAndroid\b/i.test(ua) && /;\s?wv\)/i.test(ua);
   const knownInAppBrowser =
-    /\b(FBAN|FBAV|FB_IAB|FBIOS|Instagram|musical_ly|Bytedance|BytedanceWebview|trill|TikTok)(?:\b|_)/i.test(ua);
+    /\b(FBAN|FBAV|FB_IAB|FBIOS|Instagram|musical_ly|Bytedance|BytedanceWebview|trill)(?:\b|_)/i.test(ua);
   return androidWebView || knownInAppBrowser;
 }
 

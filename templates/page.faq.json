@@ -17,7 +17,7 @@
           "settings": {
             "category_key": "company",
             "title": "Company & Expertise",
-            "text": "Learn about Raza Gems LLC, our history, expertise and what makes us unique.",
+            "text": "Learn about Orelle Gemstones and Jewellery LLC, Dubai, our history, expertise and what makes us unique.",
             "icon": "diamond",
             "accent_color": "#2849c7",
             "tint_color": "#eef2ff",
@@ -65,7 +65,7 @@
           "settings": {
             "category_key": "selling",
             "title": "Selling Gemstones",
-            "text": "Information for customers who want to sell gemstones to Raza Gems LLC.",
+            "text": "Information for customers who want to sell gemstones to Orelle Gemstones and Jewellery LLC, Dubai.",
             "icon": "tag",
             "accent_color": "#2368e8",
             "tint_color": "#eaf2ff",
@@ -76,8 +76,8 @@
           "type": "faq_question",
           "settings": {
             "category_key": "company",
-            "question": "What is the primary foundation of Raza Gems LLC?",
-            "answer": "<p>Raza Gems LLC is built around natural gemstones, expert sourcing, honest guidance, and long-term customer trust.</p>",
+            "question": "What is the primary foundation of Orelle Gemstones and Jewellery LLC, Dubai?",
+            "answer": "<p>Orelle Gemstones and Jewellery LLC, Dubai is built around natural gemstones, expert sourcing, honest guidance, and long-term customer trust.</p>",
             "open_by_default": false
           }
         },
@@ -85,8 +85,8 @@
           "type": "faq_question",
           "settings": {
             "category_key": "company",
-            "question": "Who is the founder of Raza Gems LLC?",
-            "answer": "<p>Raza Gems LLC was founded and guided by Mr. Mohammad Raza and his experience in the gemstone trade.</p>",
+            "question": "Who is the founder of Orelle Gemstones and Jewellery LLC, Dubai?",
+            "answer": "<p>Orelle Gemstones and Jewellery LLC, Dubai was founded and guided by Mr. Mohammad Raza and his experience in the gemstone trade.</p>",
             "open_by_default": false
           }
         },
@@ -176,7 +176,7 @@
           "settings": {
             "category_key": "returns",
             "question": "What is the Customer Support phone number?",
-            "answer": "<p>You can contact Raza Gems support at the phone number listed on the Contact or Store Locations page.</p>",
+            "answer": "<p>You can contact Orelle Gemstones and Jewellery LLC, Dubai support at the phone number listed on the Contact or Store Locations page.</p>",
             "open_by_default": false
           }
         },
@@ -184,7 +184,7 @@
           "type": "faq_question",
           "settings": {
             "category_key": "selling",
-            "question": "Can I sell my gemstones to Raza Gems LLC?",
+            "question": "Can I sell my gemstones to Orelle Gemstones and Jewellery LLC, Dubai?",
             "answer": "<p>Yes, you can contact us with gemstone details and our team will guide you through the evaluation process.</p>",
             "open_by_default": false
           }
@@ -237,7 +237,7 @@
         "banner_heading": "FAQs",
         "breadcrumb_home": "Home",
         "breadcrumb_current": "FAQ",
-        "heading": "Raza Gems LLC: Frequently Asked Questions",
+        "heading": "Orelle Gemstones and Jewellery LLC, Dubai: Frequently Asked Questions",
         "description": "<p>Answers to all your questions regarding our natural gemstones, bespoke jewelry services, global purchases, and store locations in Dubai.</p>",
         "open_first_question": false,
         "background_color": "#fbfdff",

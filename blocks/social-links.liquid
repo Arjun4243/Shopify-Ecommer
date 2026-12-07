@@ -11,7 +11,7 @@
     {% endstyle %}
   {% endif %}
   {% liquid
-    assign social_links = 'facebook_url,instagram_url,youtube_url,tiktok_url,twitter_url,threads_url,linkedin_url,bluesky_url,snapchat_url,pinterest_url,tumblr_url,vimeo_url,custom_url' | split: ','
+    assign social_links = 'facebook_url,instagram_url,youtube_url,twitter_url,threads_url,linkedin_url,bluesky_url,snapchat_url,tumblr_url,vimeo_url,custom_url' | split: ','
   %}
 
   {% for link_key in social_links %}
@@ -28,8 +28,6 @@
             assign platform = 'instagram'
           when 'youtube_url'
             assign platform = 'youtube'
-          when 'tiktok_url'
-            assign platform = 'tiktok'
           when 'twitter_url'
             assign platform = 'twitter'
           when 'threads_url'
@@ -40,8 +38,6 @@
             assign platform = 'bluesky'
           when 'snapchat_url'
             assign platform = 'snapchat'
-          when 'pinterest_url'
-            assign platform = 'pinterest'
           when 'tumblr_url'
             assign platform = 'tumblr'
           when 'vimeo_url'
@@ -203,11 +199,6 @@
     },
     {
       "type": "url",
-      "id": "tiktok_url",
-      "label": "t:options.tiktok"
-    },
-    {
-      "type": "url",
       "id": "twitter_url",
       "label": "t:options.twitter"
     },
@@ -230,11 +221,6 @@
       "type": "url",
       "id": "snapchat_url",
       "label": "t:options.snapchat"
-    },
-    {
-      "type": "url",
-      "id": "pinterest_url",
-      "label": "t:options.pinterest"
     },
     {
       "type": "url",
