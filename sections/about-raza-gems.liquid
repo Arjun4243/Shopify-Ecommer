@@ -186,9 +186,9 @@
         {% if section.settings.quality_text != blank %}
           <div class="about-raza__rte">{{ section.settings.quality_text }}</div>
         {% endif %}
-        {% if section.settings.contact_email != blank %}
-          <a class="about-raza__email" href="mailto:{{ section.settings.contact_email | escape }}">
-            {{ section.settings.contact_label }} {{ section.settings.contact_email }}
+        {% if settings.store_email != blank %}
+          <a class="about-raza__email" href="mailto:{{ settings.store_email | escape }}">
+            {{ section.settings.contact_label }} {{ settings.store_email | escape }}
           </a>
         {% endif %}
       </div>
@@ -802,7 +802,7 @@
     { "type": "textarea", "id": "quality_heading", "label": "Quality heading", "default": "Our <em>Quality</em> Promise" },
     { "type": "richtext", "id": "quality_text", "label": "Quality text", "default": "<p>Every gemstone goes through a rigorous verification process to ensure you receive only the finest quality.</p>" },
     { "type": "text", "id": "contact_label", "label": "Email label", "default": "Email us:" },
-    { "type": "text", "id": "contact_email", "label": "Email address", "default": "info@razagems.com" }
+    { "type": "text", "id": "contact_email", "label": "Email address (legacy setting)", "default": "info@orelle.ae" }
   ],
   "blocks": [
     {

@@ -16,7 +16,7 @@
           "type": "term_item",
           "settings": {
             "title": "Acceptance of Terms",
-            "description": "<p>By visiting or using razagems.com, you accept these Terms and our Privacy Policy. You may update these Terms from time to time. Continued use means you accept all latest versions.</p>"
+            "description": "<p>By visiting or using <strong>Orelle.ae </strong>you accept these Terms and our Privacy Policy. You may update these Terms from time to time. Continued use means you accept all latest versions.</p>"
           }
         },
         "term_item_qa7Cbt": {
@@ -24,13 +24,6 @@
           "settings": {
             "title": "Privacy",
             "description": "<p>Your privacy matters to us. Our <strong>Privacy Policy</strong> explains how we collect, use, and protect your information. By using this site, you also agree to the terms in our Privacy Policy.</p>"
-          }
-        },
-        "term_item_KBecmV": {
-          "type": "term_item",
-          "settings": {
-            "title": "Who Can Use This Website",
-            "description": "<p>To use our site, you must:</p><ul><li>Be at least 18 years old (or have legal consent)</li><li>Be able to enter into a binding contract under the law</li></ul><p>If you're using the site on behalf of a company or organization, you must have the authority to agree to these Terms on their behalf.</p>"
           }
         },
         "term_item_NYbDcz": {
@@ -65,7 +58,7 @@
           "type": "term_item",
           "settings": {
             "title": "Intellectual Property",
-            "description": "<p>All content on razagems.com — including text, images, logos, product names, and designs — belongs to Orelle Gemstones and Jewellery LLC, Dubai or its partners and is protected by copyright, trademark, and other intellectual property laws.<br/><br/></p>"
+            "description": "<p>All content on <strong>Orelle.ae</strong> — including text, images, logos, product names, and designs — belongs to Orelle Gemstones and Jewellery LLC, Dubai or its partners and is protected by copyright, trademark, and other intellectual property laws.<br/><br/></p>"
           }
         },
         "term_item_CiNPP7": {
@@ -114,7 +107,6 @@
       "block_order": [
         "term_item_akWcGG",
         "term_item_qa7Cbt",
-        "term_item_KBecmV",
         "term_item_NYbDcz",
         "term_item_6RXMaR",
         "term_item_jRqLme",
@@ -129,7 +121,7 @@
       ],
       "settings": {
         "title": "Terms and Conditions - Orelle Gemstones and Jewellery LLC, Dubai",
-        "description": "<p>Welcome to razagems.com, the official website of Orelle Gemstones and Jewellery LLC, Dubai. By using this website, you agree to the following Terms and Conditions. Please read them carefully before browsing, shopping, or registering.</p>"
+        "description": "<p>Welcome to <strong>Orelle.ae,</strong> the official website of Orelle Gemstones and Jewellery LLC, Dubai. By using this website, you agree to the following Terms and Conditions. Please read them carefully before browsing, shopping, or registering.</p>"
       }
     }
   },

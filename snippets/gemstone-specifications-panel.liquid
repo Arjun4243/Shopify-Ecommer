@@ -8,6 +8,8 @@
   {% render 'gemstone-specifications-panel', product_resource: product %}
 {% enddoc %}
 
+<script src="{{ 'gemstone-specifications-panel.js' | asset_url }}" defer></script>
+
 {%- liquid
   assign gemstone_group = product_resource.metafields.custom.gemstone_group.value
   assign gemstone_type = product_resource.metafields.custom.gemstone_type.value
@@ -687,43 +689,3 @@
     }
   }
 {% endstylesheet %}
-
-{% javascript %}
-  const setupGemstoneTabs = () => {
-    document.querySelectorAll('[data-gemstone-tabs]').forEach((tabset) => {
-      const tabs = Array.from(tabset.querySelectorAll('[data-gemstone-tab]'));
-      const panels = Array.from(tabset.querySelectorAll('[data-gemstone-panel]'));
-
-      const activateTab = (target) => {
-        tabs.forEach((tab) => {
-          tab.setAttribute('aria-selected', String(tab.dataset.gemstoneTab === target));
-        });
-
-        panels.forEach((panel) => {
-          panel.hidden = panel.dataset.gemstonePanel !== target;
-        });
-      };
-
-      tabs.forEach((tab) => {
-        tab.addEventListener('click', () => activateTab(tab.dataset.gemstoneTab));
-      });
-
-      tabset.querySelectorAll('[data-gemstone-write-review]').forEach((button) => {
-        if (button.dataset.reviewHandlerAttached === 'true') return;
-
-        button.dataset.reviewHandlerAttached = 'true';
-        button.addEventListener('click', () => {
-          const reviews = button.closest('.gemstone-spec-panel__reviews');
-          const judgeMeButton = reviews?.querySelector(
-            "[data-testid='write-review-button'], .jm-action-buttons__button"
-          );
-
-          judgeMeButton?.click();
-        });
-      });
-    });
-  };
-
-  setupGemstoneTabs();
-  document.addEventListener('shopify:section:load', setupGemstoneTabs);
-{% endjavascript %}
