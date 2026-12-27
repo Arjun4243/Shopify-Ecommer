@@ -8,17 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "account_sheet": {
-    "name": "بطاقة حساب العميل",
-    "enable": "استخدام بطاقة الحساب العاجية والذهبية",
-    "button_background": "خلفية الزر",
-    "button_text": "نص الزر",
-    "serif_heading": "استخدام عناوين بخط كلاسيكي"
-  },
-  "gemstone_search": {
-    "banner_image": "Search banner image",
-    "accent_color": "Search accent color"
-  },
   "categories": {
     "banners": "لافتات",
     "basic": "أساسي",
@@ -252,7 +241,9 @@
     "video_autoplay": "سيتم كتم صوت مقاطع الفيديو بشكل افتراضي",
     "video_external": "استخدم عنوان URL لـ YouTube أو Vimeo",
     "pills_usage": "يُستخدم لعوامل التصفية المطبقة، وأكواد الخصم، واقتراحات البحث",
-    "media_type_info": "تمت تعبئة الميزات من روابط القائمة الخاصة بك"
+    "media_type_info": "تمت تعبئة الميزات من روابط القائمة الخاصة بك",
+    "shop_pay_payment_options": "يعرض شارات تقسيط Shop Pay وHSA/FSA عند توفرها.",
+    "show_physical_stores_help": "إدراج المواقع المحددة كواجهة متجر فعلية والتي يتوفر فيها المنتج في المخزون أيضًا، حتى عندما لا توفر استلام الطلب."
   },
   "names": {
     "column": "عمود",
@@ -286,7 +277,6 @@
     "collection_card": "بطاقة مجموعة",
     "collection_card_image": "صورة",
     "collection_container": "مجموعة",
-    "collection_hero": "Collection hero",
     "collection_image": "صورة المجموعة",
     "collection_info": "معلومات المجموعة",
     "collection_list": "قائمة المجموعات",
@@ -478,6 +468,12 @@
     "dairy_free": "خالٍ من منتجات الألبان",
     "default": "الافتراضي",
     "diamond": "ماسة",
+    "direction_bottom_start": "أسفل البداية",
+    "direction_center": "الوسط",
+    "direction_end": "النهاية",
+    "direction_start": "البداية",
+    "direction_top_end": "أعلى النهاية",
+    "direction_top_start": "أعلى البداية",
     "dissolve": "تلاشي",
     "dots": "نقاط",
     "dotted": "منقط",
@@ -594,6 +590,7 @@
     "perfume": "عطر",
     "pill": "شكل بيضاوي",
     "pills": "أشكال بيضاوية",
+    "pinterest": "Pinterest",
     "pixel": "بكسل",
     "plane": "طائرة",
     "plant": "نبات",
@@ -639,9 +636,11 @@
     "social_facebook": "اجتماعي: Facebook",
     "social_instagram": "اجتماعي: Instagram",
     "social_linkedin": "اجتماعي: LinkedIn",
+    "social_pinterest": "اجتماعي: Pinterest",
     "social_snapchat": "اجتماعي: Snapchat",
     "social_spotify": "اجتماعي: Spotify",
     "social_threads": "اجتماعي: Threads",
+    "social_tiktok": "اجتماعي: TikTok",
     "social_tumblr": "اجتماعي: Tumblr",
     "social_twitter": "اجتماعي: X (Twitter)",
     "social_whatsapp": "اجتماعي: WhatsApp",
@@ -667,6 +666,7 @@
     "threads": "Threads",
     "thumbnails": "صور مصغرة",
     "tight": "متقارب",
+    "tiktok": "TikTok",
     "top": "أعلى",
     "top_left": "أعلى اليسار",
     "top_right": "أعلى اليمين",
@@ -852,7 +852,6 @@
     "inventory_threshold": "حد المخزون المنخفض",
     "inverse": "معكوس",
     "inverse_logo": "شعار معكوس",
-    "installments": "الأقساط",
     "integrated_button": "زر مدمج",
     "items_to_show": "العناصر المطلوب عرضها",
     "label": "التسمية",
@@ -1103,7 +1102,9 @@
     "top_row_text": "نص الصف العلوي",
     "bottom_row_background": "خلفية الصف السفلي",
     "bottom_row_text": "نص الصف السفلي",
-    "tablet_aspect_ratio": "نسبة أبعاد الصورة على الجهاز اللوحي"
+    "customer_account_menu": "قائمة حساب العميل",
+    "shop_pay_payment_options": "إظهار خيارات دفع Shop Pay",
+    "show_physical_stores": "إظهار المتاجر الفعلية"
   },
   "text_defaults": {
     "accordion_heading": "عنوان القائمة المنسدلة",

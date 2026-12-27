@@ -8,17 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "account_sheet": {
-    "name": "כרטיס חשבון לקוח",
-    "enable": "שימוש בכרטיס חשבון בגווני שנהב וזהב",
-    "button_background": "רקע הכפתור",
-    "button_text": "טקסט הכפתור",
-    "serif_heading": "שימוש בכותרות בגופן סריף קלאסי"
-  },
-  "gemstone_search": {
-    "banner_image": "Search banner image",
-    "accent_color": "Search accent color"
-  },
   "categories": {
     "banners": "באנרים",
     "basic": "בסיסי",
@@ -252,7 +241,9 @@
     "video_autoplay": "סרטונים יושתקו כברירת מחדל",
     "video_external": "השתמש בכתובת URL של YouTube או Vimeo",
     "pills_usage": "משמש למסננים שהוחלו, קודי הנחה והצעות חיפוש",
-    "media_type_info": "התכונות מאוכלסות מקישורי התפריט שלך"
+    "media_type_info": "התכונות מאוכלסות מקישורי התפריט שלך",
+    "shop_pay_payment_options": "מציג תגים של תשלומי Shop Pay ו-HSA/FSA כשהם זמינים.",
+    "show_physical_stores_help": "הצג גם מיקומים המסומנים כחזית חנות פיזית שהמוצר זמין בהם במלאי, גם כאשר הם לא מציעים איסוף."
   },
   "names": {
     "column": "עמודה",
@@ -286,7 +277,6 @@
     "collection_card": "כרטיס אוסף",
     "collection_card_image": "תמונה",
     "collection_container": "אוסף",
-    "collection_hero": "Collection hero",
     "collection_image": "תמונת אוסף",
     "collection_info": "פרטי האוסף",
     "collection_list": "רשימת אוספים",
@@ -594,6 +584,7 @@
     "perfume": "בושם",
     "pill": "גלולה",
     "pills": "גלולות",
+    "pinterest": "Pinterest",
     "pixel": "פיקסל",
     "plane": "מטוס",
     "plant": "צמח",
@@ -639,9 +630,11 @@
     "social_facebook": "חברתי: Facebook",
     "social_instagram": "חברתי: Instagram",
     "social_linkedin": "חברתי: LinkedIn",
+    "social_pinterest": "חברתי: Pinterest",
     "social_snapchat": "חברתי: Snapchat",
     "social_spotify": "חברתי: Spotify",
     "social_threads": "חברתי: Threads",
+    "social_tiktok": "חברתי: TikTok",
     "social_tumblr": "חברתי: Tumblr",
     "social_twitter": "חברתי: X (Twitter)",
     "social_whatsapp": "חברתי: WhatsApp",
@@ -667,6 +660,7 @@
     "threads": "Threads",
     "thumbnails": "תמונות ממוזערות",
     "tight": "צפוף",
+    "tiktok": "TikTok",
     "top": "עליון",
     "top_left": "למעלה משמאל",
     "top_right": "למעלה מימין",
@@ -687,7 +681,13 @@
     "wide": "רחב",
     "youtube": "YouTube",
     "with_hints": "עם רמזים",
-    "below_media": "מתחת למדיה"
+    "below_media": "מתחת למדיה",
+    "direction_bottom_start": "למטה, התחלה",
+    "direction_center": "מרכז",
+    "direction_end": "סוף",
+    "direction_start": "התחלה",
+    "direction_top_end": "למעלה, סוף",
+    "direction_top_start": "למעלה, התחלה"
   },
   "settings": {
     "accordion": "אקורדיון",
@@ -852,7 +852,6 @@
     "inventory_threshold": "סף למלאי נמוך",
     "inverse": "הפוך",
     "inverse_logo": "לוגו הפוך",
-    "installments": "תשלומים",
     "integrated_button": "לחצן משולב",
     "items_to_show": "פריטים להצגה",
     "label": "תווית",
@@ -1103,7 +1102,9 @@
     "top_row_text": "טקסט לשורה העליונה",
     "bottom_row_background": "רקע לשורה התחתונה",
     "bottom_row_text": "טקסט לשורה התחתונה",
-    "tablet_aspect_ratio": "יחס גובה-רוחב בטאבלט"
+    "customer_account_menu": "תפריט חשבון לקוח",
+    "shop_pay_payment_options": "הצגת אפשרויות תשלום של Shop Pay",
+    "show_physical_stores": "הצגת חנויות פיזיות"
   },
   "text_defaults": {
     "accordion_heading": "כותרת אקורדיון",

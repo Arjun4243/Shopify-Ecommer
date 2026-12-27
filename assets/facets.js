@@ -288,7 +288,8 @@ class FacetInputsComponent extends Component {
 
     if (inputElement.checked) url.searchParams.delete(inputElement.name, inputElement.value);
 
-    sectionRenderer.getSectionHTML(this.sectionId, true, url);
+    // A failed prefetch is ignored because the click renders the section again.
+    sectionRenderer.getSectionHTML(this.sectionId, true, url).catch(() => {});
   }
 
   /**
@@ -325,12 +326,6 @@ if (!customElements.get('facet-inputs-component')) {
  * @typedef {Object} PriceFacetRefs
  * @property {HTMLInputElement} minInput - The minimum price input
  * @property {HTMLInputElement} maxInput - The maximum price input
- * @property {HTMLInputElement} [minRange] - The minimum price range slider
- * @property {HTMLInputElement} [maxRange] - The maximum price range slider
- * @property {HTMLElement} [rangeWrapper] - The range slider wrapper
- * @property {HTMLElement} [minRangeValue] - The minimum price value label
- * @property {HTMLElement} [maxRangeValue] - The maximum price value label
- * @property {HTMLElement} [selectedRangeValue] - The selected maximum price label
  */
 
 /**
@@ -346,23 +341,41 @@ class PriceFacetComponent extends Component {
   connectedCallback() {
     super.connectedCallback();
     this.addEventListener('keydown', this.#onKeyDown);
-    this.refs.minRange?.addEventListener('input', this.#syncInputsFromRange);
-    this.refs.maxRange?.addEventListener('input', this.#syncInputsFromRange);
-    this.refs.minRange?.addEventListener('change', this.updatePriceFilterAndResults);
-    this.refs.maxRange?.addEventListener('change', this.updatePriceFilterAndResults);
+    this.addEventListener('focusin', this.#onFocusIn);
+    this.addEventListener('focusout', this.#onFocusOut);
     this.currency = this.dataset.currency ?? 'USD';
     this.moneyFormat = this.#extractMoneyPlaceholder(this.dataset.moneyFormat ?? '{{amount}}');
-    this.#syncRangeUi();
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
     this.removeEventListener('keydown', this.#onKeyDown);
-    this.refs.minRange?.removeEventListener('input', this.#syncInputsFromRange);
-    this.refs.maxRange?.removeEventListener('input', this.#syncInputsFromRange);
-    this.refs.minRange?.removeEventListener('change', this.updatePriceFilterAndResults);
-    this.refs.maxRange?.removeEventListener('change', this.updatePriceFilterAndResults);
+    this.removeEventListener('focusin', this.#onFocusIn);
+    this.removeEventListener('focusout', this.#onFocusOut);
   }
+
+  /**
+   * Marks the focused price input so a section morph triggered by the other price input
+   * refreshes server-owned attributes without clobbering digits the shopper is still typing.
+   * skipsValueUpdate wants the marker on both nodes plus live focus; PRESERVED_ATTRIBUTES
+   * supplies the incoming node's copy, and it ignores empty values, hence 'true' and not ''.
+   * @param {FocusEvent} event
+   */
+  #onFocusIn = (event) => {
+    if (!(event.target instanceof HTMLInputElement)) return;
+    event.target.setAttribute('data-skip-value-update', 'true');
+  };
+
+  /**
+   * Clears the marker when the edit ends. Hygiene rather than load-bearing: skipsValueUpdate
+   * requires live focus too, so a marker left behind is inert once focus moves on.
+   * `change` fires before `focusout`, so the typed value is already applied by this point.
+   * @param {FocusEvent} event
+   */
+  #onFocusOut = (event) => {
+    if (!(event.target instanceof HTMLInputElement)) return;
+    event.target.removeAttribute('data-skip-value-update');
+  };
 
   /**
    * Extracts the placeholder from a money format string, removing currency symbols.
@@ -388,12 +401,11 @@ class PriceFacetComponent extends Component {
   /**
    * Updates price filter and results
    */
-  updatePriceFilterAndResults = () => {
+  updatePriceFilterAndResults() {
     const { minInput, maxInput } = this.refs;
 
     this.#adjustToValidValues(minInput);
     this.#adjustToValidValues(maxInput);
-    this.#syncRangeFromInputs();
 
     const facetsForm = this.closest('facets-form-component');
     if (!(facetsForm instanceof FacetsFormComponent)) return;
@@ -401,7 +413,7 @@ class PriceFacetComponent extends Component {
     facetsForm.updateFilters();
     this.#setMinAndMaxValues();
     this.#updateSummary();
-  };
+  }
 
   /**
    * Parses a formatted money value into minor units
@@ -434,78 +446,6 @@ class PriceFacetComponent extends Component {
     } else if (value > max) {
       input.value = formatMoney(max, moneyFormat, currency);
     }
-  }
-
-  #parseRangeValue(value, fallback = 0) {
-    const parsed = Number.parseFloat((value ?? '').replace(/[^\d.-]/g, ''));
-    return Number.isFinite(parsed) ? parsed : fallback;
-  }
-
-  #formatRangeValue(value) {
-    const symbol = this.dataset.currencySymbol ?? '';
-    const formatted = new Intl.NumberFormat(undefined, {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    }).format(value);
-
-    return `${symbol} ${formatted}`.trim();
-  }
-
-  #syncInputsFromRange = () => {
-    const { minInput, maxInput, minRange, maxRange } = this.refs;
-    if (!minRange || !maxRange) return;
-
-    const rangeMax = this.#parseRangeValue(maxRange.max, 0);
-    let min = this.#parseRangeValue(minRange.value, 0);
-    let max = this.#parseRangeValue(maxRange.value, rangeMax);
-
-    if (min > max) {
-      if (document.activeElement === minRange) {
-        max = min;
-        maxRange.value = String(max);
-      } else {
-        min = max;
-        minRange.value = String(min);
-      }
-    }
-
-    minInput.value = min > 0 ? String(min) : '';
-    maxInput.value = max < rangeMax ? String(max) : '';
-    this.#setMinAndMaxValues();
-    this.#syncRangeUi();
-    this.#updateSummary();
-  };
-
-  #syncRangeFromInputs() {
-    const { minInput, maxInput, minRange, maxRange } = this.refs;
-    if (!minRange || !maxRange) return;
-
-    const rangeMax = this.#parseRangeValue(maxRange.max, 0);
-    let min = minInput.value ? this.#parseRangeValue(minInput.value, 0) : 0;
-    let max = maxInput.value ? this.#parseRangeValue(maxInput.value, rangeMax) : rangeMax;
-
-    min = Math.min(Math.max(min, 0), rangeMax);
-    max = Math.min(Math.max(max, min), rangeMax);
-
-    minRange.value = String(min);
-    maxRange.value = String(max);
-    this.#syncRangeUi();
-  }
-
-  #syncRangeUi() {
-    const { minRange, maxRange, rangeWrapper, minRangeValue, maxRangeValue, selectedRangeValue } = this.refs;
-    if (!minRange || !maxRange) return;
-
-    const rangeMax = this.#parseRangeValue(maxRange.max, 0);
-    const min = this.#parseRangeValue(minRange.value, 0);
-    const max = this.#parseRangeValue(maxRange.value, rangeMax);
-    const progress = rangeMax > min ? ((max - min) / (rangeMax - min)) * 100 : 100;
-    rangeWrapper?.style.setProperty('--catalog-price-progress', `${progress}%`);
-    maxRange.min = String(min);
-
-    if (minRangeValue) minRangeValue.textContent = this.#formatRangeValue(min);
-    if (maxRangeValue) maxRangeValue.textContent = this.#formatRangeValue(rangeMax);
-    if (selectedRangeValue) selectedRangeValue.textContent = this.#formatRangeValue(max);
   }
 
   /**
@@ -617,7 +557,7 @@ class FacetClearComponent extends Component {
     const { clearButton } = this.refs;
     if (clearButton instanceof Element) {
       const filters =
-        event instanceof SearchUpdateEvent ? event.search?.productFilters ?? [] : event.productFilters ?? [];
+        event instanceof SearchUpdateEvent ? (event.search?.productFilters ?? []) : (event.productFilters ?? []);
       clearButton.classList.toggle('facets__clear--active', filters.length > 0);
     }
   };
@@ -689,7 +629,7 @@ class FacetRemoveComponent extends Component {
     if (clearButton instanceof Element) {
       const activeClass = this.getAttribute('active-class') || 'active';
       const filters =
-        event instanceof SearchUpdateEvent ? event.search?.productFilters ?? [] : event.productFilters ?? [];
+        event instanceof SearchUpdateEvent ? (event.search?.productFilters ?? []) : (event.productFilters ?? []);
       clearButton.classList.toggle(activeClass, filters.length > 0);
     }
   };
@@ -703,14 +643,18 @@ if (!customElements.get('facet-remove-component')) {
  * Handles sorting filter functionality
  *
  * @typedef {Object} SortingFilterRefs
- * @property {HTMLDetailsElement} details - The details element
- * @property {HTMLElement} summary - The summary element
- * @property {HTMLElement} listbox - The listbox element
+ * @property {HTMLDetailsElement} [details] - The details element, absent when `data-sort-control` is `select`
+ * @property {HTMLElement} [summary] - The summary element
+ * @property {HTMLElement} [listbox] - The listbox element
  *
  * @extends {Component}
  */
 class SortingFilterComponent extends Component {
-  requiredRefs = ['details', 'summary', 'listbox'];
+  connectedCallback() {
+    // The select variant renders none of the dropdown's refs, so only the dropdown requires them.
+    this.requiredRefs = this.dataset.sortControl === 'select' ? [] : ['details', 'summary', 'listbox'];
+    super.connectedCallback();
+  }
 
   /**
    * Handles keyboard navigation in the sorting dropdown
@@ -852,43 +796,9 @@ class SortingFilterComponent extends Component {
       this.closest('facets-form-component') || this.closest('.shopify-section')?.querySelector('facets-form-component');
 
     if (!(facetsForm instanceof FacetsFormComponent)) return;
-    const isMobile = window.innerWidth < 750;
-
-    const shouldDisable = this.dataset.shouldUseSelectOnMobile === 'true';
-
-    // Because we have a select element on mobile and a bunch of radio buttons on desktop,
-    // we need to disable the input during "form-submission" to prevent duplicate entries.
-    if (shouldDisable) {
-      if (isMobile) {
-        const inputs = this.querySelectorAll('input[name="sort_by"]');
-        inputs.forEach((input) => {
-          if (!(input instanceof HTMLInputElement)) return;
-          input.disabled = true;
-        });
-      } else {
-        const selectElement = this.querySelector('select[name="sort_by"]');
-        if (!(selectElement instanceof HTMLSelectElement)) return;
-        selectElement.disabled = true;
-      }
-    }
 
     facetsForm.updateFilters();
     this.updateFacetStatus(event);
-
-    // Re-enable the input after the form-submission
-    if (shouldDisable) {
-      if (isMobile) {
-        const inputs = this.querySelectorAll('input[name="sort_by"]');
-        inputs.forEach((input) => {
-          if (!(input instanceof HTMLInputElement)) return;
-          input.disabled = false;
-        });
-      } else {
-        const selectElement = this.querySelector('select[name="sort_by"]');
-        if (!(selectElement instanceof HTMLSelectElement)) return;
-        selectElement.disabled = false;
-      }
-    }
 
     // Close the details element when a value is selected
     const { details } = this.refs;
@@ -910,7 +820,7 @@ class SortingFilterComponent extends Component {
     if (!(facetStatus instanceof FacetStatusComponent)) return;
 
     facetStatus.textContent =
-      event.target.value !== details.dataset.defaultSortBy ? event.target.dataset.optionName ?? '' : '';
+      event.target.value !== details.dataset.defaultSortBy ? (event.target.dataset.optionName ?? '') : '';
   }
 }
 
@@ -1014,7 +924,7 @@ class FacetStatusComponent extends Component {
     const currency = facetStatus.dataset.currency || '';
     const minInputNum = this.#parseCents(minInputValue, '0', currency);
     const maxInputNum = this.#parseCents(maxInputValue, facetStatus.dataset.rangeMax, currency);
-    facetStatus.innerHTML = `${this.#formatMoney(minInputNum)}–${this.#formatMoney(maxInputNum)}`;
+    facetStatus.innerHTML = `<bdi>${this.#formatMoney(minInputNum)}–${this.#formatMoney(maxInputNum)}</bdi>`;
   }
 
   /**

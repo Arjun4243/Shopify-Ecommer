@@ -8,17 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "account_sheet": {
-    "name": "การ์ดบัญชีลูกค้า",
-    "enable": "ใช้การ์ดบัญชีสีงาช้างและสีทอง",
-    "button_background": "พื้นหลังปุ่ม",
-    "button_text": "ข้อความปุ่ม",
-    "serif_heading": "ใช้หัวเรื่องแบบเซอริฟคลาสสิก"
-  },
-  "gemstone_search": {
-    "banner_image": "Search banner image",
-    "accent_color": "Search accent color"
-  },
   "names": {
     "404": "404",
     "colors": "จานสี",
@@ -61,7 +50,6 @@
     "collection": "คอลเลกชัน",
     "collection_card": "การ์ดคอลเลกชัน",
     "collection_container": "คอลเลกชัน",
-    "collection_hero": "Collection hero",
     "collection_image": "รูปภาพคอลเลกชัน",
     "collection_info": "ข้อมูลคอลเลกชัน",
     "collection_list": "รายการคอลเลกชัน",
@@ -342,7 +330,6 @@
     "icon_background": "พื้นหลังไอคอน",
     "icons": "ไอคอน",
     "image_border_radius": "รัศมีมุมของรูปภาพ",
-    "installments": "การผ่อนชำระ",
     "integrated_button": "ปุ่มในตัว",
     "language_selector": "ตัวเลือกภาษา",
     "large": "ใหญ่",
@@ -596,7 +583,9 @@
     "selected_button_style": "สไตล์ปุ่มที่เลือก",
     "open_by_default": "เปิดตามค่าเริ่มต้น",
     "title_preset": "พรีเซ็ตชื่อ",
-    "tablet_aspect_ratio": "อัตราส่วนภาพบนแท็บเล็ต"
+    "customer_account_menu": "เมนูบัญชีผู้ใช้ของลูกค้า",
+    "shop_pay_payment_options": "แสดงตัวเลือกการชำระเงิน Shop Pay",
+    "show_physical_stores": "แสดงร้านค้าจริง"
   },
   "options": {
     "apple": "Apple",
@@ -656,6 +645,7 @@
     "paw_print": "รอยเท้าสัตว์",
     "pepper": "พริกไทย",
     "perfume": "น้ำหอม",
+    "pinterest": "Pinterest",
     "plane": "เครื่องบิน",
     "plant": "ต้นไม้",
     "portrait": "แนวตั้ง",
@@ -679,6 +669,7 @@
     "star": "ดาว",
     "start": "เริ่มต้น",
     "stopwatch": "นาฬิกาจับเวลา",
+    "tiktok": "TikTok",
     "truck": "รถบรรทุก",
     "tumblr": "Tumblr",
     "twitter": "X (Twitter)",
@@ -848,9 +839,11 @@
     "social_facebook": "โซเชียล: Facebook",
     "social_instagram": "โซเชียล: Instagram",
     "social_linkedin": "โซเชียล: LinkedIn",
+    "social_pinterest": "โซเชียล: Pinterest",
     "social_snapchat": "โซเชียล: Snapchat",
     "social_spotify": "โซเชียล: Spotify",
     "social_threads": "โซเชียล: Threads",
+    "social_tiktok": "โซเชียล: TikTok",
     "social_tumblr": "โซเชียล: Tumblr",
     "social_twitter": "โซเชียล: X (Twitter)",
     "social_whatsapp": "โซเชียล: WhatsApp",
@@ -868,7 +861,13 @@
     "below_media": "ใต้สื่อ",
     "full_frame": "เต็มเฟรม",
     "icons": "ไอคอน",
-    "input_field": "ช่องกรอกข้อมูล"
+    "input_field": "ช่องกรอกข้อมูล",
+    "direction_bottom_start": "ล่างซ้าย",
+    "direction_center": "ตรงกลาง",
+    "direction_end": "ขวา",
+    "direction_start": "ซ้าย",
+    "direction_top_end": "บนขวา",
+    "direction_top_start": "บนซ้าย"
   },
   "content": {
     "advanced": "ขั้นสูง",
@@ -1120,7 +1119,9 @@
     "page_text_color_default_info": "ค่าเริ่มต้นสำหรับส่วนของธีม",
     "actions_display_style": "ใช้ไอคอนเสมอบนมือถือ",
     "edit_input_field_in_theme_settings": "แก้ไขช่องกรอกข้อมูลใน[การตั้งค่าธีม](/editor?context=theme&category=input%20fields)",
-    "edit_variants_in_theme_settings": "แก้ไขสไตล์ตัวเลือกสินค้าใน[การตั้งค่าธีม](/editor?context=theme&category=variant%20pickers)"
+    "edit_variants_in_theme_settings": "แก้ไขสไตล์ตัวเลือกสินค้าใน[การตั้งค่าธีม](/editor?context=theme&category=variant%20pickers)",
+    "shop_pay_payment_options": "แสดงเครื่องหมายการผ่อนชำระผ่าน Shop Pay และ HSA/FSA เมื่อมีให้บริการ",
+    "show_physical_stores_help": "แสดงรายการตำแหน่งที่ตั้งที่ทำเครื่องหมายว่าเป็นหน้าร้านจริงและมีสินค้าในสต็อกด้วย แม้ว่าจะไม่มีบริการการรับก็ตาม"
   },
   "categories": {
     "basic": "พื้นฐาน",

@@ -8,17 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "account_sheet": {
-    "name": "Carte du compte client",
-    "enable": "Utiliser une carte de compte ivoire et dorée",
-    "button_background": "Arrière-plan du bouton",
-    "button_text": "Texte du bouton",
-    "serif_heading": "Utiliser des titres avec empattements classiques"
-  },
-  "gemstone_search": {
-    "banner_image": "Search banner image",
-    "accent_color": "Search accent color"
-  },
   "names": {
     "404": "404",
     "custom_section": "Section personnalisée",
@@ -63,7 +52,6 @@
     "collection": "Collection",
     "collection_card": "Carte de collection",
     "collection_container": "Collection",
-    "collection_hero": "Collection hero",
     "collection_image": "Image de collection",
     "collection_info": "Informations sur la collection",
     "collection_list": "Liste de collections",
@@ -347,7 +335,6 @@
     "icon_background": "Arrière-plan de l'icône",
     "icons": "Icônes",
     "image_border_radius": "Rayon de la bordure de l'image",
-    "installments": "Échéances",
     "integrated_button": "Bouton intégré",
     "language_selector": "Sélecteur de langue",
     "large": "Grande",
@@ -596,7 +583,9 @@
     "selected_button_style": "Style de bouton sélectionné",
     "open_by_default": "Ouvert par défaut",
     "title_preset": "Préréglage du titre",
-    "tablet_aspect_ratio": "Format d’image sur tablette"
+    "customer_account_menu": "Menu du compte client",
+    "shop_pay_payment_options": "Afficher les options de paiement Shop Pay",
+    "show_physical_stores": "Afficher les magasins physiques"
   },
   "options": {
     "apple": "Pomme",
@@ -615,6 +604,12 @@
     "custom": "Personnalisé",
     "dairy_free": "Sans produits laitiers",
     "dairy": "Produit laitier",
+    "direction_bottom_start": "En bas à gauche",
+    "direction_center": "Centre",
+    "direction_end": "Droite",
+    "direction_start": "Gauche",
+    "direction_top_end": "En haut à droite",
+    "direction_top_start": "En haut à gauche",
     "dropdowns": "Listes déroulantes",
     "dots": "Points",
     "dryer": "Sèche-linge",
@@ -642,6 +637,7 @@
     "paw_print": "Empreinte de patte",
     "pepper": "Poivre",
     "perfume": "Parfum",
+    "pinterest": "Pinterest",
     "plane": "Avion",
     "plant": "Plante",
     "price_tag": "Étiquette de prix",
@@ -659,6 +655,7 @@
     "star": "Étoile",
     "start": "Début",
     "stopwatch": "Chronomètre",
+    "tiktok": "TikTok",
     "truck": "Camion",
     "tumblr": "Tumblr",
     "twitter": "X (Twitter)",
@@ -849,9 +846,11 @@
     "social_facebook": "Social : Facebook",
     "social_instagram": "Social : Instagram",
     "social_linkedin": "Social : LinkedIn",
+    "social_pinterest": "Social : Pinterest",
     "social_snapchat": "Social : Snapchat",
     "social_spotify": "Social : Spotify",
     "social_threads": "Social : Threads",
+    "social_tiktok": "Social : TikTok",
     "social_tumblr": "Social : Tumblr",
     "social_twitter": "Social : X (Twitter)",
     "social_whatsapp": "Social : WhatsApp",
@@ -1120,7 +1119,9 @@
     "page_text_color_default_info": "Par défaut pour les sections du thème",
     "actions_display_style": "Les icônes sont toujours utilisées sur mobile",
     "edit_input_field_in_theme_settings": "Modifier le champ de saisie dans les [paramètres du thème](/editor?context=theme&category=input%20fields)",
-    "edit_variants_in_theme_settings": "Modifier le style des variantes dans les [paramètres du thème](/editor?context=theme&category=variant%20pickers)"
+    "edit_variants_in_theme_settings": "Modifier le style des variantes dans les [paramètres du thème](/editor?context=theme&category=variant%20pickers)",
+    "shop_pay_payment_options": "Affiche les badges du paiement en plusieurs fois avec Shop Pay et HSA/FSA lorsqu’ils sont disponibles.",
+    "show_physical_stores_help": "Afficher également les emplacements marqués comme magasin physique qui ont le produit en stock, même s’ils ne proposent pas la collecte."
   },
   "categories": {
     "basic": "De base",

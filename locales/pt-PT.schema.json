@@ -8,17 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "account_sheet": {
-    "name": "Cartão da conta do cliente",
-    "enable": "Usar cartão de conta marfim e dourado",
-    "button_background": "Fundo do botão",
-    "button_text": "Texto do botão",
-    "serif_heading": "Usar títulos com serifas clássicas"
-  },
-  "gemstone_search": {
-    "banner_image": "Search banner image",
-    "accent_color": "Search accent color"
-  },
   "names": {
     "404": "404",
     "colors": "Paleta de cores",
@@ -64,7 +53,6 @@
     "collection": "Coleção",
     "collection_card": "Cartão de coleção",
     "collection_container": "Coleção",
-    "collection_hero": "Collection hero",
     "collection_image": "Imagem da coleção",
     "collection_info": "Informações da coleção",
     "collection_list": "Lista de coleções",
@@ -360,7 +348,6 @@
     "icon_background": "Fundo do ícone",
     "icons": "Ícones",
     "image_border_radius": "Raio do canto da imagem",
-    "installments": "Prestações",
     "integrated_button": "Botão integrado",
     "language_selector": "Seletor de idioma",
     "large": "Grande",
@@ -596,7 +583,9 @@
     "selected_button_style": "Estilo do botão selecionado",
     "open_by_default": "Aberto por predefinição",
     "title_preset": "Predefinição do título",
-    "tablet_aspect_ratio": "Proporção da imagem no tablet"
+    "customer_account_menu": "Menu da conta de cliente",
+    "shop_pay_payment_options": "Mostrar opções de pagamento do Shop Pay",
+    "show_physical_stores": "Mostrar lojas físicas"
   },
   "options": {
     "apple": "Maçã",
@@ -656,6 +645,7 @@
     "paw_print": "Pegada",
     "pepper": "Pimenta",
     "perfume": "Perfume",
+    "pinterest": "Pinterest",
     "plane": "Avião",
     "plant": "Planta",
     "portrait": "Retrato",
@@ -679,6 +669,7 @@
     "star": "Estrela",
     "start": "Início",
     "stopwatch": "Cronómetro",
+    "tiktok": "TikTok",
     "truck": "Camião",
     "tumblr": "Tumblr",
     "twitter": "X (Twitter)",
@@ -848,9 +839,11 @@
     "social_facebook": "Social: Facebook",
     "social_instagram": "Social: Instagram",
     "social_linkedin": "Social: LinkedIn",
+    "social_pinterest": "Social: Pinterest",
     "social_snapchat": "Social: Snapchat",
     "social_spotify": "Social: Spotify",
     "social_threads": "Social: Threads",
+    "social_tiktok": "Social: TikTok",
     "social_tumblr": "Social: Tumblr",
     "social_twitter": "Social: X (Twitter)",
     "social_whatsapp": "Social: WhatsApp",
@@ -868,7 +861,13 @@
     "below_media": "Abaixo do conteúdo multimédia",
     "full_frame": "Ecrã inteiro",
     "icons": "Ícones",
-    "input_field": "Campo de introdução"
+    "input_field": "Campo de introdução",
+    "direction_bottom_start": "Inferior esquerdo",
+    "direction_center": "Centro",
+    "direction_end": "Direita",
+    "direction_start": "Esquerda",
+    "direction_top_end": "Superior direito",
+    "direction_top_start": "Superior esquerdo"
   },
   "content": {
     "advanced": "Avançado",
@@ -1120,7 +1119,9 @@
     "page_text_color_default_info": "Predefinição para as secções do tema",
     "actions_display_style": "Os ícones são sempre utilizados em telemóvel",
     "edit_input_field_in_theme_settings": "Editar campo de introdução nas [definições do tema](/editor?context=theme&category=input%20fields)",
-    "edit_variants_in_theme_settings": "Edite o estilo da variante nas [definições do tema](/editor?context=theme&category=variant%20pickers)"
+    "edit_variants_in_theme_settings": "Edite o estilo da variante nas [definições do tema](/editor?context=theme&category=variant%20pickers)",
+    "shop_pay_payment_options": "Apresenta os selos das Prestações do Shop Pay e de HSA/FSA quando disponíveis.",
+    "show_physical_stores_help": "Listar também as localizações marcadas como loja física que têm o produto em stock, mesmo quando não oferecem recolha."
   },
   "categories": {
     "basic": "Básico",

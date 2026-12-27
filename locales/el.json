@@ -8,44 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "customer_profile": {
-    "description": "Your personal details and saved addresses, all in one place.",
-    "personal_details": "Personal details",
-    "edit_profile": "Edit profile",
-    "addresses": "Addresses",
-    "manage_addresses": "Manage addresses",
-    "no_address": "You have not added an address yet.",
-    "sign_in_heading": "Welcome to your account",
-    "sign_in_message": "Sign in to view your personal details and saved addresses."
-  },
-  "gemstone_search": {
-    "breadcrumb": "Breadcrumb",
-    "home": "Home",
-    "heading": "Search results for",
-    "summary": "Showing {{ count }} results related to “{{ terms }}”",
-    "count": "{{ count }} products found",
-    "filters": "Filter results",
-    "availability": "Availability",
-    "type": "Gemstone type",
-    "weight": "Carat weight",
-    "shape": "Shape",
-    "color": "Color",
-    "price": "Price range",
-    "min_price": "Minimum price",
-    "max_price": "Maximum price",
-    "sort": "Sort by:",
-    "relevance": "Relevance",
-    "price_ascending": "Price: low to high",
-    "price_descending": "Price: high to low",
-    "title_ascending": "Name: A to Z",
-    "grid_view": "Grid view",
-    "list_view": "List view",
-    "in_stock": "In stock",
-    "out_of_stock": "Out of stock",
-    "carat_unit": "ct",
-    "empty": "No products match your search and filters.",
-    "page_filters": "Filters apply to products on this page. Use pagination to browse more search results."
-  },
   "blocks": {
     "load_video": "Φόρτωση βίντεο: {{ description }}",
     "sold_out": "Εξαντλήθηκε",
@@ -122,7 +84,16 @@
     "price_filter_low": "Χαμηλή τιμή",
     "price_filter_high": "Υψηλή τιμή",
     "view_disclosure_information_for_product": "Προβολή πληροφοριών γνωστοποίησης για {{ product_title }}",
-    "show_submenu": "Εμφάνιση υπομενού {{ title }}"
+    "show_submenu": "Εμφάνιση υπομενού {{ title }}",
+    "link_to_product": "Προϊόν: {{ title }}",
+    "link_to_blog": "Ιστολόγιο (blog): {{ title }}",
+    "link_to_page": "Σελίδα: {{ title }}",
+    "link_to_article": "Άρθρο: {{ title }}",
+    "link_to_policy": "Πολιτική: {{ title }}",
+    "link_to_home": "Αρχική σελίδα",
+    "link_to_catalog": "Όλα τα προϊόντα",
+    "link_to_collections": "Όλες οι συλλογές",
+    "link_to_collection": "Συλλογή: {{ title }}"
   },
   "actions": {
     "add_to_cart": "Προσθήκη στο καλάθι",
@@ -319,11 +290,30 @@
     "view_cart": "Προβολή καλαθιού",
     "your_cart": "Το καλάθι σας",
     "items_added_to_cart": {
-      "one": "1 προϊόν προστέθηκε στο καλάθι σας",
+      "one": "Προστέθηκε {{ count }} κομμάτι στο καλάθι",
       "other": "{{ count }} προϊόντα προστέθηκαν στο καλάθι"
     },
     "quick_order_list": "Λίστα Quick orders",
-    "product_disclosures": "Γνωστοποιήσεις προϊόντος"
+    "product_disclosures": "Γνωστοποιήσεις προϊόντος",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Συμπεριλαμβάνονται οι δασμοί και οι φόροι. Οι εκπτώσεις, οι χρεώσεις και η <a href=\"{{ link }}\">αποστολή</a> υπολογίζονται κατά την ολοκλήρωση αγοράς.",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Συμπεριλαμβάνονται οι δασμοί και οι φόροι. Οι χρεώσεις και η αποστολή υπολογίζονται κατά την ολοκλήρωση αγοράς.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_with_fees": "Συμπεριλαμβάνονται οι δασμοί και οι φόροι. Οι εκπτώσεις, οι χρεώσεις και η αποστολή υπολογίζονται κατά την ολοκλήρωση αγοράς.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts_with_fees": "Συμπεριλαμβάνονται οι δασμοί και οι φόροι. Οι χρεώσεις και η αποστολή υπολογίζονται κατά την ολοκλήρωση αγοράς.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Συμπεριλαμβάνονται οι δασμοί. Οι φόροι, οι εκπτώσεις, οι χρεώσεις και η <a href=\"{{ link }}\">αποστολή</a> υπολογίζονται κατά την ολοκλήρωση αγοράς.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Συμπεριλαμβάνονται οι δασμοί. Οι χρεώσεις και η αποστολή υπολογίζονται κατά την ολοκλήρωση αγοράς.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Συμπεριλαμβάνονται οι δασμοί. Οι φόροι, οι εκπτώσεις, οι χρεώσεις και η αποστολή υπολογίζονται κατά την ολοκλήρωση αγοράς.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Συμπεριλαμβάνονται οι δασμοί. Οι χρεώσεις και η αποστολή υπολογίζονται κατά την ολοκλήρωση αγοράς.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Οι φόροι, οι εκπτώσεις, οι χρεώσεις και η <a href=\"{{ link }}\">αποστολή</a> υπολογίζονται κατά την ολοκλήρωση αγοράς.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Οι φόροι, οι χρεώσεις και η <a href=\"{{ link }}\">αποστολή</a> υπολογίζονται κατά την ολοκλήρωση αγοράς.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Οι φόροι, οι εκπτώσεις, οι χρεώσεις και η αποστολή υπολογίζονται κατά την ολοκλήρωση αγοράς.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Οι φόροι, οι χρεώσεις και η αποστολή υπολογίζονται κατά την ολοκλήρωση αγοράς.",
+    "taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Συμπεριλαμβάνονται οι φόροι. Οι εκπτώσεις, οι χρεώσεις και η <a href=\"{{ link }}\">αποστολή</a> υπολογίζονται κατά την ολοκλήρωση αγοράς.",
+    "taxes_included_shipping_at_checkout_without_policy_with_fees": "Συμπεριλαμβάνονται οι φόροι. Οι εκπτώσεις, οι χρεώσεις και η αποστολή υπολογίζονται κατά την ολοκλήρωση αγοράς.",
+    "in_store_available": "Σε απόθεμα στο κατάστημα",
+    "in_store_also_available": "Πωλείται επίσης στο κατάστημα. Μπορείτε να το αγοράσετε εδώ αυτοπροσώπως.",
+    "in_store_only": "Αγορά αυτοπροσώπως σε αυτό το κατάστημα. Δεν προσφέρεται παραλαβή εδώ.",
+    "in_store_available_at_html": "Σε απόθεμα σε <b>{{ location }}</b>",
+    "items_added_to_cart_single": "1 προϊόν προστέθηκε στο καλάθι σας"
   },
   "gift_cards": {
     "issued": {
@@ -334,9 +324,9 @@
       "add_to_apple_wallet": "Προσθήκη στο Apple Wallet",
       "qr_image_alt": "Κωδικός QR — σαρώστε για να εξαργυρώσετε τη δωροκάρτα",
       "copy_code": "Αντιγραφή κωδικού δωροκάρτας",
-      "expiration_date": "Λήγει στις {{ expires_on }}",
       "copy_code_success": "Η αντιγραφή του κωδικού ήταν επιτυχής",
-      "expired": "Έληξε"
+      "expired": "Έληξε",
+      "expiration_date_html": "Λήγει στις <bdi>{{ expires_on }}</bdi>"
     }
   },
   "placeholders": {
@@ -351,27 +341,6 @@
     "blog_post_description": "Απόσπασμα από το περιεχόμενο της ανάρτησης στο ιστολόγιό σας"
   },
   "products": {
-    "gemstone": {
-      "quick_specs": "Gemstone quick specifications",
-      "shape": "Shape",
-      "color": "Color",
-      "carat_weight": "Carat weight",
-      "specifications": "Specifications",
-      "stone_type": "Stone type",
-      "group": "Group",
-      "weight": "Weight",
-      "dimensions": "Dimensions",
-      "shape_cut": "Shape / Cut",
-      "origin_treatment": "Origin & treatment",
-      "origin": "Origin",
-      "treatment": "Treatment",
-      "certification": "Certification",
-      "certification_status": "Certification status",
-      "laboratory": "Laboratory",
-      "certificate_number": "Certificate number",
-      "certificate_file": "Certificate file",
-      "view_certificate": "View certificate"
-    },
     "product": {
       "add_to_cart": "Προσθήκη στο καλάθι",
       "added_to_cart": "Προστέθηκε στο καλάθι",
@@ -391,15 +360,6 @@
   },
   "fields": {
     "separator": "έως"
-  },
-  "collection_hero": {
-    "breadcrumb_label": "Collection breadcrumb",
-    "home": "Home",
-    "gemstones": "Gemstones",
-    "trust_points_label": "Collection assurances",
-    "trust_natural": "Natural Gemstones",
-    "trust_certified": "Certified Quality",
-    "trust_shipping": "Worldwide Shipping"
   },
   "blogs": {
     "article": {

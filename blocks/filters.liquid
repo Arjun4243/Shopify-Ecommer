@@ -575,7 +575,7 @@
   }
 
   .facets-toggle__wrapper {
-    margin-left: var(--icon-offset);
+    margin-inline-start: var(--icon-offset);
   }
 
   .facets-toggle__button {
@@ -1071,7 +1071,8 @@
     cursor: pointer;
     padding: var(--padding-xs);
     color: var(--button-color);
-    transition: text-decoration-color var(--animation-speed) var(--animation-easing),
+    transition:
+      text-decoration-color var(--animation-speed) var(--animation-easing),
       color var(--animation-speed) var(--animation-easing);
   }
 
@@ -1146,7 +1147,7 @@
   .facets--horizontal .products-count-wrapper {
     @media screen and (min-width: 750px) {
       display: flex;
-      margin-left: auto;
+      margin-inline-start: auto;
       flex-shrink: 0;
       align-items: center;
       height: var(--minimum-touch-target);
@@ -1249,6 +1250,11 @@
     background-color: var(--color-background);
   }
 
+  /* Clear all is hidden until filters are active; its empty wrapper must not reserve gap */
+  .facets__drawer-actions:not(:has(.facets__clear-all--active)) {
+    gap: 0;
+  }
+
   /* Clear all button */
   .facets__clear-all {
     display: none;
@@ -1263,7 +1269,9 @@
     display: block;
     opacity: 1;
     transform: translateY(0);
-    transition: transform var(--animation-values), opacity var(--animation-values);
+    transition:
+      transform var(--animation-values),
+      opacity var(--animation-values);
   }
 
   @starting-style {

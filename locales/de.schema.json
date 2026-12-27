@@ -8,17 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "account_sheet": {
-    "name": "Kundenkontokarte",
-    "enable": "Elfenbeinfarbene und goldene Kontokarte verwenden",
-    "button_background": "Schaltflächenhintergrund",
-    "button_text": "Schaltflächentext",
-    "serif_heading": "Klassische Serifenschrift für Überschriften verwenden"
-  },
-  "gemstone_search": {
-    "banner_image": "Search banner image",
-    "accent_color": "Search accent color"
-  },
   "names": {
     "404": "404",
     "custom_section": "Benutzerdefinierter Abschnitt",
@@ -63,7 +52,6 @@
     "collection": "Kollektion",
     "collection_card": "Kollektionskarte",
     "collection_container": "Kollektion",
-    "collection_hero": "Collection hero",
     "collection_image": "Kollektionsbild",
     "collection_info": "Kollektionsinfos",
     "collection_list": "Kollektionsliste",
@@ -345,7 +333,6 @@
     "icon_background": "Symbolhintergrund",
     "icons": "Symbole",
     "image_border_radius": "Bildeckenradius",
-    "installments": "Raten",
     "integrated_button": "Integrierte Schaltfläche",
     "language_selector": "Sprachauswahl",
     "large": "Groß",
@@ -596,7 +583,9 @@
     "selected_button_style": "Ausgewählter Button-Stil",
     "open_by_default": "Standardmäßig geöffnet",
     "title_preset": "Titelvoreinstellung",
-    "tablet_aspect_ratio": "Seitenverhältnis auf Tablets"
+    "customer_account_menu": "Kundenkontomenü",
+    "shop_pay_payment_options": "Shop Pay-Zahlungsoptionen anzeigen",
+    "show_physical_stores": "Physische Geschäfte anzeigen"
   },
   "options": {
     "apple": "Apfel",
@@ -642,6 +631,7 @@
     "paw_print": "Pfotenabdruck",
     "pepper": "Pfeffer",
     "perfume": "Parfüm",
+    "pinterest": "Pinterest",
     "plane": "Flugzeug",
     "plant": "Pflanze",
     "price_tag": "Preisschild",
@@ -659,6 +649,7 @@
     "star": "Stern",
     "start": "Anfang",
     "stopwatch": "Stoppuhr",
+    "tiktok": "TikTok",
     "truck": "LKW",
     "tumblr": "Tumblr",
     "twitter": "X (Twitter)",
@@ -848,9 +839,11 @@
     "social_facebook": "Social: Facebook",
     "social_instagram": "Social: Instagram",
     "social_linkedin": "Social: LinkedIn",
+    "social_pinterest": "Social: Pinterest",
     "social_snapchat": "Social: Snapchat",
     "social_spotify": "Social: Spotify",
     "social_threads": "Social: Threads",
+    "social_tiktok": "Social: TikTok",
     "social_tumblr": "Social: Tumblr",
     "social_twitter": "Social: X (Twitter)",
     "social_whatsapp": "Social: WhatsApp",
@@ -868,7 +861,13 @@
     "below_media": "Unter den Medien",
     "full_frame": "Vollbild",
     "icons": "Symbole",
-    "input_field": "Eingabefeld"
+    "input_field": "Eingabefeld",
+    "direction_bottom_start": "Unten links",
+    "direction_center": "Mitte",
+    "direction_end": "Rechts",
+    "direction_start": "Links",
+    "direction_top_end": "Oben rechts",
+    "direction_top_start": "Oben links"
   },
   "content": {
     "background_video": "Hintergrundvideo",
@@ -1120,7 +1119,9 @@
     "page_text_color_default_info": "Standard für Theme-Abschnitte",
     "actions_display_style": "Auf Mobilgeräten werden immer Symbole verwendet",
     "edit_input_field_in_theme_settings": "Eingabefeld in den [Theme-Einstellungen](/editor?context=theme&category=input%20fields) bearbeiten",
-    "edit_variants_in_theme_settings": "Bearbeite das Varianten-Styling in den [Theme-Einstellungen](/editor?context=theme&category=variant%20pickers)"
+    "edit_variants_in_theme_settings": "Bearbeite das Varianten-Styling in den [Theme-Einstellungen](/editor?context=theme&category=variant%20pickers)",
+    "shop_pay_payment_options": "Zeigt Badges für Shop Pay-Ratenzahlung und HSA/FSA an, wenn verfügbar.",
+    "show_physical_stores_help": "Auch Standorte auflisten, die als physische Storefront markiert sind und das Produkt auf Lager haben, selbst wenn sie keine Abholung anbieten."
   },
   "categories": {
     "product_list": "Vorgestellte Kollektion",

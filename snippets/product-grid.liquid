@@ -67,10 +67,6 @@
       --product-grid-columns-desktop: repeat(auto-fill, minmax(6.25rem, 1fr));
     }
 
-    .product-grid--{{ section.id }}[product-grid-view='zoom-out'] .product-grid-view-zoom-out--details {
-      display: block;
-    }
-
     .product-grid--{{ section.id }}[product-grid-view='zoom-out'] .product-grid__card {
       padding-inline-start: var(--zoom-out-padding-inline-start, 0);
       padding-inline-end: var(--zoom-out-padding-inline-end, 0);
@@ -128,7 +124,7 @@
         <h4 class="main-collection-grid__title">{{ title }}</h4>
       {% endif %}
       <ul
-        class="product-grid product-grid--list product-grid--{{ section.id }}"
+        class="product-grid product-grid--{{ section.id }} product-grid--{{ section.settings.layout_type }} {% if section.settings.mobile_product_card_size == 'large' %} product-grid-mobile--large{% endif %}"
         data-testid="product-grid"
         product-grid-view="default"
         ref="grid"
@@ -137,6 +133,35 @@
         data-product-card-size="{{ section.settings.product_card_size }}"
         style="--mobile-columns: {% if section.settings.mobile_product_card_size == 'large' %}1{% else %}2{% endif %};"
       >
+        {% comment %}
+          This script is used to set the grid view on the product grid stored in sessionStorage. Keeping it here helps us prevent seeing the default state.
+        {% endcomment %}
+        {% unless request.design_mode %}
+          <script>
+            (() => {
+              const grid = document.querySelector('.product-grid');
+              if (!grid) return;
+
+              const storedLayoutMobile = sessionStorage.getItem('product-grid-view-mobile') || 'default';
+              const storedLayoutDesktop = sessionStorage.getItem('product-grid-view-desktop') || 'default';
+
+              // No need to read the window width if no custom layouts were saved.
+              if (storedLayoutMobile === 'default' && storedLayoutDesktop === 'default') return;
+
+              const storedLayout = window.innerWidth >= 750 ? storedLayoutDesktop : storedLayoutMobile;
+              if (storedLayout === 'default') return;
+
+              grid.setAttribute('product-grid-view', storedLayout);
+
+              const options = document.querySelectorAll(
+                'input[type="radio"][name="grid"], input[type="radio"][name="grid-mobile"]'
+              );
+              for (const option of options) {
+                option.checked = option.value === storedLayout;
+              }
+            })();
+          </script>
+        {% endunless %}
 
         {{ children }}
       </ul>
@@ -188,25 +213,6 @@
     }
   }
 
-  .product-grid.product-grid--list {
-    grid-template-columns: auto;
-  }
-
-  .product-grid--list .product-card__content.product-grid__card {
-    display: flow-root;
-  }
-
-  .product-grid--list .product-card__content > .card-gallery {
-    float: inline-start;
-    width: 30%;
-    margin-inline-end: var(--product-card-gap, var(--gap-md));
-    margin-block-end: var(--product-card-gap, var(--gap-md));
-  }
-
-  .collection-wrapper:has(.product-grid--list) .column-options-wrapper {
-    display: none;
-  }
-
   .product-grid :is(h3, p) {
     margin: 0;
   }
@@ -234,7 +240,7 @@
     }
   }
 
-  ul[product-grid-view='zoom-out'] .product-grid__card > * {
+  [product-grid-view='zoom-out'] .product-grid__card > * {
     display: none;
   }
 
@@ -288,7 +294,8 @@
 
   results-list[initialized] {
     .product-grid__item {
-      transition: opacity var(--animation-speed) var(--animation-easing),
+      transition:
+        opacity var(--animation-speed) var(--animation-easing),
         transform var(--animation-speed) var(--animation-easing);
 
       @starting-style {
@@ -308,15 +315,6 @@
       opacity: 1;
       transform: translateY(0);
     }
-  }
-
-  /* Product card title truncation - applied only to zoom-out view */
-  [product-grid-view='zoom-out'] :is(.product-card, .product-grid__card) :is(h4, .h4) {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    -webkit-line-clamp: 3;
   }
 
   .product-grid slideshow-arrows .slideshow-control {

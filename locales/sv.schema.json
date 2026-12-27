@@ -8,17 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "account_sheet": {
-    "name": "Kundkontokort",
-    "enable": "Använd elfenbensfärgat och gyllene kontokort",
-    "button_background": "Knappbakgrund",
-    "button_text": "Knapptext",
-    "serif_heading": "Använd klassiska serifrubriker"
-  },
-  "gemstone_search": {
-    "banner_image": "Search banner image",
-    "accent_color": "Search accent color"
-  },
   "names": {
     "404": "404",
     "colors": "Färgpalett",
@@ -62,7 +51,6 @@
     "collection": "Produktserie",
     "collection_card": "Produktseriekort",
     "collection_container": "Produktserie",
-    "collection_hero": "Collection hero",
     "collection_image": "Produktseriebild",
     "collection_info": "Produktserieinformation",
     "collection_list": "Produktserielista",
@@ -353,7 +341,6 @@
     "icon_background": "Ikonbakgrund",
     "icons": "Ikoner",
     "image_border_radius": "Bildens hörnradie",
-    "installments": "Avbetalningar",
     "integrated_button": "Integrerad knapp",
     "language_selector": "Språkväljare",
     "large": "Stor",
@@ -596,7 +583,9 @@
     "selected_button_style": "Vald knappstil",
     "open_by_default": "Öppen som standard",
     "title_preset": "Förinställning för rubrik",
-    "tablet_aspect_ratio": "Bildförhållande på surfplatta"
+    "customer_account_menu": "Kundkontomeny",
+    "shop_pay_payment_options": "Visa betalningsalternativ för Shop Pay",
+    "show_physical_stores": "Visa fysiska butiker"
   },
   "options": {
     "apple": "Apple",
@@ -656,6 +645,7 @@
     "paw_print": "Tassavtryck",
     "pepper": "Peppar",
     "perfume": "Parfym",
+    "pinterest": "Pinterest",
     "plane": "Flygplan",
     "plant": "Växt",
     "portrait": "Stående",
@@ -679,6 +669,7 @@
     "star": "Stjärna",
     "start": "Start",
     "stopwatch": "Stoppur",
+    "tiktok": "TikTok",
     "truck": "Lastbil",
     "tumblr": "Tumblr",
     "twitter": "X (Twitter)",
@@ -849,9 +840,11 @@
     "social_facebook": "Social: Facebook",
     "social_instagram": "Social: Instagram",
     "social_linkedin": "Social: LinkedIn",
+    "social_pinterest": "Social: Pinterest",
     "social_snapchat": "Social: Snapchat",
     "social_spotify": "Social: Spotify",
     "social_threads": "Social: Threads",
+    "social_tiktok": "Social: TikTok",
     "social_tumblr": "Social: Tumblr",
     "social_twitter": "Social: X (Twitter)",
     "social_whatsapp": "Social: WhatsApp",
@@ -868,7 +861,13 @@
     "below_media": "Under media",
     "full_frame": "Helskärm",
     "icons": "Ikoner",
-    "input_field": "Inmatningsfält"
+    "input_field": "Inmatningsfält",
+    "direction_bottom_start": "Nere till vänster",
+    "direction_center": "Mitten",
+    "direction_end": "Höger",
+    "direction_start": "Vänster",
+    "direction_top_end": "Uppe till höger",
+    "direction_top_start": "Uppe till vänster"
   },
   "content": {
     "advanced": "Avancerat",
@@ -1120,7 +1119,9 @@
     "page_text_color_default_info": "Standard för temasektioner",
     "actions_display_style": "Ikoner används alltid på mobilen",
     "edit_input_field_in_theme_settings": "Redigera inmatningsfält i [temainställningar](/editor?context=theme&category=input%20fields)",
-    "edit_variants_in_theme_settings": "Redigera variantstil i [temainställningar](/editor?context=theme&category=variant%20pickers)"
+    "edit_variants_in_theme_settings": "Redigera variantstil i [temainställningar](/editor?context=theme&category=variant%20pickers)",
+    "shop_pay_payment_options": "Visar märken för avbetalning med Shop Pay och HSA/FSA när det är tillgängligt.",
+    "show_physical_stores_help": "Lista även platser markerade som fysisk butik som har produkten i lager, även om de inte erbjuder hämtning."
   },
   "categories": {
     "basic": "Grundläggande",

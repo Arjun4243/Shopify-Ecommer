@@ -69,7 +69,9 @@
   }
 
   .announcement-bar__slide {
-    transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
+    transition:
+      opacity 0.5s ease-in-out,
+      visibility 0.5s ease-in-out;
     content-visibility: visible;
 
     &[aria-hidden='true'] {
@@ -111,8 +113,11 @@
     height: var(--icon-size-xs);
   }
 
+  /* Prevent text descenders from being clipped by inherited slideshow-styles */
   .announcement-bar__slide {
     place-content: center;
+    overflow: visible;
+    min-width: 0;
   }
 
   .announcement-bar__text:first-child {

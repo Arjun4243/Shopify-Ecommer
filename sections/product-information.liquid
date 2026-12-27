@@ -20,34 +20,9 @@
   %}
 {% endcapture %}
 
-{% if section.settings.show_reviews_tab %}
-  {% capture reviews_content %}
-    {% content_for 'block',
-      type: 'group',
-      id: 'product-reviews',
-      closest.product: closest.product
-    %}
-  {% endcapture %}
-{% endif %}
-
 {% capture additional_blocks %}
   {% content_for 'blocks' %}
 {% endcapture %}
-
-<nav class="product-breadcrumb" aria-label="Breadcrumb">
-  <a href="{{ routes.root_url }}">Home</a>
-  <span aria-hidden="true">&gt;</span>
-
-  <a href="{{ routes.collections_url | append: '/gemstones' }}">Gemstones</a>
-  <span aria-hidden="true">&gt;</span>
-
-  {% if product.collections.first != blank %}
-    <a href="{{ product.collections.first.url }}">{{ product.collections.first.title }}</a>
-    <span aria-hidden="true">&gt;</span>
-  {% endif %}
-
-  <span aria-current="page">{{ product.title }}</span>
-</nav>
 
 {% render 'deferred-media-product-model-styles' %}
 {% render 'deferred-media-video-styles' %}
@@ -206,67 +181,20 @@
   media_gallery: media_gallery,
   product_details: product_details,
   additional_blocks: additional_blocks,
-  reviews_content: reviews_content,
-  show_reviews_tab: section.settings.show_reviews_tab,
-  reviews_tab_label: section.settings.reviews_tab_label
+  show_skip_link: true
 %}
 
 {% stylesheet %}
-  .product-breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    max-width: 1320px;
-    margin: 0 auto;
-    padding: 10px 20px;
-    border-bottom: 1px solid #eeeeee;
-    color: #5f7185;
-    font-size: 12px;
-    line-height: 1.4;
-    white-space: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .product-breadcrumb::-webkit-scrollbar {
-    display: none;
-  }
-
-  .product-breadcrumb a {
-    flex: 0 0 auto;
-    color: #1d6fb8;
-    text-decoration: none;
-  }
-
-  .product-breadcrumb a:hover {
-    text-decoration: underline;
-  }
-
-  .product-breadcrumb span {
-    flex: 0 0 auto;
-  }
-
-  .product-breadcrumb span[aria-current='page'] {
-    min-width: 0;
-    overflow: hidden;
-    color: #1f2933;
-    text-overflow: ellipsis;
-  }
-
-  @media screen and (max-width: 749px) {
-    .product-breadcrumb {
-      padding-inline: 16px;
-    }
-  }
   .sticky-add-to-cart__bar {
     position: fixed;
-    bottom: 20px;
-    left: 50%;
+    bottom: max(20px, var(--safe-area-inset-bottom));
+    left: 50%; /* stylelint-disable-line csstools/use-logical -- centring pair with a physical translateX(-50%) */
     opacity: 0;
     transform: translateX(-50%) translateY(calc(100% + 40px));
     z-index: calc(var(--layer-sticky) - 1); /* Below sticky header */
     display: block;
     width: 600px;
+    max-width: calc(100% - 2 * var(--padding-xl)); /* A length, not none, so it can transition beside a drawer */
     border-radius: calc(
       var(--style-border-radius-buttons-primary) + min(var(--padding-sm), var(--style-border-radius-buttons-primary))
     );
@@ -296,18 +224,40 @@
     }
   }
 
+  /* The bar moves aside and narrows for a side drawer in step with the page, so translate and max-width use the page squeeze's speed and easing */
   @media (prefers-reduced-motion: no-preference) {
     .sticky-add-to-cart__bar {
-      transition-property: transform, opacity, display;
-      transition-duration: 0.3s;
-      transition-timing-function: var(--ease-out-quad);
+      transition-property: transform, opacity, display, translate, max-width;
+      transition-duration: 0.3s, 0.3s, 0.3s, var(--animation-speed), var(--animation-speed);
+      transition-timing-function:
+        var(--ease-out-quad), var(--ease-out-quad), var(--ease-out-quad), var(--animation-timing-fade-out),
+        var(--animation-timing-fade-out);
       transition-behavior: allow-discrete;
+    }
+
+    .page-wrapper--drawer-open .sticky-add-to-cart__bar {
+      transition-timing-function:
+        var(--ease-out-quad), var(--ease-out-quad), var(--ease-out-quad), var(--animation-timing-fade-in),
+        var(--animation-timing-fade-in);
     }
   }
 
   .sticky-add-to-cart__bar[data-stuck='true'] {
     transform: translateX(-50%) translateY(0%);
     opacity: 1;
+  }
+
+  /* An open side drawer squeezes the page aside on wide viewports; the bar centres on the page beside the drawer and narrows to fit it */
+  @media screen and (min-width: 990px) {
+    .page-wrapper--drawer-open .sticky-add-to-cart__bar {
+      max-width: calc(100% - var(--theme-drawer-width, var(--sidebar-width)) - 2 * var(--padding-xl));
+      translate: calc(-0.5 * var(--theme-drawer-width, var(--sidebar-width)));
+    }
+
+    /* The drawer opens from the inline-end edge, so the shift mirrors in RTL */
+    [dir='rtl'] .page-wrapper--drawer-open .sticky-add-to-cart__bar {
+      translate: calc(0.5 * var(--theme-drawer-width, var(--sidebar-width)));
+    }
   }
 
   sticky-add-to-cart:not([data-variant-available='true']) .sticky-add-to-cart__bar {
@@ -317,7 +267,7 @@
   }
 
   .sticky-add-to-cart__info[data-has-image='false'] {
-    padding-left: var(--padding-lg);
+    padding-inline-start: var(--padding-lg);
   }
 
   .sticky-add-to-cart__image {
@@ -373,6 +323,10 @@
       max-width: none;
       border-radius: 0;
 
+      /* Full-bleed bar touches the physical bottom edge (viewport-fit=cover); keep the
+         controls above the home indicator while the background fills the safe area */
+      padding-block-end: calc(var(--padding-sm) + var(--safe-area-inset-bottom));
+
       &::before {
         --border: 1px;
       }
@@ -383,7 +337,7 @@
     }
 
     .sticky-add-to-cart__info[data-has-image='false'] {
-      padding-left: 0;
+      padding-inline-start: 0;
     }
 
     .sticky-add-to-cart__title {
@@ -484,11 +438,11 @@
       "options": [
         {
           "value": "left",
-          "label": "t:options.left"
+          "label": "t:options.direction_start"
         },
         {
           "value": "right",
-          "label": "t:options.right"
+          "label": "t:options.direction_end"
         }
       ],
       "default": "left"
@@ -521,23 +475,6 @@
       "id": "enable_sticky_add_to_cart",
       "label": "t:settings.enable_sticky_add_to_cart",
       "default": true
-    },
-    {
-      "type": "header",
-      "content": "t:content.reviews"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_reviews_tab",
-      "label": "t:settings.show_reviews_tab",
-      "default": true
-    },
-    {
-      "type": "text",
-      "id": "reviews_tab_label",
-      "label": "t:settings.reviews_tab_label",
-      "default": "Reviews",
-      "visible_if": "{{ section.settings.show_reviews_tab }}"
     },
     {
       "type": "color",
@@ -573,4 +510,3 @@
   "presets": []
 }
 {% endschema %}
-

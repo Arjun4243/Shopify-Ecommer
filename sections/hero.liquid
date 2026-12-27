@@ -112,6 +112,16 @@
   if section.index == 1
     assign fetch_priority = 'high'
   endif
+
+  assign no_blocks_auto_height = false
+  if section.blocks.size == 0 and section.settings.section_height == 'auto'
+    assign no_blocks_auto_height = true
+  endif
+
+  assign blocks_auto_height = false
+  if section.blocks.size > 0 and section.settings.section_height == 'auto'
+    assign blocks_auto_height = true
+  endif
 %}
 
 {% capture media_slot_1 %}
@@ -165,7 +175,10 @@
   {%- endif -%}
 
   {%- if media_1 == 'video' -%}
-    <div class="{{ media_wrapper_desktop_class }}">
+    <div
+      class="{{ media_wrapper_desktop_class }}"
+      style="--hero-video-aspect-ratio: {{ section.settings.video_1.aspect_ratio | default: 'auto' }};"
+    >
       {{
         section.settings.video_1
         | video_tag:
@@ -201,7 +214,10 @@
     {%- endif -%}
 
     {%- if media_1_mobile == 'video' -%}
-      <div class="{{ media_wrapper_mobile_class }}">
+      <div
+        class="{{ media_wrapper_mobile_class }}"
+        style="--hero-video-aspect-ratio: {{ section.settings.video_1_mobile.aspect_ratio | default: 'auto' }};"
+      >
         {{
           section.settings.video_1_mobile
           | video_tag:
@@ -269,7 +285,10 @@
   {%- endif -%}
 
   {%- if media_2 == 'video' -%}
-    <div class="{{ media_wrapper_desktop_class }}">
+    <div
+      class="{{ media_wrapper_desktop_class }}"
+      style="--hero-video-aspect-ratio: {{ section.settings.video_2.aspect_ratio | default: 'auto' }};"
+    >
       {{
         section.settings.video_2
         | video_tag:
@@ -305,7 +324,10 @@
     {%- endif -%}
 
     {%- if media_2_mobile == 'video' -%}
-      <div class="{{ media_wrapper_mobile_class }}">
+      <div
+        class="{{ media_wrapper_mobile_class }}"
+        style="--hero-video-aspect-ratio: {{ section.settings.video_2_mobile.aspect_ratio | default: 'auto' }};"
+      >
         {{
           section.settings.video_2_mobile
           | video_tag:
@@ -459,13 +481,9 @@
 {% # A first-section hero consumes `--header-group-height` at first paint (`.hero-wrapper:first-child` rule below) %}
 {% render 'measure-header-heights', only_when_first_section: true %}
 
-{% liquid
-  assign use_home_slideshow = section.settings.use_home_slideshow
-%}
-
 <div
   id="Hero-{{ section.id }}"
-  class="hero{% if use_home_slideshow %} hero--home-slideshow{% endif %}{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}{% if section.blocks.size == 0 and section.settings.section_height == 'auto' %} hero--no-blocks-auto-height{% endif %}{% if section.settings.stack_media_on_mobile %} hero--stack-mobile{% endif %}"
+  class="hero{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}{% if no_blocks_auto_height %} hero--no-blocks-auto-height{% endif %}{% if blocks_auto_height %} hero--blocks-auto-height{% endif %}{% if section.settings.stack_media_on_mobile %} hero--stack-mobile{% endif %}"
   style="
     --hero-border-style: {{ section.settings.border }};
     --hero-border-width: {{ section.settings.border_width }}px;
@@ -508,15 +526,23 @@
   {% comment %}
     Hardcoded to section--full-width bc the media has to be full width in all cases.
     hero__content-wrapper applies section_width.
+    With no blocks and Auto height, the media is in the flow and sets the height, so the container
+    opts out of the transparent header's first-section offset. The offset keeps content clear of the
+    header; applied to the media, it leaves a gap above the image behind the header.
   {% endcomment %}
 
   <div
-    class="hero__container spacing-style section section--full-width"
-    style="{% render 'spacing-style', settings: section.settings %}">
+    class="hero__container spacing-style section section--full-width{% if no_blocks_auto_height %} disable-section-top-offset{% endif %}"
+    style="{% render 'spacing-style', settings: section.settings %}"
+  >
     {%- if section.settings.link != blank -%}
+      {% capture link_label %}{% render 'link-label', url: section.settings.link %}{% endcapture %}
       <a
         href="{{ section.settings.link }}"
         class="hero__link"
+        {% if link_label != blank %}
+          aria-label="{{ link_label }}"
+        {% endif %}
         {% if section.settings.open_in_new_tab %}
           target="_blank" rel="noopener"
         {% endif %}
@@ -524,7 +550,7 @@
     {%- endif -%}
     <div
       class="hero__media-grid"
-      style="--hero-media-count: {% if use_home_slideshow %}1{% else %}{{ media_count }}{% endif %};--hero-media-count-mobile: {% if use_home_slideshow %}1{% else %}{{ media_count_mobile }}{% endif %};{%- if section.settings.image_1 != blank -%} --hero-media-aspect-ratio: {{ section.settings.image_1.aspect_ratio }};{% endif %}"
+      style="--hero-media-count: {{ media_count }};--hero-media-count-mobile: {{ media_count_mobile }};{%- if section.settings.image_1 != blank -%} --hero-media-aspect-ratio: {{ section.settings.image_1.aspect_ratio }};{% endif %}"
       data-testid="hero-media-wrapper"
     >
       {% liquid
@@ -532,160 +558,7 @@
           render 'overlay', settings: section.settings
         endif
       %}
-      {% if use_home_slideshow %}
-        <div
-          class="hero-home-slideshow"
-          data-home-slideshow
-          data-direction="next"
-          data-autoplay-interval="{{ section.settings.home_slideshow_autoplay_speed | times: 1000 }}"
-        >
-          {% liquid
-            assign home_slide_count = 0
-            for block in section.blocks
-              if block.type == 'home-slide'
-                assign home_slide_count = home_slide_count | plus: 1
-              endif
-            endfor
-          %}
-
-          {% if home_slide_count > 0 %}
-            {% assign home_slide_index = 0 %}
-            {% for block in section.blocks %}
-              {% if block.type == 'home-slide' %}
-                {% assign home_slide_index = home_slide_index | plus: 1 %}
-                <div
-                  class="hero-home-slideshow__slide{% if home_slide_index == 1 %} is-active{% endif %}"
-                  {{ block.shopify_attributes }}
-                >
-                  <picture>
-                    {% if block.settings.mobile_image != blank %}
-                      <source media="(max-width: 749px)" srcset="{{ block.settings.mobile_image | image_url: width: 1200 }}">
-                    {% elsif block.settings.desktop_image != blank %}
-                      <source media="(max-width: 749px)" srcset="{{ block.settings.desktop_image | image_url: width: 1200 }}">
-                    {% else %}
-                      <source media="(max-width: 749px)" srcset="{{ 'home-banner-mobile.png' | asset_url }}">
-                    {% endif %}
-                    {% if block.settings.desktop_image != blank %}
-                      {{
-                        block.settings.desktop_image
-                        | image_url: width: 3840
-                        | image_tag:
-                          width: block.settings.desktop_image.width,
-                          height: block.settings.desktop_image.height,
-                          widths: widths,
-                          alt: block.settings.desktop_image.alt,
-                          loading: 'eager',
-                          fetchpriority: fetch_priority
-                      }}
-                    {% else %}
-                      <img
-                        src="{{ 'First-banner.webp' | asset_url }}"
-                        alt="Luxury gemstones and jewellery"
-                        width="1600"
-                        height="600"
-                        loading="eager"
-                        fetchpriority="{{ fetch_priority }}"
-                      >
-                    {% endif %}
-                  </picture>
-                  <div
-                    class="hero-home-slideshow__content"
-                    style="
-                      --home-slide-heading-color: {{ block.settings.heading_color }};
-                      --home-slide-accent-color: {{ block.settings.accent_color }};
-                      --home-slide-text-color: {{ block.settings.text_color }};
-                      --home-slide-button-background: {{ block.settings.button_background }};
-                      --home-slide-button-color: {{ block.settings.button_color }};
-                    "
-                  >
-                    <h1 class="hero-home-slideshow__heading">
-                      <span>{{ block.settings.heading_line_1 | escape }}</span>
-                      <span>
-                        <span class="hero-home-slideshow__heading-accent">
-                          {{- block.settings.heading_accent | escape -}}
-                        </span>
-                        <span class="hero-home-slideshow__mobile-accent-word">{{ block.settings.mobile_accent_word | escape }}</span>
-                        <span class="hero-home-slideshow__desktop-line-2">{{ block.settings.heading_line_2 | escape }}</span>
-                        <span class="hero-home-slideshow__mobile-line-2">{{ block.settings.mobile_heading_line_2 | escape }}</span>
-                      </span>
-                    </h1>
-                    {% if block.settings.text != blank %}
-                      <p class="hero-home-slideshow__text">{{ block.settings.text | escape }}</p>
-                    {% endif %}
-                    {% if block.settings.button_label != blank %}
-                      <a class="hero-home-slideshow__button" href="{{ block.settings.button_link | default: routes.all_products_collection_url }}">
-                        {{ block.settings.button_label | escape }}
-                      </a>
-                    {% endif %}
-                  </div>
-                </div>
-              {% endif %}
-            {% endfor %}
-          {% else %}
-            <div class="hero-home-slideshow__slide is-active">
-              <picture>
-                <source media="(max-width: 749px)" srcset="{{ 'home-banner-mobile.png' | asset_url }}">
-                <img
-                  src="{{ 'First-banner.webp' | asset_url }}"
-                  alt="Luxury gemstones and jewellery"
-                  width="1600"
-                  height="600"
-                  loading="eager"
-                  fetchpriority="{{ fetch_priority }}"
-                >
-              </picture>
-              <div
-                class="hero-home-slideshow__content"
-                style="
-                  --home-slide-heading-color: {{ section.settings.home_slideshow_heading_color }};
-                  --home-slide-accent-color: {{ section.settings.home_slideshow_accent_color }};
-                  --home-slide-text-color: {{ section.settings.home_slideshow_text_color }};
-                  --home-slide-button-background: {{ section.settings.home_slideshow_button_background }};
-                  --home-slide-button-color: {{ section.settings.home_slideshow_button_color }};
-                "
-              >
-                <h1 class="hero-home-slideshow__heading">
-                  <span>{{ section.settings.home_slideshow_heading_line_1 | escape }}</span>
-                  <span>
-                    <span class="hero-home-slideshow__heading-accent">
-                      {{- section.settings.home_slideshow_heading_accent | escape -}}
-                    </span>
-                    <span class="hero-home-slideshow__mobile-accent-word">of</span>
-                    <span class="hero-home-slideshow__desktop-line-2">{{ section.settings.home_slideshow_heading_line_2 | escape }}</span>
-                    <span class="hero-home-slideshow__mobile-line-2">Nature</span>
-                  </span>
-                </h1>
-                {% if section.settings.home_slideshow_text != blank %}
-                  <p class="hero-home-slideshow__text">{{ section.settings.home_slideshow_text | escape }}</p>
-                {% endif %}
-                {% if section.settings.home_slideshow_button_label != blank %}
-                  <a class="hero-home-slideshow__button" href="{{ section.settings.home_slideshow_button_link | default: routes.all_products_collection_url }}">
-                    {{ section.settings.home_slideshow_button_label | escape }}
-                  </a>
-                {% endif %}
-              </div>
-            </div>
-          {% endif %}
-
-          {% if home_slide_count > 1 %}
-            <button class="hero-home-slideshow__arrow hero-home-slideshow__arrow--prev" type="button" aria-label="Previous slide" data-home-slideshow-prev>&larr;</button>
-            <button class="hero-home-slideshow__arrow hero-home-slideshow__arrow--next" type="button" aria-label="Next slide" data-home-slideshow-next>&rarr;</button>
-            <div class="hero-home-slideshow__dots" aria-label="Slideshow controls">
-              {% for i in (1..home_slide_count) %}
-                <button
-                  class="hero-home-slideshow__dot{% if forloop.first %} is-active{% endif %}"
-                  type="button"
-                  aria-label="Go to slide {{ forloop.index }}"
-                  {% if forloop.first %}aria-current="true"{% endif %}
-                  data-home-slideshow-dot
-                ></button>
-              {% endfor %}
-            </div>
-          {% endif %}
-        </div>
-      {% else %}
-        {{ media }}
-      {% endif %}
+      {{ media }}
     </div>
     <div
       class="
@@ -704,135 +577,21 @@
   </div>
 </div>
 
-{% if use_home_slideshow %}
-  <script>
-    (() => {
-      const hero = document.getElementById('Hero-{{ section.id }}');
-      const slideshow = hero?.querySelector('[data-home-slideshow]');
-      const slides = slideshow ? Array.from(slideshow.querySelectorAll('.hero-home-slideshow__slide')) : [];
-      const dots = slideshow ? Array.from(slideshow.querySelectorAll('[data-home-slideshow-dot]')) : [];
-      const prevButton = slideshow?.querySelector('[data-home-slideshow-prev]');
-      const nextButton = slideshow?.querySelector('[data-home-slideshow-next]');
-
-      if (!slideshow || slides.length < 2) return;
-
-      let activeIndex = 0;
-      let autoplayTimer;
-      let touchStartX = 0;
-      let touchStartY = 0;
-      const autoplayInterval = Number(slideshow.dataset.autoplayInterval) || 4500;
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-      const showSlide = (nextIndex, direction = 'next') => {
-        if (nextIndex === activeIndex) return;
-
-        const normalizedIndex = (nextIndex + slides.length) % slides.length;
-
-        slideshow.dataset.direction = direction;
-        slides[activeIndex].classList.remove('is-active');
-        dots[activeIndex]?.classList.remove('is-active');
-        dots[activeIndex]?.removeAttribute('aria-current');
-
-        activeIndex = normalizedIndex;
-
-        slides[activeIndex].classList.add('is-active');
-        dots[activeIndex]?.classList.add('is-active');
-        dots[activeIndex]?.setAttribute('aria-current', 'true');
-      };
-
-      const nextSlide = () => showSlide(activeIndex + 1, 'next');
-      const previousSlide = () => showSlide(activeIndex - 1, 'previous');
-
-      const stopAutoplay = () => {
-        window.clearInterval(autoplayTimer);
-      };
-
-      const startAutoplay = () => {
-        stopAutoplay();
-
-        if (!prefersReducedMotion.matches) {
-          autoplayTimer = window.setInterval(nextSlide, autoplayInterval);
-        }
-      };
-
-      const resetAutoplay = () => {
-        stopAutoplay();
-        startAutoplay();
-      };
-
-      prevButton?.addEventListener('click', () => {
-        previousSlide();
-        resetAutoplay();
-      });
-
-      nextButton?.addEventListener('click', () => {
-        nextSlide();
-        resetAutoplay();
-      });
-
-      dots.forEach((dot, index) => {
-        dot.addEventListener('click', () => {
-          showSlide(index, index > activeIndex ? 'next' : 'previous');
-          resetAutoplay();
-        });
-      });
-
-      slideshow.addEventListener('mouseenter', stopAutoplay);
-      slideshow.addEventListener('mouseleave', startAutoplay);
-      slideshow.addEventListener(
-        'touchstart',
-        (event) => {
-          touchStartX = event.touches[0]?.clientX || 0;
-          touchStartY = event.touches[0]?.clientY || 0;
-          stopAutoplay();
-        },
-        { passive: true }
-      );
-      slideshow.addEventListener(
-        'touchend',
-        (event) => {
-          const touch = event.changedTouches[0];
-          if (!touch) return;
-
-          const deltaX = touch.clientX - touchStartX;
-          const deltaY = touch.clientY - touchStartY;
-
-          if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
-            if (deltaX < 0) {
-              nextSlide();
-            } else {
-              previousSlide();
-            }
-          }
-
-          startAutoplay();
-        },
-        { passive: true }
-      );
-
-      startAutoplay();
-    })();
-  </script>
-{% endif %}
-
 {% stylesheet %}
   .hero-wrapper {
     --hero-height-offset: 0px;
   }
 
-  /* Being extra specific in the selector for performance reasons */
-  body:has(#header-group > .header-section > #header-component) .hero-wrapper:first-child {
+  /* Being extra specific in the selector for performance reasons.
+     Header-dependent page rules use #header-group as the :has() subject and reach the page with `~`.
+     With body as the subject, every [open] or [aria-expanded] change in the header restyles the whole page. */
+  #header-group:has(> .header-section > #header-component) ~ * .hero-wrapper:first-child {
     --hero-height-offset: var(--header-group-height, 0);
   }
 
   .hero {
     position: relative;
     min-height: calc(var(--hero-min-height) - var(--hero-height-offset));
-  }
-
-  .hero--home-slideshow {
-    min-height: clamp(300px, 27vw, 410px);
-    overflow: hidden;
   }
 
   .hero[data-shopify-visual-preview] {
@@ -893,6 +652,29 @@
     }
   }
 
+  /* With blocks and Auto height, the media keeps its natural height and the blocks sit on top of it. The media and
+     the blocks share the first grid row, so the taller of the two sets the height. The negative margins let the media
+     cover the padding and the transparent header offset, as the media does at the other heights. */
+  .hero--blocks-auto-height {
+    .hero__media-grid {
+      position: relative;
+      grid-row: 1;
+      align-self: stretch;
+      margin-block: calc(-1 * (var(--padding-block-start) + var(--section-top-offset, 0px)))
+        calc(-1 * var(--padding-block-end));
+    }
+
+    .hero__content-wrapper {
+      grid-row: 1;
+    }
+  }
+
+  /* With Auto height, a video file gives its size only once it loads, so the video reserves its aspect ratio up front,
+     as an image does with its width and height. Without it, the Hero grows when the file loads. */
+  :is(.hero--no-blocks-auto-height, .hero--blocks-auto-height) video.hero__media {
+    aspect-ratio: var(--hero-video-aspect-ratio, auto);
+  }
+
   .hero__media-wrapper {
     overflow: hidden;
     position: relative;
@@ -906,429 +688,6 @@
     overflow: hidden;
     position: relative;
     z-index: var(--layer-base);
-  }
-
-  .hero--home-slideshow .hero__media-grid {
-    display: block;
-    left: 50%;
-    right: auto;
-    width: 100vw;
-    transform: translateX(-50%);
-  }
-
-  .hero-home-slideshow,
-  .hero-home-slideshow__slide,
-  .hero-home-slideshow__slide picture,
-  .hero-home-slideshow__slide img {
-    width: 100%;
-    height: 100%;
-  }
-
-  .hero-home-slideshow {
-    --home-slide-image-scale: 1;
-    --home-slide-image-x: 50%;
-    --home-slide-image-y: 50%;
-
-    position: relative;
-    overflow: hidden;
-    touch-action: pan-y;
-  }
-
-  .hero-home-slideshow__slide--dark {
-    --home-slide-image-scale: 1.07;
-    --home-slide-image-x: 50%;
-    --home-slide-image-y: 48%;
-  }
-
-  .hero-home-slideshow__slide {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    pointer-events: none;
-    transform: translateX(0) scale(1.01);
-    transition: opacity 900ms ease, transform 900ms ease;
-  }
-
-
-
-  .hero-home-slideshow[data-direction='previous'] .hero-home-slideshow__slide {
-    transform: translateX(24px) scale(1.01);
-  }
-
-  .hero-home-slideshow__slide.is-active {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateX(0) scale(1);
-  }
-
-  .hero-home-slideshow__slide img {
-    display: block;
-    width: 100%;
-    max-width: none;
-    object-fit: cover;
-    object-position: var(--home-slide-image-x, 50%) var(--home-slide-image-y, 45%);
-    transform: scale(var(--home-slide-image-scale));
-    transform-origin: center;
-  }
-
-  @media screen and (max-width: 1440px) {
-    .hero--home-slideshow {
-      min-height: clamp(320px, 29vw, 430px);
-    }
-
-    .hero-home-slideshow {
-      --home-slide-image-scale: 1;
-      --home-slide-image-x: 50%;
-      --home-slide-image-y: 50%;
-    }
-
-    .hero-home-slideshow__slide--dark {
-      --home-slide-image-scale: 1.12;
-      --home-slide-image-y: 46%;
-    }
-  }
-
-  @media screen and (max-width: 1100px) {
-    .hero--home-slideshow {
-      min-height: clamp(340px, 40vw, 460px);
-    }
-
-    .hero-home-slideshow {
-      --home-slide-image-scale: 1.04;
-      --home-slide-image-x: 54%;
-      --home-slide-image-y: 50%;
-    }
-
-    .hero-home-slideshow__slide--dark {
-      --home-slide-image-scale: 1.18;
-      --home-slide-image-x: 58%;
-      --home-slide-image-y: 44%;
-    }
-  }
-
-  .hero-home-slideshow__content {
-    position: absolute;
-    top: 50%;
-    left: clamp(28px, 17vw, 340px);
-    transform: translateY(-50%);
-    z-index: var(--layer-flat);
-    width: min(42vw, 560px);
-    color: var(--home-slide-text-color, #163c36);
-    text-align: left;
-  }
-
-  .hero-home-slideshow__heading {
-    display: grid;
-    margin: 0;
-    color: var(--home-slide-heading-color, #08322d);
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(32px, 5.2vw, 64px);
-    font-weight: 700;
-    line-height: 0.9;
-    letter-spacing: 0;
-  }
-
-  .hero-home-slideshow__heading-accent {
-    color: var(--home-slide-accent-color, #8a5d34);
-  }
-
-  .hero-home-slideshow__mobile-accent-word,
-  .hero-home-slideshow__mobile-line-2 {
-    display: none;
-  }
-
-  .hero-home-slideshow__text {
-    max-width: 460px;
-    margin: 16px 0 0;
-    color: var(--home-slide-text-color, #163c36);
-    font-size: clamp(14px, 1.45vw, 20px);
-    font-weight: 500;
-    line-height: 1.35;
-  }
-
-  .hero-home-slideshow__button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0;
-    min-width: 190px;
-    min-height: 48px;
-    margin-block-start: 24px;
-    padding: 0 24px;
-    color: var(--home-slide-button-color, #ffffff);
-    font-size: clamp(14px, 1.35vw, 18px);
-    font-weight: 600;
-    line-height: 1;
-    text-decoration: none;
-    border-radius: 999px;
-    background: var(--home-slide-button-background, #073f35);
-    box-shadow: 0 16px 34px rgb(7 63 53 / 0.18);
-    pointer-events: auto;
-  }
-
-  .hero-home-slideshow__slide--dark .hero-home-slideshow__heading,
-  .hero-home-slideshow__slide--dark .hero-home-slideshow__text {
-    text-shadow: 0 2px 18px rgb(0 0 0 / 0.22);
-  }
-
-  .hero-home-slideshow__slide--dark .hero-home-slideshow__button {
-    min-width: 200px;
-    border-radius: 999px;
-    box-shadow: 0 14px 28px rgb(0 0 0 / 0.16);
-  }
-
-  .hero-home-slideshow__arrow {
-    position: absolute;
-    top: 50%;
-    z-index: var(--layer-flat);
-    display: grid;
-    place-items: center;
-    width: 46px;
-    height: 46px;
-    padding: 0;
-    color: #ffffff;
-    font-size: 20px;
-    line-height: 1;
-    border: 1px solid rgb(255 255 255 / 0.5);
-    border-radius: 999px;
-    background: rgb(0 0 0 / 0.24);
-    box-shadow: 0 12px 28px rgb(0 0 0 / 0.16);
-    backdrop-filter: blur(10px);
-    transform: translateY(-50%);
-    transition: background 180ms ease, transform 180ms ease;
-    cursor: pointer;
-  }
-
-  .hero-home-slideshow__arrow:hover {
-    background: rgb(0 0 0 / 0.38);
-    transform: translateY(-50%) scale(1.06);
-  }
-
-  .hero-home-slideshow__arrow--prev {
-    left: 24px;
-  }
-
-  .hero-home-slideshow__arrow--next {
-    right: 24px;
-  }
-
-  .hero-home-slideshow__dots {
-    position: absolute;
-    right: 24px;
-    bottom: 20px;
-    z-index: var(--layer-flat);
-    display: flex;
-    gap: 8px;
-  }
-
-  .hero-home-slideshow__dot {
-    width: 8px;
-    height: 8px;
-    padding: 0;
-    border: 0;
-    border-radius: 999px;
-    background: rgb(255 255 255 / 0.52);
-    cursor: pointer;
-    transition: width 220ms ease, background 220ms ease;
-  }
-
-  .hero-home-slideshow__dot.is-active {
-    width: 24px;
-    background: #ffffff;
-  }
-
-  @media screen and (max-width: 990px) {
-    .hero-wrapper:has(.hero--home-slideshow) {
-      width: 100vw;
-      max-width: 100vw;
-      margin-inline: calc(50% - 50vw);
-      overflow: hidden;
-    }
-
-    .hero--home-slideshow,
-    .hero--home-slideshow .hero__container,
-    .hero--home-slideshow .hero__media-grid,
-    .hero-home-slideshow,
-    .hero-home-slideshow__slide,
-    .hero-home-slideshow__slide picture,
-    .hero-home-slideshow__slide img {
-      width: 100vw;
-      max-width: 100vw;
-    }
-
-    .hero--home-slideshow .hero__container,
-    .hero--home-slideshow .hero__media-grid {
-      left: 0;
-      right: 0;
-      margin-inline: 0;
-      transform: none;
-    }
-
-    .hero-home-slideshow {
-      --home-slide-image-scale: clamp(1.08, 2vw, 1.12);
-      --home-slide-image-x: 57%;
-    }
-  }
-
-  @media screen and (max-width: 749px) {
-    .hero--home-slideshow {
-      min-height: clamp(620px, 164vw, 760px);
-    }
-
-    .hero--home-slideshow .hero__container {
-      left: 0;
-      width: 100vw;
-      max-width: 100vw;
-      margin-inline: 0;
-      transform: none;
-    }
-
-    .hero--home-slideshow .hero__media-grid {
-      inset: 0;
-      width: auto;
-      transform: none;
-    }
-
-    .hero-home-slideshow {
-      --home-slide-image-scale: clamp(1.08, 2.4vw, 1.12);
-      --home-slide-image-x: 57%;
-      --home-slide-image-y: 50%;
-    }
-
-    .hero-home-slideshow__slide picture {
-      display: block;
-    }
-
-    .hero-home-slideshow__content {
-      top: clamp(72px, 10svh, 110px);
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(78vw, 360px);
-      margin-inline: auto;
-      text-align: center;
-    }
-
-    .hero-home-slideshow__content::before {
-      content: "";
-      display: block;
-      width: 100%;
-      height: 34px;
-      margin-block-end: 12px;
-      background:
-        linear-gradient(var(--home-slide-accent-color, #8a5d34), var(--home-slide-accent-color, #8a5d34)) left center / calc(50% - 34px) 2px no-repeat,
-        linear-gradient(var(--home-slide-accent-color, #8a5d34), var(--home-slide-accent-color, #8a5d34)) right center / calc(50% - 34px) 2px no-repeat;
-    }
-
-    .hero-home-slideshow__content::after {
-      content: "";
-      position: absolute;
-      top: 6px;
-      left: 50%;
-      width: 22px;
-      height: 22px;
-      border: 2px solid var(--home-slide-accent-color, #8a5d34);
-      transform: translateX(-50%) rotate(45deg);
-    }
-
-    .hero-home-slideshow__heading {
-      font-size: clamp(34px, 10.6vw, 52px);
-      line-height: 0.92;
-    }
-
-    .hero-home-slideshow__heading > span {
-      display: block;
-    }
-
-    .hero-home-slideshow__heading > span:first-child {
-      white-space: nowrap;
-    }
-
-    .hero-home-slideshow__mobile-accent-word {
-      display: inline;
-      color: var(--home-slide-accent-color, #8a5d34);
-    }
-
-    .hero-home-slideshow__mobile-line-2 {
-      display: block;
-    }
-
-    .hero-home-slideshow__desktop-line-2 {
-      display: none;
-    }
-
-    .hero-home-slideshow__text {
-      max-width: 300px;
-      margin-block-start: 20px;
-      margin-inline: auto;
-      font-size: clamp(13px, 3.9vw, 18px);
-      line-height: 1.24;
-    }
-
-    .hero-home-slideshow__button {
-      min-width: min(100%, 220px);
-      min-height: 48px;
-      margin-block-start: 22px;
-      padding: 0 22px;
-      gap: 0;
-      font-size: clamp(15px, 4.2vw, 18px);
-    }
-
-    .hero-home-slideshow__slide img {
-      object-position: var(--home-slide-image-x, 50%) var(--home-slide-image-y, 42%);
-    }
-
-    .hero-home-slideshow__arrow,
-    .hero-home-slideshow__dots {
-      display: none;
-    }
-  }
-
-  @media screen and (max-width: 420px) {
-    .hero--home-slideshow {
-      min-height: clamp(600px, 160vw, 720px);
-    }
-
-    .hero-home-slideshow {
-      --home-slide-image-scale: clamp(1.09, 2.8vw, 1.13);
-      --home-slide-image-x: 58%;
-      --home-slide-image-y: 50%;
-    }
-
-    .hero-home-slideshow__content {
-      top: clamp(64px, 9svh, 92px);
-      width: min(80vw, 320px);
-    }
-
-    .hero-home-slideshow__content::before {
-      margin-block-end: 10px;
-      height: 30px;
-      background:
-        linear-gradient(var(--home-slide-accent-color, #8a5d34), var(--home-slide-accent-color, #8a5d34)) left center / calc(50% - 30px) 2px no-repeat,
-        linear-gradient(var(--home-slide-accent-color, #8a5d34), var(--home-slide-accent-color, #8a5d34)) right center / calc(50% - 30px) 2px no-repeat;
-    }
-
-    .hero-home-slideshow__content::after {
-      top: 5px;
-      width: 20px;
-      height: 20px;
-    }
-
-    .hero-home-slideshow__heading {
-      font-size: clamp(30px, 9.2vw, 40px);
-    }
-
-    .hero-home-slideshow__text {
-      max-width: 272px;
-      margin-block-start: 16px;
-      font-size: clamp(12px, 3.7vw, 16px);
-    }
-
-    .hero-home-slideshow__button {
-      min-width: min(100%, 200px);
-      min-height: 46px;
-      margin-block-start: 18px;
-      font-size: clamp(14px, 4vw, 17px);
-    }
   }
 
   /* Mobile/Desktop media visibility */
@@ -1372,6 +731,15 @@
     pointer-events: none;
 
     :is(a, button, input, textarea, select, details, summary) {
+      pointer-events: auto;
+    }
+
+    /*
+     * App blocks own their interactive markup, and an app is free to render it into a shadow
+     * root that no selector here can reach. Restoring pointer events on the app block wrapper
+     * covers both cases, because pointer-events inherits into the shadow tree.
+     */
+    .shopify-app-block {
       pointer-events: auto;
     }
   }
@@ -1443,8 +811,8 @@
       width: 50%;
 
       &:last-child {
-        right: 0;
-        left: auto;
+        inset-inline-end: 0;
+        inset-inline-start: auto;
       }
     }
   }
@@ -1458,9 +826,6 @@
   "blocks": [
     {
       "type": "@theme"
-    },
-    {
-      "type": "home-slide"
     },
     {
       "type": "text"
@@ -1488,92 +853,6 @@
     "groups": ["header"]
   },
   "settings": [
-    {
-      "type": "checkbox",
-      "id": "use_home_slideshow",
-      "label": "Use home slideshow banners",
-      "default": false
-    },
-    {
-      "type": "range",
-      "id": "home_slideshow_autoplay_speed",
-      "label": "Home slideshow autoplay speed",
-      "min": 2,
-      "max": 10,
-      "step": 1,
-      "unit": "s",
-      "default": 5,
-      "visible_if": "{{ section.settings.use_home_slideshow }}"
-    },
-    {
-      "type": "header",
-      "content": "Home slideshow content"
-    },
-    {
-      "type": "text",
-      "id": "home_slideshow_heading_line_1",
-      "label": "Heading first line",
-      "default": "Discover the"
-    },
-    {
-      "type": "text",
-      "id": "home_slideshow_heading_accent",
-      "label": "Heading accent word",
-      "default": "Beauty"
-    },
-    {
-      "type": "text",
-      "id": "home_slideshow_heading_line_2",
-      "label": "Heading second line",
-      "default": "of Nature"
-    },
-    {
-      "type": "textarea",
-      "id": "home_slideshow_text",
-      "label": "Description",
-      "default": "Premium natural gemstones and jewellery, carefully selected for your special moments."
-    },
-    {
-      "type": "text",
-      "id": "home_slideshow_button_label",
-      "label": "Button label",
-      "default": "Shop Now"
-    },
-    {
-      "type": "url",
-      "id": "home_slideshow_button_link",
-      "label": "Button link"
-    },
-    {
-      "type": "color",
-      "id": "home_slideshow_heading_color",
-      "label": "Heading color",
-      "default": "#08322d"
-    },
-    {
-      "type": "color",
-      "id": "home_slideshow_accent_color",
-      "label": "Accent color",
-      "default": "#8a5d34"
-    },
-    {
-      "type": "color",
-      "id": "home_slideshow_text_color",
-      "label": "Text color",
-      "default": "#163c36"
-    },
-    {
-      "type": "color",
-      "id": "home_slideshow_button_background",
-      "label": "Button background",
-      "default": "#073f35"
-    },
-    {
-      "type": "color",
-      "id": "home_slideshow_button_color",
-      "label": "Button text color",
-      "default": "#ffffff"
-    },
     {
       "type": "header",
       "content": "t:content.media_1"
@@ -1771,15 +1050,15 @@
       "options": [
         {
           "value": "flex-start",
-          "label": "t:options.left"
+          "label": "t:options.direction_start"
         },
         {
           "value": "center",
-          "label": "t:options.center"
+          "label": "t:options.direction_center"
         },
         {
           "value": "flex-end",
-          "label": "t:options.right"
+          "label": "t:options.direction_end"
         },
         {
           "value": "space-between",
@@ -1824,15 +1103,15 @@
       "options": [
         {
           "value": "flex-start",
-          "label": "t:options.left"
+          "label": "t:options.direction_start"
         },
         {
           "value": "center",
-          "label": "t:options.center"
+          "label": "t:options.direction_center"
         },
         {
           "value": "flex-end",
-          "label": "t:options.right"
+          "label": "t:options.direction_end"
         }
       ],
       "default": "flex-start",

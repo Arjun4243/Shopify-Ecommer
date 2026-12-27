@@ -8,44 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "customer_profile": {
-    "description": "Your personal details and saved addresses, all in one place.",
-    "personal_details": "Personal details",
-    "edit_profile": "Edit profile",
-    "addresses": "Addresses",
-    "manage_addresses": "Manage addresses",
-    "no_address": "You have not added an address yet.",
-    "sign_in_heading": "Welcome to your account",
-    "sign_in_message": "Sign in to view your personal details and saved addresses."
-  },
-  "gemstone_search": {
-    "breadcrumb": "Breadcrumb",
-    "home": "Home",
-    "heading": "Search results for",
-    "summary": "Showing {{ count }} results related to “{{ terms }}”",
-    "count": "{{ count }} products found",
-    "filters": "Filter results",
-    "availability": "Availability",
-    "type": "Gemstone type",
-    "weight": "Carat weight",
-    "shape": "Shape",
-    "color": "Color",
-    "price": "Price range",
-    "min_price": "Minimum price",
-    "max_price": "Maximum price",
-    "sort": "Sort by:",
-    "relevance": "Relevance",
-    "price_ascending": "Price: low to high",
-    "price_descending": "Price: high to low",
-    "title_ascending": "Name: A to Z",
-    "grid_view": "Grid view",
-    "list_view": "List view",
-    "in_stock": "In stock",
-    "out_of_stock": "Out of stock",
-    "carat_unit": "ct",
-    "empty": "No products match your search and filters.",
-    "page_filters": "Filters apply to products on this page. Use pagination to browse more search results."
-  },
   "blocks": {
     "load_video": "Video laden: {{ description }}",
     "sold_out": "Ausverkauft",
@@ -122,7 +84,16 @@
     "price_filter_low": "Niedriger Preis",
     "price_filter_high": "Hoher Preis",
     "view_disclosure_information_for_product": "Offenlegungsinformationen für {{ product_title }} anzeigen",
-    "show_submenu": "Untermenü {{ title }} anzeigen"
+    "show_submenu": "Untermenü {{ title }} anzeigen",
+    "link_to_product": "Produkt: {{ title }}",
+    "link_to_blog": "Blog: {{ title }}",
+    "link_to_page": "Seite: {{ title }}",
+    "link_to_article": "Beitrag: {{ title }}",
+    "link_to_policy": "Richtlinie: {{ title }}",
+    "link_to_home": "Startseite",
+    "link_to_catalog": "Alle Produkte",
+    "link_to_collections": "Alle Kollektionen",
+    "link_to_collection": "Kollektion: {{ title }}"
   },
   "actions": {
     "add_to_cart": "In den Warenkorb legen",
@@ -319,11 +290,30 @@
     "view_cart": "Warenkorb ansehen",
     "your_cart": "Dein Warenkorb",
     "items_added_to_cart": {
-      "one": "1 Artikel zum Warenkorb hinzugefügt",
+      "one": "{{ count }} Artikel zum Warenkorb hinzugefügt",
       "other": "{{ count }} Artikel zum Warenkorb hinzugefügt"
     },
     "quick_order_list": "Schnellbestellliste",
-    "product_disclosures": "Produktoffenlegungen"
+    "product_disclosures": "Produktoffenlegungen",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Zollgebühren und Steuern inbegriffen. Rabatte, Gebühren und <a href=\"{{ link }}\">Versand</a> werden im Checkout berechnet.",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Zollgebühren und Steuern inbegriffen. Gebühren und Versand werden im Checkout berechnet.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_with_fees": "Zollgebühren und Steuern inbegriffen. Rabatte, Gebühren und Versand werden im Checkout berechnet.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts_with_fees": "Zollgebühren und Steuern inbegriffen. Gebühren und Versand werden im Checkout berechnet.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Zollgebühren inbegriffen. Steuern, Rabatte, Gebühren und <a href=\"{{ link }}\">Versand</a> werden im Checkout berechnet.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Zollgebühren inbegriffen. Gebühren und Versand werden im Checkout berechnet.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Zollgebühren inbegriffen. Steuern, Rabatte, Gebühren und Versand werden im Checkout berechnet.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Zollgebühren inbegriffen. Gebühren und Versand werden im Checkout berechnet.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Steuern, Rabatte, Gebühren und <a href=\"{{ link }}\">Versand</a> werden im Checkout berechnet.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Steuern, Gebühren und <a href=\"{{ link }}\">Versand</a> werden im Checkout berechnet.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Steuern, Rabatte, Gebühren und Versand werden im Checkout berechnet.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Steuern, Gebühren und Versand werden im Checkout berechnet.",
+    "taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Steuern inbegriffen. Rabatte, Gebühren und <a href=\"{{ link }}\">Versand</a> werden im Checkout berechnet.",
+    "taxes_included_shipping_at_checkout_without_policy_with_fees": "Steuern inbegriffen. Rabatte, Gebühren und Versand werden im Checkout berechnet.",
+    "in_store_available": "Im Geschäft vorrätig",
+    "in_store_also_available": "Auch im Geschäft erhältlich – du kannst diesen Artikel hier vor Ort kaufen.",
+    "in_store_only": "Kauf vor Ort in diesem Geschäft möglich. Eine Abholung wird hier nicht angeboten.",
+    "in_store_available_at_html": "Vorrätig in <b>{{ location }}</b>",
+    "items_added_to_cart_single": "1 Artikel zum Warenkorb hinzugefügt"
   },
   "gift_cards": {
     "issued": {
@@ -334,9 +324,9 @@
       "add_to_apple_wallet": "Zu Apple Wallet hinzufügen",
       "qr_image_alt": "QR-Code – Scannen, um Gutschein einzulösen",
       "copy_code": "Geschenkgutscheincode kopieren",
-      "expiration_date": "Gültig bis {{ expires_on }}",
       "copy_code_success": "Code erfolgreich kopiert",
-      "expired": "Abgelaufen"
+      "expired": "Abgelaufen",
+      "expiration_date_html": "Läuft ab am <bdi>{{ expires_on }}</bdi>"
     }
   },
   "placeholders": {
@@ -351,27 +341,6 @@
     "blog_post_description": "Ein Auszug aus dem Inhalt deines Blog-Beitrags"
   },
   "products": {
-    "gemstone": {
-      "quick_specs": "Gemstone quick specifications",
-      "shape": "Shape",
-      "color": "Color",
-      "carat_weight": "Carat weight",
-      "specifications": "Specifications",
-      "stone_type": "Stone type",
-      "group": "Group",
-      "weight": "Weight",
-      "dimensions": "Dimensions",
-      "shape_cut": "Shape / Cut",
-      "origin_treatment": "Origin & treatment",
-      "origin": "Origin",
-      "treatment": "Treatment",
-      "certification": "Certification",
-      "certification_status": "Certification status",
-      "laboratory": "Laboratory",
-      "certificate_number": "Certificate number",
-      "certificate_file": "Certificate file",
-      "view_certificate": "View certificate"
-    },
     "product": {
       "add_to_cart": "In den Warenkorb legen",
       "added_to_cart": "Zum Warenkorb hinzugefügt",
@@ -391,15 +360,6 @@
   },
   "fields": {
     "separator": "bis"
-  },
-  "collection_hero": {
-    "breadcrumb_label": "Collection breadcrumb",
-    "home": "Home",
-    "gemstones": "Gemstones",
-    "trust_points_label": "Collection assurances",
-    "trust_natural": "Natural Gemstones",
-    "trust_certified": "Certified Quality",
-    "trust_shipping": "Worldwide Shipping"
   },
   "blogs": {
     "article": {

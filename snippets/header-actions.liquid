@@ -57,64 +57,13 @@
   </svg>
 {% endcapture %}
 
-{% capture wishlist_icon %}
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="20"
-    height="20"
-    viewBox="0 0 24 24"
-    fill="none"
-    aria-hidden="true"
-    focusable="false"
-  >
-    <path
-      d="M12 20.25s-7.25-4.35-9.4-9.1C1.1 7.84 3.07 4.5 6.48 4.5c2 0 3.42 1.06 4.22 2.22.22.32.38.58.5.78.12-.2.28-.46.5-.78.8-1.16 2.22-2.22 4.22-2.22 3.41 0 5.38 3.34 3.88 6.65-2.15 4.75-9.8 9.1-9.8 9.1Z"
-      stroke="currentColor"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      stroke-width="1.8"
-    />
-  </svg>
-{% endcapture %}
-
 <header-actions
   {% if display_style == 'text' %}
     class="header-actions--text"
   {% endif %}
   {{- block.shopify_attributes -}}
 >
-  <a
-    href="{{ routes.search_url }}?q=wishlist&type=product"
-    class="header-actions__action header-actions__wishlist{% if display_style == 'text' %} header-actions__text-style{% endif %}"
-    aria-label="{{ 'accessibility.wishlist' | t }}"
-  >
-    <span class="{% if display_style == 'icon' %}hidden{% else %}mobile:hidden{% endif %}">
-      {{ 'products.gemstone.wishlist' | t }}
-    </span>
-    <span class="svg-wrapper {% if display_style != 'icon' %}desktop:hidden{% endif %}">
-      {{ wishlist_icon }}
-    </span>
-    <span class="wishlist-bubble" data-wishlist-bubble hidden aria-hidden="true">
-      <span class="wishlist-bubble__background"></span>
-      <span class="wishlist-bubble__text">
-        <span class="wishlist-bubble__text-count" data-wishlist-count></span>
-      </span>
-    </span>
-  </a>
-
   {% if shop.customer_accounts_enabled %}
-    {% if settings.account_sheet_jewel_style %}
-      {% liquid
-        assign account_sheet_scope = 'account-sheet-' | append: section.id | append: block.id
-      %}
-      {% render 'contrast-override',
-        background_color: settings.account_sheet_background,
-        text_color: settings.account_sheet_text,
-        border_color: settings.account_sheet_border,
-        section_id: account_sheet_scope,
-        preset: 'ui'
-      %}
-    {% endif %}
     {% liquid
       assign account_actions_style = ''
       if display_style == 'text' and section
@@ -138,10 +87,9 @@
     >
       <shopify-account
         menu="{{ customer_account_menu }}"
-        {% if settings.account_sheet_jewel_style %}
-          class="account-sheet--jewel color-custom-{{ account_sheet_scope }}{% if settings.account_sheet_serif_heading %} account-sheet--serif{% endif %}"
+        {% if account_actions_style != blank %}
+          style="{{ account_actions_style }}"
         {% endif %}
-        style="{{ account_actions_style }}{% if settings.account_sheet_jewel_style %} --account-sheet-button-background: {{ settings.account_sheet_button_background }}; --account-sheet-button-text: {{ settings.account_sheet_button_text }};{% endif %}"
       >
         {% if customer %}
           <div class="account-button__fallback"></div>
@@ -175,7 +123,6 @@
       aria-label="{{ 'accessibility.cart' | t }}"
       aria-describedby="cart-bubble-text"
       data-testid="cart-drawer-trigger"
-      data-header-cart-trigger
     >
       {{ cart_icon }}
     </button>
@@ -183,7 +130,6 @@
     <a
       href="{{ routes.cart_url }}"
       class="header-actions__action action__cart{% if display_style == 'text' %} header-actions__text-style{% endif %}"
-      data-header-cart-trigger
       aria-label="{{ 'accessibility.cart' | t }}"
       aria-describedby="cart-bubble-text"
     >
@@ -199,47 +145,6 @@
   ></span>
 </header-actions>
 
-<script>
-  (() => {
-    const storageKey = 'raza-gems-wishlist';
-
-    const getWishlistCount = () => {
-      try {
-        return JSON.parse(localStorage.getItem(storageKey) || '[]').length;
-      } catch (error) {
-        return 0;
-      }
-    };
-
-    const restartAnimation = (element, className) => {
-      element.classList.remove(className);
-      void element.offsetWidth;
-      element.classList.add(className);
-      window.setTimeout(() => element.classList.remove(className), 520);
-    };
-
-    const updateWishlistBubbles = (animate = false) => {
-      document.querySelectorAll('[data-wishlist-bubble]').forEach((bubble) => {
-        const count = getWishlistCount();
-        const countElement = bubble.querySelector('[data-wishlist-count]');
-        const wishlistAction = bubble.closest('.header-actions__wishlist');
-
-        bubble.hidden = count === 0;
-        if (countElement) countElement.textContent = count > 99 ? '99+' : String(count);
-
-        if (animate) {
-          if (wishlistAction) restartAnimation(wishlistAction, 'header-actions__wishlist--animating');
-          if (count > 0) restartAnimation(bubble, 'wishlist-bubble--animating');
-        }
-      });
-    };
-
-    updateWishlistBubbles();
-    window.addEventListener('storage', () => updateWishlistBubbles());
-    window.addEventListener('raza-gems:wishlist-updated', () => updateWishlistBubbles(true));
-  })();
-</script>
-
 <script
   type="module"
   src="{{ 'header-actions.js' | asset_url }}"
@@ -247,16 +152,6 @@
 ></script>
 
 {% stylesheet %}
-  .header {
-    --account-offset-top: calc(
-      var(--header-group-height) + (var(--header-height) * var(--transparent-header-offset-boolean))
-    );
-
-    &[data-sticky-state='active'] {
-      --account-offset-top: calc(var(--header-height) - 1px);
-    }
-  }
-
   .account-button {
     /* Remove the background color from the color scheme, we want to inherit the color of the header */
     background: transparent;
@@ -282,7 +177,7 @@
     --shopify-account-color-text: var(--color-foreground);
     --shopify-account-color-accent: var(--color-primary-button-background);
     --shopify-account-color-accent-text: var(--color-primary-button-text);
-    --shopify-account-dialog-position-top: calc(var(--account-offset-top, 60px) + var(--gap-xs));
+    --shopify-account-dialog-position-top: calc(var(--account-dialog-top, var(--header-height, 0px)) + 10px);
 
     &:not(:defined) {
       min-width: 44px;
@@ -292,76 +187,6 @@
       align-items: center;
       /* Match the line height of the other buttons */
       line-height: normal;
-    }
-  }
-
-  shopify-account::part(dialog) {
-    inset-block-start: var(--shopify-account-dialog-position-top);
-    inset-block-end: auto;
-    margin-block: 0;
-  }
-
-  .account-sheet--jewel {
-    --shopify-account-radius-base: 16px;
-    --shopify-account-radius-dialog: 28px;
-    --shopify-account-radius-button: 999px;
-    --shopify-account-radius-button-small: 999px;
-    --shopify-account-radius-input: 12px;
-    --shopify-account-color-background: var(--color-background);
-    --shopify-account-color-text: var(--color-foreground);
-    --shopify-account-color-border: var(--color-border);
-    --shopify-account-color-accent: var(--account-sheet-button-background);
-    --shopify-account-color-accent-text: var(--account-sheet-button-text);
-    --shopify-account-color-card-background: var(--account-sheet-button-background);
-    --shopify-account-color-card-text: var(--account-sheet-button-text);
-    --shopify-account-color-control-background: var(--color-background);
-    --shopify-account-color-control-text: var(--color-foreground);
-    --shopify-account-color-shadow: rgb(var(--color-border-rgb) / var(--opacity-30));
-    --shopify-account-signed-in-avatar-color-background: var(--account-sheet-button-background);
-    --shopify-account-signed-in-avatar-color-text: var(--account-sheet-button-text);
-    background: transparent;
-  }
-
-  .account-sheet--serif {
-    --shopify-account-font-heading: Georgia, 'Times New Roman', serif;
-    --shopify-account-font-heading-weight: 600;
-  }
-
-  .account-sheet--jewel::part(dialog) {
-    box-sizing: border-box;
-    max-inline-size: calc(100vw - 24px);
-    max-block-size: calc(100dvh - var(--account-offset-top, 80px) - 24px);
-    overflow-y: auto;
-    border: 1px solid var(--color-border);
-    border-radius: var(--shopify-account-radius-dialog);
-    background:
-      radial-gradient(ellipse at 100% 0%, rgb(var(--color-border-rgb) / var(--opacity-10)), transparent 58%),
-      var(--color-background);
-    box-shadow:
-      inset 0 0 0 3px var(--color-background),
-      inset 0 0 0 4px rgb(var(--color-border-rgb) / var(--opacity-40)),
-      0 12px 36px rgb(var(--color-border-rgb) / var(--opacity-20));
-  }
-
-  @media screen and (max-width: 749px) {
-    /* Override the platform's mobile bottom sheet and its slide-in transform. */
-    shopify-account::part(dialog) {
-      position: fixed !important;
-      inset: auto !important;
-      inset-block-start: calc(var(--account-trigger-bottom, var(--header-height, 60px)) + var(--gap-xs, 8px)) !important;
-      inset-inline-end: 12px !important;
-      margin: 0 !important;
-      width: min(360px, calc(100vw - 24px));
-      min-height: 0 !important;
-      max-height: calc(100dvh - var(--account-trigger-bottom, var(--header-height, 60px)) - var(--gap-xs, 8px) - 12px);
-      overflow-y: auto;
-      transform: none !important;
-      translate: none !important;
-      animation: none !important;
-    }
-
-    .account-sheet--jewel {
-      --shopify-account-radius-dialog: 22px;
     }
   }
 
@@ -420,113 +245,11 @@
     position: relative;
   }
 
-  .header-actions__wishlist {
-    position: relative;
-  }
-
-  .wishlist-bubble {
-    position: absolute;
-    top: 4.5px;
-    right: 2.5px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 20px;
-    height: 20px;
-    padding-inline: 5px;
-    border-radius: 999px;
-    color: var(--cart-bubble-text, #fff);
-    font-size: 0.68rem;
-    font-weight: 700;
-    line-height: 1;
-    pointer-events: none;
-  }
-
-  .wishlist-bubble__background {
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: var(--cart-bubble-background, #d99816);
-  }
-
-  .wishlist-bubble__text {
-    position: relative;
-    z-index: 1;
-    font-family: var(--font-paragraph--family);
-  }
-
-  .header-actions__wishlist--animating .svg-wrapper {
-    animation: wishlist-heart-pop 480ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .wishlist-bubble--animating {
-    animation: wishlist-bubble-pop 480ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .wishlist-bubble--animating .wishlist-bubble__background {
-    animation: wishlist-bubble-glow 480ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .wishlist-bubble--animating .wishlist-bubble__text {
-    animation: wishlist-count-rise 420ms ease;
-  }
-
-  @keyframes wishlist-heart-pop {
-    0% {
-      transform: scale(1);
-    }
-
-    35% {
-      transform: scale(1.22);
-      color: #d99816;
-    }
-
-    100% {
-      transform: scale(1);
-    }
-  }
-
-  @keyframes wishlist-bubble-pop {
-    0% {
-      transform: scale(0.7);
-    }
-
-    55% {
-      transform: scale(1.18);
-    }
-
-    100% {
-      transform: scale(1);
-    }
-  }
-
-  @keyframes wishlist-bubble-glow {
-    0% {
-      box-shadow: 0 0 0 0 rgba(217, 152, 22, 0.42);
-    }
-
-    100% {
-      box-shadow: 0 0 0 9px rgba(217, 152, 22, 0);
-    }
-  }
-
-  @keyframes wishlist-count-rise {
-    0% {
-      transform: translateY(6px);
-      opacity: 0;
-    }
-
-    100% {
-      transform: translateY(0);
-      opacity: 1;
-    }
-  }
-
   .header-actions__cart-icon .cart-bubble {
     position: absolute;
     width: var(--cart-bubble-size, 20px);
     top: var(--cart-bubble-top);
-    right: var(--cart-bubble-right);
+    inset-inline-end: var(--cart-bubble-right);
   }
 
   @media screen and (min-width: 750px) {
@@ -545,6 +268,16 @@
     /* Create donut mask where the cart bubble sits */
     mask: radial-gradient(
       calc(var(--cart-bubble-size) + 2px) at calc(100% - var(--cart-bubble-right)) var(--cart-bubble-top),
+      transparent 45.45%,
+      #fff 45.45%,
+      #fff 100%
+    );
+  }
+
+  /* Mask positions are physical; the bubble sits at the inline-end (left in RTL) */
+  [dir='rtl'] .header-actions__cart-icon.header-actions__cart-icon--has-cart svg {
+    mask: radial-gradient(
+      calc(var(--cart-bubble-size) + 2px) at var(--cart-bubble-right) var(--cart-bubble-top),
       transparent 45.45%,
       #fff 45.45%,
       #fff 100%

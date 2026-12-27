@@ -8,46 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "customer_profile": {
-    "description": "Your personal details and saved addresses, all in one place.",
-    "personal_details": "Personal details",
-    "edit_profile": "Edit profile",
-    "addresses": "Addresses",
-    "manage_addresses": "Manage addresses",
-    "no_address": "You have not added an address yet.",
-    "sign_in_heading": "Welcome to your account",
-    "sign_in_message": "Sign in to view your personal details and saved addresses."
-  },
-  "gemstone_search": {
-    "breadcrumb": "Breadcrumb",
-    "home": "Home",
-    "heading": "Search results for",
-    "summary": "Showing {{ count }} results related to “{{ terms }}”",
-    "count": "{{ count }} products found",
-    "filters": "Filter results",
-    "availability": "Availability",
-    "type": "Gemstone type",
-    "weight": "Carat weight",
-    "shape": "Shape",
-    "color": "Color",
-    "price": "Price range",
-    "min_price": "Minimum price",
-    "max_price": "Maximum price",
-    "sort": "Sort by:",
-    "relevance": "Relevance",
-    "price_ascending": "Price: low to high",
-    "price_descending": "Price: high to low",
-    "title_ascending": "Name: A to Z",
-    "grid_view": "Grid view",
-    "list_view": "List view",
-    "in_stock": "In stock",
-    "out_of_stock": "Out of stock",
-    "carat_unit": "ct",
-    "empty": "No products match your search and filters.",
-    "page_filters": "Filters apply to products on this page. Use pagination to browse more search results.",
-    "result_count": "显示 {{ count }} 个结果",
-    "title_descending": "名称：Z 到 A"
-  },
   "blocks": {
     "load_video": "加载视频：{{ description }}",
     "sold_out": "售罄",
@@ -125,7 +85,15 @@
     "price_filter_high": "高价",
     "view_disclosure_information_for_product": "查看 {{ product_title }} 的披露信息",
     "show_submenu": "显示 {{ title }} 子菜单",
-    "wishlist": "愿望清单"
+    "link_to_product": "产品：{{ title }}",
+    "link_to_blog": "博客：{{ title }}",
+    "link_to_page": "页面：{{ title }}",
+    "link_to_article": "文章：{{ title }}",
+    "link_to_policy": "政策：{{ title }}",
+    "link_to_home": "首页",
+    "link_to_catalog": "所有产品",
+    "link_to_collections": "所有产品系列",
+    "link_to_collection": "产品系列：{{ title }}"
   },
   "actions": {
     "add_to_cart": "添加到购物车",
@@ -322,11 +290,30 @@
     "view_cart": "查看购物车",
     "your_cart": "您的购物车",
     "items_added_to_cart": {
-      "one": "1 件商品已加入购物车",
+      "one": "{{ count }} 件商品已添加到购物车",
       "other": "{{ count }} 件商品已加入购物车"
     },
     "quick_order_list": "快速订购列表",
-    "product_disclosures": "产品披露信息"
+    "product_disclosures": "产品披露信息",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_with_fees_html": "包含关税和税款。折扣、费用和<a href=\"{{ link }}\">运费</a>将在结账时计算。",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "包含关税和税款。费用和运费将在结账时计算。",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_with_fees": "包含关税和税款。折扣、费用和运费将在结账时计算。",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts_with_fees": "包含关税和税款。费用和运费将在结账时计算。",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "包含关税。税款、折扣、费用和<a href=\"{{ link }}\">运费</a>将在结账时计算。",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "包含关税。费用和运费将在结账时计算。",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "包含关税。税款、折扣、费用和运费将在结账时计算。",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "包含关税。费用和运费将在结账时计算。",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "税款、折扣、费用和<a href=\"{{ link }}\">运费</a>将在结账时计算。",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "税款、费用和<a href=\"{{ link }}\">运费</a>将在结账时计算。",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "税款、折扣、费用和运费将在结账时计算。",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "税款、费用和运费将在结账时计算。",
+    "taxes_included_shipping_at_checkout_with_policy_with_fees_html": "包含税款。折扣、费用和<a href=\"{{ link }}\">运费</a>将在结账时计算。",
+    "taxes_included_shipping_at_checkout_without_policy_with_fees": "包含税款。折扣、费用和运费将在结账时计算。",
+    "in_store_available": "商店有库存",
+    "in_store_also_available": "商店也有售 —— 您可以亲自前往此处购买",
+    "in_store_only": "请前往此商店亲自购买。此处不提供取货服务。",
+    "in_store_available_at_html": "<b>{{ location }}</b>有库存",
+    "items_added_to_cart_single": "1 件商品已加入购物车"
   },
   "gift_cards": {
     "issued": {
@@ -337,9 +324,9 @@
       "add_to_apple_wallet": "添加到 Apple Wallet",
       "qr_image_alt": "二维码 — 扫描兑换礼品卡",
       "copy_code": "复制礼品卡代码",
-      "expiration_date": "过期日期：{{ expires_on }}",
       "copy_code_success": "已成功复制代码",
-      "expired": "已过期"
+      "expired": "已过期",
+      "expiration_date_html": "到期日期：<bdi>{{ expires_on }}</bdi>"
     }
   },
   "placeholders": {
@@ -354,84 +341,6 @@
     "blog_post_description": "博客文章内容摘录"
   },
   "products": {
-    "gemstone": {
-      "quick_specs": "Gemstone quick specifications",
-      "shape": "Shape",
-      "color": "Color",
-      "carat_weight": "Carat weight",
-      "specifications": "Specifications",
-      "stone_type": "Stone type",
-      "group": "Group",
-      "weight": "Weight",
-      "dimensions": "Dimensions",
-      "shape_cut": "Shape / Cut",
-      "origin_treatment": "Origin & treatment",
-      "origin": "Origin",
-      "treatment": "Treatment",
-      "certification": "Certification",
-      "certification_status": "Certification status",
-      "laboratory": "Laboratory",
-      "certificate_number": "Certificate number",
-      "certificate_file": "Certificate file",
-      "view_certificate": "View certificate",
-      "spec_panel_label": "宝石规格及产品详情",
-      "product_information_tabs": "产品信息选项卡",
-      "description_tab": "描述",
-      "description_empty": "产品详情即将更新。",
-      "additional_information_tab": "附加信息",
-      "reviews_tab": "评论",
-      "write_review": "撰写评论",
-      "reviews_note": "此宝石的客户评价和评分将显示在此处。",
-      "shipping_returns_tab": "配送与退货",
-      "sku": "库存单位",
-      "sku_not_available": "不适用",
-      "cut": "切",
-      "certificate": "证书",
-      "gemstone_specifications": "宝石规格",
-      "weight_carats": "重量（克拉）",
-      "assurance_badges": "宝石保证徽章",
-      "unheated_natural": "未经加热 & 天然",
-      "certified_natural": "天然认证",
-      "trusted_collectors": "收藏家信赖之选",
-      "worldwide_shipping": "全球配送",
-      "people_viewing": "{{ count }} 人正在查看此内容",
-      "highlights": "要点回顾",
-      "highlight_rare": "罕见的天然星光效果",
-      "highlight_natural": "100%天然宝石",
-      "highlight_transparency": "出色的色彩和透明度",
-      "highlight_collection": "非常适合作为高级珠宝或收藏品",
-      "highlight_quality": "来自 Orelle Gemstones and Jewellery LLC, Dubai 的值得信赖的品质",
-      "price_per_carat": "每克拉价格",
-      "price_value": "价格与价值",
-      "price_value_note": "对于一颗天然、未经处理、星芒强烈的红宝石而言，其性价比极高，且市场需求旺盛。",
-      "purchase_tools": "产品购买工具",
-      "wishlist": "愿望清单",
-      "add_to_wishlist": "添加到愿望清单",
-      "added_to_wishlist": "已添加到愿望清单",
-      "wishlist_empty": "您的愿望清单是空的。",
-      "wishlist_title": "我的愿望清单",
-      "wishlist_saved_favourites": "您的收藏夹",
-      "wishlist_intro": "记录您喜爱的宝石和珠宝。",
-      "wishlist_count": {
-        "one": "您的愿望清单中有 1 件商品",
-        "other": "您的愿望清单中有 {{ count }} 个商品"
-      },
-      "share_wishlist": "分享心愿单",
-      "wishlist_empty_title": "您的愿望清单是空的",
-      "wishlist_empty_body": "保存您喜爱的宝石和珠宝，在此查看。",
-      "remove_from_wishlist": "从愿望清单中移除 {{ product }}",
-      "view_product": "查看产品",
-      "ask_question": "提出一个问题",
-      "share": "分享",
-      "whatsapp_message": "您好，我想咨询一下 {{ product }}：{{ url }}",
-      "enquire_whatsapp": "在 WhatsApp 上咨询",
-      "chat_with_team": "与我们的团队咨询这颗宝石",
-      "policy_badges": "商店政策徽章",
-      "return_policy": "15天退货政策",
-      "secure_payment": "安全支付",
-      "worldwide_delivery": "全球配送",
-      "genuine_gemstones": "100%天然宝石"
-    },
     "product": {
       "add_to_cart": "添加到购物车",
       "added_to_cart": "添加到购物车",
@@ -452,31 +361,13 @@
   "fields": {
     "separator": "至"
   },
-  "collection_hero": {
-    "breadcrumb_label": "Collection breadcrumb",
-    "home": "Home",
-    "gemstones": "Gemstones",
-    "trust_points_label": "Collection assurances",
-    "trust_natural": "Natural Gemstones",
-    "trust_certified": "Certified Quality",
-    "trust_shipping": "Worldwide Shipping"
-  },
   "blogs": {
     "article": {
       "comment_author_separator": "•",
       "comments_heading": {
         "one": "{{ count }} 条评论",
         "other": "{{ count }} 条评论"
-      },
-      "table_of_contents": "目录",
-      "related_articles": "相关文章",
-      "load_more": "更多文章",
-      "promo_eyebrow": "探索我们的",
-      "promo_title": "宝石系列",
-      "promo_button": "选购宝石",
-      "toc_promo_eyebrow": "探索",
-      "toc_promo_title": "稀有宝石",
-      "toc_promo_button": "查看全部"
+      }
     },
     "comment_form": {
       "email": "电子邮件",
@@ -488,28 +379,6 @@
       "post": "发布评论",
       "success_moderated": "评论已发布，等待审核",
       "success": "评论已发布"
-    },
-    "gemstone": {
-      "title": "学习宝石知识",
-      "intro": "了解宝石的功效、使用方法、珠宝创意等更多内容",
-      "search_label": "搜索文章",
-      "search_placeholder": "搜索文章、宝石、珠宝创意……",
-      "search_button": "搜索",
-      "topics": "专题",
-      "all_articles": "所有文章",
-      "read_more": "阅读更多",
-      "empty_search": "没有文章符合您的搜索条件。"
     }
-  },
-  "sections": {
-    "gemstone_editorial_home": {
-      "origins_label": "探索宝石产地",
-      "email_label": "电子邮箱地址",
-      "email_placeholder": "请输入您的电子邮件地址",
-      "newsletter_success": "感谢您的订阅。"
-    }
-  },
-  "catalog_price": {
-    "up_to": "最高可达"
   }
 }

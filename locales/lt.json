@@ -8,44 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "customer_profile": {
-    "description": "Your personal details and saved addresses, all in one place.",
-    "personal_details": "Personal details",
-    "edit_profile": "Edit profile",
-    "addresses": "Addresses",
-    "manage_addresses": "Manage addresses",
-    "no_address": "You have not added an address yet.",
-    "sign_in_heading": "Welcome to your account",
-    "sign_in_message": "Sign in to view your personal details and saved addresses."
-  },
-  "gemstone_search": {
-    "breadcrumb": "Breadcrumb",
-    "home": "Home",
-    "heading": "Search results for",
-    "summary": "Showing {{ count }} results related to “{{ terms }}”",
-    "count": "{{ count }} products found",
-    "filters": "Filter results",
-    "availability": "Availability",
-    "type": "Gemstone type",
-    "weight": "Carat weight",
-    "shape": "Shape",
-    "color": "Color",
-    "price": "Price range",
-    "min_price": "Minimum price",
-    "max_price": "Maximum price",
-    "sort": "Sort by:",
-    "relevance": "Relevance",
-    "price_ascending": "Price: low to high",
-    "price_descending": "Price: high to low",
-    "title_ascending": "Name: A to Z",
-    "grid_view": "Grid view",
-    "list_view": "List view",
-    "in_stock": "In stock",
-    "out_of_stock": "Out of stock",
-    "carat_unit": "ct",
-    "empty": "No products match your search and filters.",
-    "page_filters": "Filters apply to products on this page. Use pagination to browse more search results."
-  },
   "blocks": {
     "load_video": "Įkelti vaizdo įrašą „{{ description }}“",
     "sold_out": "Išparduota",
@@ -124,7 +86,16 @@
     "price_filter_low": "Žema kaina",
     "price_filter_high": "Aukšta kaina",
     "view_disclosure_information_for_product": "Peržiūrėti atskleidžiamą informaciją apie {{ product_title }}",
-    "show_submenu": "Rodyti {{ title }} submeniu"
+    "show_submenu": "Rodyti {{ title }} submeniu",
+    "link_to_product": "Produktas: {{ title }}",
+    "link_to_blog": "Tinklaraštis: {{ title }}",
+    "link_to_page": "Puslapis: {{ title }}",
+    "link_to_article": "Straipsnis: {{ title }}",
+    "link_to_policy": "Politika: {{ title }}",
+    "link_to_home": "Pagrindinis puslapis",
+    "link_to_catalog": "Visi produktai",
+    "link_to_collections": "Visos kolekcijos",
+    "link_to_collection": "Kolekcija: {{ title }}"
   },
   "actions": {
     "add_to_cart": "Įdėti į krepšelį",
@@ -328,14 +299,33 @@
     "view_cart": "Peržiūrėti krepšelį",
     "your_cart": "Jūsų krepšelis",
     "items_added_to_cart": {
-      "one": "1 prekė pridėta prie krepšelio",
+      "one": "Į krepšelį pridėtas {{ count }} daiktas",
       "other": "{{ count }} prekių pridėta prie krepšelio",
       "few": "{{ count }} prekių pridėta prie krepšelio",
       "many": "{{ count }} prekių pridėta prie krepšelio"
     },
     "item_count_cutoff": "Daugiau kaip {{ count }} prekės (-ių)",
     "quick_order_list": "Greito užsakymo sąrašas",
-    "product_disclosures": "Atskleidžiama produkto informacija"
+    "product_disclosures": "Atskleidžiama produkto informacija",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Muitai ir mokesčiai įskaičiuoti. Nuolaidos, rinkliavos ir <a href=\"{{ link }}\">pristatymas</a> apskaičiuojami atsiskaitant.",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Muitai ir mokesčiai įskaičiuoti. Rinkliavos ir pristatymas apskaičiuojami atsiskaitant.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_with_fees": "Muitai ir mokesčiai įskaičiuoti. Nuolaidos, rinkliavos ir pristatymas apskaičiuojami atsiskaitant.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts_with_fees": "Muitai ir mokesčiai įskaičiuoti. Rinkliavos ir pristatymas apskaičiuojami atsiskaitant.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Muitai įskaičiuoti. Mokesčiai, nuolaidos, rinkliavos ir <a href=\"{{ link }}\">pristatymas</a> apskaičiuojami atsiskaitant.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Muitai įskaičiuoti. Rinkliavos ir pristatymas apskaičiuojami atsiskaitant.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Muitai įskaičiuoti. Mokesčiai, nuolaidos, rinkliavos ir pristatymas apskaičiuojami atsiskaitant.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Muitai įskaičiuoti. Rinkliavos ir pristatymas apskaičiuojami atsiskaitant.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Mokesčiai, nuolaidos, rinkliavos ir <a href=\"{{ link }}\">pristatymas</a> apskaičiuojami atsiskaitant.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Mokesčiai, rinkliavos ir <a href=\"{{ link }}\">pristatymas</a> apskaičiuojami atsiskaitant.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Mokesčiai, nuolaidos, rinkliavos ir pristatymas apskaičiuojami atsiskaitant.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Mokesčiai, rinkliavos ir pristatymas apskaičiuojami atsiskaitant.",
+    "taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Mokesčiai įskaičiuoti. Nuolaidos, rinkliavos ir <a href=\"{{ link }}\">pristatymas</a> apskaičiuojami atsiskaitant.",
+    "taxes_included_shipping_at_checkout_without_policy_with_fees": "Mokesčiai įskaičiuoti. Nuolaidos, rinkliavos ir pristatymas apskaičiuojami atsiskaitant.",
+    "in_store_available": "Yra atsargų parduotuvėje",
+    "in_store_also_available": "Taip pat parduodama parduotuvėje – galite įsigyti vietoje.",
+    "in_store_only": "Įsigykite vietoje šioje parduotuvėje. Atsiėmimas čia negalimas.",
+    "in_store_available_at_html": "Yra atsargų šioje vietoje: <b>{{ location }}</b>",
+    "items_added_to_cart_single": "1 prekė pridėta prie krepšelio"
   },
   "gift_cards": {
     "issued": {
@@ -346,19 +336,10 @@
       "add_to_apple_wallet": "Pridėti prie „Apple Wallet“",
       "qr_image_alt": "QR kodas — nuskaitykite ir panaudokite dovanų kortelę",
       "copy_code": "Kopijuoti dovanų kortelės kodą",
-      "expiration_date": "Baigs galioti {{ expires_on }}",
       "copy_code_success": "Kodą pavyko nukopijuoti",
-      "expired": "Nebegalioja"
+      "expired": "Nebegalioja",
+      "expiration_date_html": "Galioja iki <bdi>{{ expires_on }}</bdi>"
     }
-  },
-  "collection_hero": {
-    "breadcrumb_label": "Collection breadcrumb",
-    "home": "Home",
-    "gemstones": "Gemstones",
-    "trust_points_label": "Collection assurances",
-    "trust_natural": "Natural Gemstones",
-    "trust_certified": "Certified Quality",
-    "trust_shipping": "Worldwide Shipping"
   },
   "blogs": {
     "article": {
@@ -397,27 +378,6 @@
     "blog_post_description": "Jūsų tinklaraščio įrašo turinio ištrauka"
   },
   "products": {
-    "gemstone": {
-      "quick_specs": "Gemstone quick specifications",
-      "shape": "Shape",
-      "color": "Color",
-      "carat_weight": "Carat weight",
-      "specifications": "Specifications",
-      "stone_type": "Stone type",
-      "group": "Group",
-      "weight": "Weight",
-      "dimensions": "Dimensions",
-      "shape_cut": "Shape / Cut",
-      "origin_treatment": "Origin & treatment",
-      "origin": "Origin",
-      "treatment": "Treatment",
-      "certification": "Certification",
-      "certification_status": "Certification status",
-      "laboratory": "Laboratory",
-      "certificate_number": "Certificate number",
-      "certificate_file": "Certificate file",
-      "view_certificate": "View certificate"
-    },
     "product": {
       "add_to_cart": "Įdėti į krepšelį",
       "adding_to_cart": "Pridedama…",

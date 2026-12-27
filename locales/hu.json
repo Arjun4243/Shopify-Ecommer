@@ -8,44 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "customer_profile": {
-    "description": "Your personal details and saved addresses, all in one place.",
-    "personal_details": "Personal details",
-    "edit_profile": "Edit profile",
-    "addresses": "Addresses",
-    "manage_addresses": "Manage addresses",
-    "no_address": "You have not added an address yet.",
-    "sign_in_heading": "Welcome to your account",
-    "sign_in_message": "Sign in to view your personal details and saved addresses."
-  },
-  "gemstone_search": {
-    "breadcrumb": "Breadcrumb",
-    "home": "Home",
-    "heading": "Search results for",
-    "summary": "Showing {{ count }} results related to “{{ terms }}”",
-    "count": "{{ count }} products found",
-    "filters": "Filter results",
-    "availability": "Availability",
-    "type": "Gemstone type",
-    "weight": "Carat weight",
-    "shape": "Shape",
-    "color": "Color",
-    "price": "Price range",
-    "min_price": "Minimum price",
-    "max_price": "Maximum price",
-    "sort": "Sort by:",
-    "relevance": "Relevance",
-    "price_ascending": "Price: low to high",
-    "price_descending": "Price: high to low",
-    "title_ascending": "Name: A to Z",
-    "grid_view": "Grid view",
-    "list_view": "List view",
-    "in_stock": "In stock",
-    "out_of_stock": "Out of stock",
-    "carat_unit": "ct",
-    "empty": "No products match your search and filters.",
-    "page_filters": "Filters apply to products on this page. Use pagination to browse more search results."
-  },
   "blocks": {
     "load_video": "Videó betöltése: {{ description }}",
     "sold_out": "Elfogyott",
@@ -122,7 +84,16 @@
     "price_filter_low": "Ár szerint növekvő",
     "price_filter_high": "Ár szerint csökkenő",
     "view_disclosure_information_for_product": "Tájékoztató adatok megtekintése a következőhöz: {{ product_title }}",
-    "show_submenu": "{{ title }} almenü megjelenítése"
+    "show_submenu": "{{ title }} almenü megjelenítése",
+    "link_to_product": "Termék: {{ title }}",
+    "link_to_blog": "Blog: {{ title }}",
+    "link_to_page": "Oldal: {{ title }}",
+    "link_to_article": "Cikk: {{ title }}",
+    "link_to_policy": "Szabályzat: {{ title }}",
+    "link_to_home": "Kezdőlap",
+    "link_to_catalog": "Összes termék",
+    "link_to_collections": "Összes kollekció",
+    "link_to_collection": "Kollekció: {{ title }}"
   },
   "actions": {
     "add_to_cart": "Hozzáadás a kosárhoz",
@@ -318,12 +289,31 @@
     "view_cart": "Kosár megtekintése",
     "your_cart": "Kosár",
     "items_added_to_cart": {
-      "one": "1 tétel hozzáadva a kosárhoz",
+      "one": "{{ count }} tétel került a kosárba",
       "other": "{{ count }} tétel hozzáadva a kosárhoz"
     },
     "item_count_cutoff": "Több mint {{ count }} tétel",
     "quick_order_list": "Gyorsrendelési lista",
-    "product_disclosures": "Terméktájékoztatók"
+    "product_disclosures": "Terméktájékoztatók",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_with_fees_html": "A vámokat és az adókat tartalmazza. A kedvezmények, díjak és a <a href=\"{{ link }}\">szállítás</a> kiszámítása a pénztárnál történik.",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "A vámokat és az adókat tartalmazza. A díjak és a szállítás kiszámítása a pénztárnál történik.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_with_fees": "A vámokat és az adókat tartalmazza. A kedvezmények, díjak és a szállítás kiszámítása a pénztárnál történik.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts_with_fees": "A vámokat és az adókat tartalmazza. A díjak és a szállítás kiszámítása a pénztárnál történik.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "A vámokat tartalmazza. Az adók, kedvezmények, díjak és a <a href=\"{{ link }}\">szállítás</a> kiszámítása a pénztárnál történik.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "A vámokat tartalmazza. A díjak és a szállítás kiszámítása a pénztárnál történik.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "A vámokat tartalmazza. Az adók, kedvezmények, díjak és a szállítás kiszámítása a pénztárnál történik.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "A vámokat tartalmazza. A díjak és a szállítás kiszámítása a pénztárnál történik.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Az adók, kedvezmények, díjak és a <a href=\"{{ link }}\">szállítás</a> kiszámítása a pénztárnál történik.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Az adók, díjak és a <a href=\"{{ link }}\">szállítás</a> kiszámítása a pénztárnál történik.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Az adók, kedvezmények, díjak és a szállítás kiszámítása a pénztárnál történik.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Az adók, díjak és a szállítás kiszámítása a pénztárnál történik.",
+    "taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Az adókat tartalmazza. A kedvezmények, díjak és a <a href=\"{{ link }}\">szállítás</a> kiszámítása a pénztárnál történik.",
+    "taxes_included_shipping_at_checkout_without_policy_with_fees": "Az adókat tartalmazza. A kedvezmények, díjak és a szállítás kiszámítása a pénztárnál történik.",
+    "in_store_available": "Készleten az üzletben",
+    "in_store_also_available": "Az üzletben is kapható, itt személyesen is megvásárolható",
+    "in_store_only": "Személyesen megvásárolható ebben az üzletben. Átvételre itt nincs lehetőség.",
+    "in_store_available_at_html": "Készleten itt: <b>{{ location }}</b>",
+    "items_added_to_cart_single": "1 tétel hozzáadva a kosárhoz"
   },
   "gift_cards": {
     "issued": {
@@ -334,19 +324,10 @@
       "add_to_apple_wallet": "Hozzáadás az Apple Wallethoz",
       "qr_image_alt": "Ezt a QR-kódot beszkennelve beválthatod az ajándékkártyát.",
       "copy_code": "Ajándékkártya kódjának másolása",
-      "expiration_date": "Lejárat dátuma: {{ expires_on }}",
       "copy_code_success": "Sikeres volt a kód másolása",
-      "expired": "Lejárt"
+      "expired": "Lejárt",
+      "expiration_date_html": "Lejár: <bdi>{{ expires_on }}</bdi>"
     }
-  },
-  "collection_hero": {
-    "breadcrumb_label": "Collection breadcrumb",
-    "home": "Home",
-    "gemstones": "Gemstones",
-    "trust_points_label": "Collection assurances",
-    "trust_natural": "Natural Gemstones",
-    "trust_certified": "Certified Quality",
-    "trust_shipping": "Worldwide Shipping"
   },
   "blogs": {
     "article": {
@@ -383,27 +364,6 @@
     "blog_post_description": "Összefoglaló a blogbejegyzésed tartalmáról"
   },
   "products": {
-    "gemstone": {
-      "quick_specs": "Gemstone quick specifications",
-      "shape": "Shape",
-      "color": "Color",
-      "carat_weight": "Carat weight",
-      "specifications": "Specifications",
-      "stone_type": "Stone type",
-      "group": "Group",
-      "weight": "Weight",
-      "dimensions": "Dimensions",
-      "shape_cut": "Shape / Cut",
-      "origin_treatment": "Origin & treatment",
-      "origin": "Origin",
-      "treatment": "Treatment",
-      "certification": "Certification",
-      "certification_status": "Certification status",
-      "laboratory": "Laboratory",
-      "certificate_number": "Certificate number",
-      "certificate_file": "Certificate file",
-      "view_certificate": "View certificate"
-    },
     "product": {
       "add_to_cart": "Hozzáadás a kosárhoz",
       "adding_to_cart": "Hozzáadás…",

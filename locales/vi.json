@@ -8,44 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "customer_profile": {
-    "description": "Your personal details and saved addresses, all in one place.",
-    "personal_details": "Personal details",
-    "edit_profile": "Edit profile",
-    "addresses": "Addresses",
-    "manage_addresses": "Manage addresses",
-    "no_address": "You have not added an address yet.",
-    "sign_in_heading": "Welcome to your account",
-    "sign_in_message": "Sign in to view your personal details and saved addresses."
-  },
-  "gemstone_search": {
-    "breadcrumb": "Breadcrumb",
-    "home": "Home",
-    "heading": "Search results for",
-    "summary": "Showing {{ count }} results related to “{{ terms }}”",
-    "count": "{{ count }} products found",
-    "filters": "Filter results",
-    "availability": "Availability",
-    "type": "Gemstone type",
-    "weight": "Carat weight",
-    "shape": "Shape",
-    "color": "Color",
-    "price": "Price range",
-    "min_price": "Minimum price",
-    "max_price": "Maximum price",
-    "sort": "Sort by:",
-    "relevance": "Relevance",
-    "price_ascending": "Price: low to high",
-    "price_descending": "Price: high to low",
-    "title_ascending": "Name: A to Z",
-    "grid_view": "Grid view",
-    "list_view": "List view",
-    "in_stock": "In stock",
-    "out_of_stock": "Out of stock",
-    "carat_unit": "ct",
-    "empty": "No products match your search and filters.",
-    "page_filters": "Filters apply to products on this page. Use pagination to browse more search results."
-  },
   "blocks": {
     "load_video": "Tải video: {{ description }}",
     "sold_out": "Hết hàng",
@@ -122,7 +84,16 @@
     "price_filter_low": "Giá thấp",
     "price_filter_high": "Giá cao",
     "view_disclosure_information_for_product": "Xem thông tin công bố của {{ product_title }}",
-    "show_submenu": "Hiển thị menu phụ {{ title }}"
+    "show_submenu": "Hiển thị menu phụ {{ title }}",
+    "link_to_product": "Sản phẩm: {{ title }}",
+    "link_to_blog": "Blog: {{ title }}",
+    "link_to_page": "Trang: {{ title }}",
+    "link_to_article": "Bài viết: {{ title }}",
+    "link_to_policy": "Chính sách: {{ title }}",
+    "link_to_home": "Trang chủ",
+    "link_to_catalog": "Tất cả sản phẩm",
+    "link_to_collections": "Tất cả bộ sưu tập",
+    "link_to_collection": "Bộ sưu tập: {{ title }}"
   },
   "actions": {
     "add_to_cart": "Thêm vào giỏ hàng",
@@ -318,12 +289,31 @@
     "view_cart": "Xem giỏ hàng",
     "your_cart": "Giỏ hàng của bạn",
     "items_added_to_cart": {
-      "one": "Đã thêm 1 mặt hàng vào giỏ hàng",
+      "one": "Đã thêm {{ count }} mặt hàng vào giỏ hàng",
       "other": "Đã thêm {{ count }} mặt hàng vào giỏ hàng"
     },
     "item_count_cutoff": "Hơn {{ count }} mặt hàng",
     "quick_order_list": "Danh sách đặt hàng nhanh",
-    "product_disclosures": "Thông tin công bố sản phẩm"
+    "product_disclosures": "Thông tin công bố sản phẩm",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Đã bao gồm thuế quan và thuế. Giảm giá, phí và <a href=\"{{ link }}\">phí vận chuyển</a> được tính tại trang thanh toán.",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Đã bao gồm thuế quan và thuế. Phí và phí vận chuyển được tính tại trang thanh toán.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_with_fees": "Đã bao gồm thuế quan và thuế. Giảm giá, phí và phí vận chuyển được tính tại trang thanh toán.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts_with_fees": "Đã bao gồm thuế quan và thuế. Phí và phí vận chuyển được tính tại trang thanh toán.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Đã bao gồm thuế quan. Thuế, giảm giá, phí và <a href=\"{{ link }}\">phí vận chuyển</a> được tính tại trang thanh toán.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Đã bao gồm thuế quan. Phí và phí vận chuyển được tính tại trang thanh toán.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Đã bao gồm thuế quan. Thuế, giảm giá, phí và phí vận chuyển được tính tại trang thanh toán.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Đã bao gồm thuế quan. Phí và phí vận chuyển được tính tại trang thanh toán.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Thuế, giảm giá, phí và <a href=\"{{ link }}\">phí vận chuyển</a> được tính tại trang thanh toán.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Thuế, phí và <a href=\"{{ link }}\">phí vận chuyển</a> được tính tại trang thanh toán.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Thuế, giảm giá, phí và phí vận chuyển được tính tại trang thanh toán.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Thuế, phí và phí vận chuyển được tính tại trang thanh toán.",
+    "taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Đã bao gồm thuế. Giảm giá, phí và <a href=\"{{ link }}\">phí vận chuyển</a> được tính tại trang thanh toán.",
+    "taxes_included_shipping_at_checkout_without_policy_with_fees": "Đã bao gồm thuế. Giảm giá, phí và phí vận chuyển được tính tại trang thanh toán.",
+    "in_store_available": "Còn hàng tại cửa hàng",
+    "in_store_also_available": "Cũng có bán tại cửa hàng – bạn có thể mua trực tiếp tại đây",
+    "in_store_only": "Mua trực tiếp tại cửa hàng này. Không hỗ trợ lấy hàng tại đây.",
+    "in_store_available_at_html": "Còn hàng tại <b>{{ location }}</b>",
+    "items_added_to_cart_single": "Đã thêm 1 mặt hàng vào giỏ hàng"
   },
   "gift_cards": {
     "issued": {
@@ -334,19 +324,10 @@
       "add_to_apple_wallet": "Thêm vào Apple Wallet",
       "qr_image_alt": "Mã QR — quét để đổi thẻ quà tặng",
       "copy_code": "Sao chép mã thẻ quà tặng",
-      "expiration_date": "Hết hạn vào {{ expires_on }}",
       "copy_code_success": "Đã sao chép mã thành công",
-      "expired": "Đã hết hạn"
+      "expired": "Đã hết hạn",
+      "expiration_date_html": "Hết hạn vào <bdi>{{ expires_on }}</bdi>"
     }
-  },
-  "collection_hero": {
-    "breadcrumb_label": "Collection breadcrumb",
-    "home": "Home",
-    "gemstones": "Gemstones",
-    "trust_points_label": "Collection assurances",
-    "trust_natural": "Natural Gemstones",
-    "trust_certified": "Certified Quality",
-    "trust_shipping": "Worldwide Shipping"
   },
   "blogs": {
     "article": {
@@ -383,27 +364,6 @@
     "blog_post_description": "Một đoạn trích nội dung bài viết blog của bạn"
   },
   "products": {
-    "gemstone": {
-      "quick_specs": "Gemstone quick specifications",
-      "shape": "Shape",
-      "color": "Color",
-      "carat_weight": "Carat weight",
-      "specifications": "Specifications",
-      "stone_type": "Stone type",
-      "group": "Group",
-      "weight": "Weight",
-      "dimensions": "Dimensions",
-      "shape_cut": "Shape / Cut",
-      "origin_treatment": "Origin & treatment",
-      "origin": "Origin",
-      "treatment": "Treatment",
-      "certification": "Certification",
-      "certification_status": "Certification status",
-      "laboratory": "Laboratory",
-      "certificate_number": "Certificate number",
-      "certificate_file": "Certificate file",
-      "view_certificate": "View certificate"
-    },
     "product": {
       "add_to_cart": "Thêm vào giỏ hàng",
       "adding_to_cart": "Đang thêm...",

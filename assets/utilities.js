@@ -60,12 +60,37 @@ export function shouldDisableCrossDocumentViewTransitions(userAgent = navigator.
   const ua = userAgent || '';
   const androidWebView = /\bAndroid\b/i.test(ua) && /;\s?wv\)/i.test(ua);
   const knownInAppBrowser =
-    /\b(FBAN|FBAV|FB_IAB|FBIOS|Instagram|musical_ly|Bytedance|BytedanceWebview|trill)(?:\b|_)/i.test(ua);
+    /\b(FBAN|FBAV|FB_IAB|FBIOS|Instagram|musical_ly|Bytedance|BytedanceWebview|trill|TikTok)(?:\b|_)/i.test(ua);
   return androidWebView || knownInAppBrowser;
 }
 
 /**
- * The current view transition
+ * Checks whether a key press belongs to the focused text field on a Mac. There, Control with a
+ * letter edits text (Control+K deletes to the end of the line), so a page shortcut that also takes
+ * Control leaves such a press to the field, as the Shopify admin's search does. The Mac check reads
+ * the user agent, like the admin's; iPadOS also reports a Mac when it asks for desktop websites.
+ * @param {Pick<KeyboardEvent, 'ctrlKey' | 'metaKey'>} keys - The modifier keys that are pressed.
+ * @param {EventTarget | null} target - The element that has focus.
+ * @param {string} [userAgent=navigator.userAgent] - User-agent string to test. Pass an explicit
+ *   value to test the function without overriding the browser's user agent.
+ * @returns {boolean} True for Control without Command, in a text field, on a Mac.
+ */
+export function isMacTextEditingKey(keys, target, userAgent = navigator.userAgent) {
+  if (!keys.ctrlKey || keys.metaKey || !/\bMacintosh\b/.test(userAgent || '')) return false;
+
+  return (
+    target instanceof HTMLInputElement ||
+    target instanceof HTMLTextAreaElement ||
+    (target instanceof HTMLElement && target.isContentEditable)
+  );
+}
+
+/**
+ * The view transitions that startViewTransition() runs. Starting a transition skips the one already
+ * running, so overlapping transitions end when the newest one settles. `current` holds one promise
+ * for all of them: it resolves once the newest transition finishes or fails, so awaiting it only
+ * waits and never throws, and code that started awaiting it before a newer transition started waits
+ * for the newer one too
  * @type {{ current: Promise<void> | undefined }}
  */
 export const viewTransition = {
@@ -73,7 +98,28 @@ export const viewTransition = {
 };
 
 /**
- * Functions to run when a view transition of a given type is started
+ * The newest transition that startViewTransition() started, until it settles
+ * @type {ViewTransition | undefined}
+ */
+let newestTransition;
+
+/**
+ * Resolves `viewTransition.current`
+ * @type {(() => void) | undefined}
+ */
+let resolveCurrentTransition;
+
+/**
+ * The cleanup of each view transition type, from the newest transition that set the type up. Only
+ * that cleanup runs: an older transition's cleanup would remove the styles the newer one set up
+ * @type {Map<string, () => void>}
+ */
+const viewTransitionTypeCleanups = new Map();
+
+/**
+ * Functions to run when a view transition of a given type is started. Each one sets the styles of
+ * every element it finds, replacing those an older transition of the type set, so that its cleanup
+ * also removes them
  * @type {{ [key: string]: () => Promise<(() => void) | undefined> }}
  */
 const viewTransitionTypes = {
@@ -89,13 +135,15 @@ const viewTransitionTypes = {
       requestIdleCallback(() => {
         const cardsToAnimate = getCardsToAnimate(grid, productCards);
 
-        productCards.forEach((card, index) => {
+        for (const [index, card] of productCards.entries()) {
           if (index < cardsToAnimate) {
             card.style.setProperty('view-transition-name', `product-card-${card.dataset.productId}`);
+            card.style.removeProperty('content-visibility');
           } else {
+            card.style.removeProperty('view-transition-name');
             card.style.setProperty('content-visibility', 'hidden');
           }
-        });
+        }
 
         resolve(null);
       })
@@ -111,11 +159,15 @@ const viewTransitionTypes = {
 
 /**
  * Starts a view transition
- * @param {() => void} callback The callback to call when the view transition starts
- * @param {string[]} [types] The types of view transition to use
- * @returns {Promise<void>} A promise that resolves when the view transition finishes
+ * @param {() => void | Promise<unknown>} callback The callback to call when the view transition starts
+ * @param {string[]} [types] The types of view transition to use. Where the browser lacks
+ *   `ViewTransition.types` (Safari 18.0 and 18.1, Firefox 144 to 146), they aren't added to the
+ *   transition, but their setup and cleanup still run
+ * @returns {Promise<void>} A promise that resolves when the view transition finishes, or rejects
+ *   with the callback's error if the update fails. Type cleanups run either way, once the
+ *   transition has settled, unless a newer transition set the same type up: its cleanup runs instead
  */
-export function startViewTransition(callback, types) {
+export async function startViewTransition(callback, types) {
   // Check if the API is supported and transitions are desired
   if (
     !supportsViewTransitions() ||
@@ -123,36 +175,55 @@ export function startViewTransition(callback, types) {
     prefersReducedMotion() ||
     shouldDisableCrossDocumentViewTransitions()
   ) {
-    return Promise.resolve(callback());
+    await callback();
+    return;
   }
 
-  // eslint-disable-next-line no-async-promise-executor
-  return new Promise(async (resolve) => {
-    let cleanupFunctions = [];
+  /** @type {[string, () => void][]} */
+  const typeCleanups = [];
+  /** @type {ViewTransition | undefined} */
+  let transition;
 
+  try {
     if (types) {
       for (const type of types) {
-        if (viewTransitionTypes[type]) {
-          const cleanupFunction = await viewTransitionTypes[type]();
-          if (cleanupFunction) cleanupFunctions.push(cleanupFunction);
-        }
+        const cleanup = await viewTransitionTypes[type]?.();
+        if (!cleanup) continue;
+
+        viewTransitionTypeCleanups.set(type, cleanup);
+        typeCleanups.push([type, cleanup]);
       }
     }
 
-    const transition = document.startViewTransition(callback);
-
+    transition = document.startViewTransition(callback);
+    // A failed update rejects ready and updateCallbackDone, and a skip before it is ready rejects ready.
+    // Callers get a failed update's error from finished, so these would only be logged as unhandled rejections.
+    transition.ready.catch(() => {});
+    transition.updateCallbackDone.catch(() => {});
+    newestTransition = transition;
     if (!viewTransition.current) {
-      viewTransition.current = transition.finished;
+      viewTransition.current = new Promise((resolve) => (resolveCurrentTransition = resolve));
     }
 
-    if (types) types.forEach((type) => transition.types.add(type));
+    if (types && transition.types) {
+      for (const type of types) transition.types.add(type);
+    }
 
-    transition.finished.then(() => {
+    await transition.finished;
+  } finally {
+    if (transition && newestTransition === transition) {
+      newestTransition = undefined;
       viewTransition.current = undefined;
-      cleanupFunctions.forEach((cleanupFunction) => cleanupFunction());
-      resolve();
-    });
-  });
+      resolveCurrentTransition?.();
+    }
+
+    for (const [type, cleanup] of typeCleanups) {
+      if (viewTransitionTypeCleanups.get(type) !== cleanup) continue;
+
+      viewTransitionTypeCleanups.delete(type);
+      cleanup();
+    }
+  }
 }
 
 /**
@@ -194,29 +265,42 @@ export function fetchConfig(type = 'json', config = {}) {
  * Creates a debounced function that delays calling the provided function (fn)
  * until after wait milliseconds have elapsed since the last time
  * the debounced function was invoked. The returned function has a .cancel()
- * method to cancel any pending calls.
+ * method to cancel any pending call, and a .flush() method to run it now.
  *
  * @template {(...args: any[]) => any} T
  * @param {T} fn The function to debounce
  * @param {number} wait The time (in milliseconds) to wait before calling fn
- * @returns {T & { cancel(): void }} A debounced version of fn with a .cancel() method
+ * @returns {T & { cancel(): void, flush(): void }} A debounced version of fn with .cancel() and .flush() methods
  */
 export function debounce(fn, wait) {
   /** @type {number | undefined} */
   let timeout;
+  /** @type {{ receiver: any, args: any[] } | null} */
+  let pending = null;
 
   /** @param {...any} args */
   function debounced(...args) {
     clearTimeout(timeout);
-    timeout = setTimeout(() => fn.apply(this, args), wait);
+    pending = { receiver: this, args };
+    timeout = setTimeout(() => debounced.flush(), wait);
   }
 
   // Add the .cancel method:
   debounced.cancel = () => {
     clearTimeout(timeout);
+    pending = null;
   };
 
-  return /** @type {T & { cancel(): void }} */ (debounced);
+  // Run the pending call now, if there is one.
+  debounced.flush = () => {
+    clearTimeout(timeout);
+    if (!pending) return;
+    const { receiver, args } = pending;
+    pending = null;
+    fn.apply(receiver, args);
+  };
+
+  return /** @type {T & { cancel(): void, flush(): void }} */ (/** @type {unknown} */ (debounced));
 }
 
 /**
@@ -441,6 +525,25 @@ export function isDesktopBreakpoint() {
  */
 export function isTouchDevice() {
   return 'ontouchstart' in window && navigator.maxTouchPoints > 0;
+}
+
+/**
+ * Checks whether an element resolves to right-to-left text direction.
+ * @param {Element} [element] - The element to check. Defaults to the document root.
+ * @returns {boolean} True if the element's computed direction is RTL.
+ */
+export function isRTL(element = document.documentElement) {
+  return getComputedStyle(element).direction === 'rtl';
+}
+
+/**
+ * Resolves the reading-direction multiplier for an element, used to convert
+ * physical horizontal input (arrow keys, pointer deltas) into logical movement.
+ * @param {Element} element - The element whose computed direction to read.
+ * @returns {1 | -1} `-1` when the element renders right-to-left, `1` otherwise.
+ */
+export function getDirectionMultiplier(element) {
+  return getComputedStyle(element).direction === 'rtl' ? -1 : 1;
 }
 
 /**
@@ -861,7 +964,9 @@ function updateHeaderHeights() {
 
   if (headerTopRow) {
     window.requestAnimationFrame(function () {
-      header.style.setProperty('--top-row-height', `${headerTopRow.offsetHeight}px`);
+      // Must stay fractional: the underlays use this as a gradient stop, and a rounded value
+      // can land above the row's real bottom edge, painting a hairline under the header.
+      header.style.setProperty('--top-row-height', `${headerTopRow.getBoundingClientRect().height}px`);
     });
   }
 }

@@ -3,6 +3,8 @@ import {
   center,
   closest,
   clamp,
+  getDirectionMultiplier,
+  isRTL,
   mediaQueryLarge,
   prefersReducedMotion,
   preventDefault,
@@ -14,6 +16,10 @@ import { SlideshowSelectEvent } from '@theme/events';
 
 // The threshold for determining visibility of slides.
 const SLIDE_VISIBLITY_THRESHOLD = 0.7;
+const DRAG_THRESHOLD = 5;
+// The number of animation frames that the content of the centered slide stays in its resting state
+// after the loop transition moves slides.
+const TIMELINE_REFRESH_FRAMES = 3;
 
 /**
  * Shared viewport observer manager for lazy scroll enablement.
@@ -136,7 +142,9 @@ export class Slideshow extends Component {
       if (!this.isConnected) return;
     }
 
-    const slideCount = this.slides?.length || 0;
+    // Count hidden slides too: select() reveals a hidden slide (a product card previews a variant
+    // image this way), and it needs the scroller even when only one slide is visible.
+    const slideCount = this.refs.slides?.length || 0;
     slideCount <= 1 ? this.#setupSlideshowWithoutControls() : this.#setupSlideshow();
   }
 
@@ -149,15 +157,11 @@ export class Slideshow extends Component {
     if (this.#scroll) {
       const { scroller } = this.refs;
       scroller.removeEventListener('mousedown', this.#handleMouseDown);
-      this.#scroll.destroy();
-    }
-
-    const slideCount = this.slides?.length || 0;
-    if (slideCount > 1) {
       this.removeEventListener('mouseenter', this.suspend);
       this.removeEventListener('mouseleave', this.resume);
       this.removeEventListener('pointerenter', this.#handlePointerEnter);
       document.removeEventListener('visibilitychange', this.#handleVisibilityChange);
+      this.#scroll.destroy();
     }
 
     if (this.#resizeObserver) {
@@ -196,7 +200,10 @@ export class Slideshow extends Component {
     for (const slide of this.refs.slides) {
       if (slide.hasAttribute('reveal')) {
         slide.removeAttribute('reveal');
-        slide.setAttribute('aria-hidden', 'true');
+        // A revealed slide keeps its aria-hidden state only while it is the current slide and is no
+        // longer hidden (a variant image the product card just chose). Every other revealed slide
+        // leaves the slideshow; a selection that moves to it exposes it again below.
+        if (slide.hasAttribute('hidden') || slide !== currentSlide) slide.setAttribute('aria-hidden', 'true');
       }
     }
 
@@ -252,6 +259,8 @@ export class Slideshow extends Component {
       const targetSlide = slides[index];
       if (!targetSlide || !currentSlide) return;
 
+      this.#refreshTimeline(currentSlide);
+
       // Create a placeholder in the original DOM position of targetSlide
       const placeholder = document.createElement('slideshow-slide');
       targetSlide.before(placeholder);
@@ -271,19 +280,13 @@ export class Slideshow extends Component {
         await this.#scroll.finished;
         this.#disabled = false;
 
+        this.#refreshTimeline(targetSlide);
+
         // Restore the slide back to its original position. This triggers a scroll event.
         placeholder.replaceWith(targetSlide);
 
         // Instantly scroll to the target slide as its position will have changed
         this.#scroll.to(targetSlide, { instant: true });
-
-        // Force Safari to recalculate the timeline state on timeline refresh (after loop)
-        requestAnimationFrame(() => {
-          this.setAttribute('refreshing-timeline', '');
-          requestAnimationFrame(() => {
-            this.removeAttribute('refreshing-timeline');
-          });
-        });
       });
     }
 
@@ -312,6 +315,49 @@ export class Slideshow extends Component {
         id: slide.getAttribute('slide-id'),
       })
     );
+  }
+
+  /**
+   * The animation frame request of the current timeline refresh.
+   * @type {number}
+   */
+  #refreshFrame = 0;
+
+  /**
+   * The centered slide whose content stays in its resting state during the current timeline refresh.
+   * @type {HTMLElement | undefined}
+   */
+  #restingSlide;
+
+  /**
+   * Holds the content of the centered slide in its resting state while the loop transition moves
+   * slides in the DOM and jumps the scroll position. For the next frames, the content's scroll-driven
+   * animation can read a stale or unresolved view timeline and paint the content of the centered
+   * slide as hidden, also when the smooth scroll to the target slide starts in the same frame. The
+   * content of the other slides stays hidden, as in their reveal state at the edges, so the hints of
+   * a slideshow with hints do not show content. Turning the animation off and on again also makes
+   * Safari recalculate the timeline state after the loop.
+   * @param {HTMLElement} restingSlide - The slide that is centered when the slides move.
+   */
+  #refreshTimeline(restingSlide) {
+    let frames = TIMELINE_REFRESH_FRAMES;
+    const step = () => {
+      frames -= 1;
+      if (frames > 0) {
+        this.#refreshFrame = requestAnimationFrame(step);
+      } else {
+        this.removeAttribute('refreshing-timeline');
+        this.#restingSlide?.removeAttribute('resting');
+        this.#restingSlide = undefined;
+      }
+    };
+
+    this.#restingSlide?.removeAttribute('resting');
+    this.#restingSlide = restingSlide;
+    restingSlide.setAttribute('resting', '');
+    this.setAttribute('refreshing-timeline', '');
+    cancelAnimationFrame(this.#refreshFrame);
+    this.#refreshFrame = requestAnimationFrame(step);
   }
 
   /**
@@ -442,14 +488,14 @@ export class Slideshow extends Component {
 
   get previousIndex() {
     const { current, visibleSlides } = this;
-    const modifier = this.hasAttribute('data-step-one') ? 1 : visibleSlides.length > 1 ? visibleSlides.length : 1;
+    const modifier = visibleSlides.length > 1 ? visibleSlides.length : 1;
 
     return current - modifier;
   }
 
   get nextIndex() {
     const { current, visibleSlides } = this;
-    const modifier = this.hasAttribute('data-step-one') ? 1 : visibleSlides.length > 1 ? visibleSlides.length : 1;
+    const modifier = visibleSlides.length > 1 ? visibleSlides.length : 1;
 
     return current + modifier;
   }
@@ -653,7 +699,7 @@ export class Slideshow extends Component {
     const { axis } = this.#scroll;
     const { scroller } = this.refs;
     const centers = visibleSlides.map((slide) => center(slide, axis));
-    const referencePoint = visibleSlides.length > 1 ? scroller.getBoundingClientRect()[axis] : center(scroller, axis);
+    const referencePoint = visibleSlides.length > 1 ? this.#startEdge(scroller, axis) : center(scroller, axis);
     const closestCenter = closest(centers, referencePoint);
     const closestVisibleSlide = visibleSlides[centers.indexOf(closestCenter)];
 
@@ -664,6 +710,20 @@ export class Slideshow extends Component {
     return (this.current = index);
   };
 
+  /**
+   * The viewport coordinate of the scroller's start edge: its left edge, or its
+   * right edge when a horizontal slideshow renders right-to-left.
+   * @param {HTMLElement} scroller - The scroller element.
+   * @param {'x' | 'y'} axis - The scroll axis.
+   * @returns {number}
+   */
+  #startEdge(scroller, axis) {
+    const rect = scroller.getBoundingClientRect();
+    if (axis === 'x' && isRTL(scroller)) return rect.right;
+
+    return rect[axis];
+  }
+
   #dragging = false;
 
   /**
@@ -673,6 +733,7 @@ export class Slideshow extends Component {
   #handleMouseDown = (event) => {
     const { slides } = this;
 
+    if (event.button !== 0) return;
     if (!slides || slides.length <= 1) return;
     if (!(event.target instanceof Element)) return;
     if (this.disabled || this.#dragging) return;
@@ -687,16 +748,17 @@ export class Slideshow extends Component {
     // Store initial position but don't start handling yet
     const { axis } = this.#scroll;
     const startPosition = event[axis];
+    // Pointer positions are physical; in RTL a horizontal slideshow advances leftwards.
+    const directionMultiplier = axis === 'x' ? getDirectionMultiplier(this) : 1;
 
     const controller = new AbortController();
     const { signal } = controller;
+    const clickController = new AbortController();
     const startTime = performance.now();
     let previous = startPosition;
     let velocity = 0;
     let moved = false;
     let distanceTravelled = 0;
-
-    this.#dragging = true;
 
     /**
      * Handles the 'pointermove' event to update the scroll position.
@@ -706,22 +768,16 @@ export class Slideshow extends Component {
       const current = event[axis];
       const initialDelta = startPosition - current;
 
-      if (!initialDelta) return;
+      if (!moved && (!initialDelta || Math.abs(initialDelta) < DRAG_THRESHOLD)) return;
 
       if (!moved) {
-        moved = true;
-        this.setPointerCapture(event.pointerId);
-
-        // Prevent clicks once the user starts dragging
-        document.addEventListener('click', preventDefault, { once: true, signal });
-
-        const movingRight = initialDelta < 0;
-        const movingLeft = initialDelta > 0;
+        const movingBackward = initialDelta * directionMultiplier < 0;
+        const movingForward = initialDelta * directionMultiplier > 0;
 
         // Check if the current slideshow should handle this drag
         const closestSlideshow = this.parentElement?.closest('slideshow-component');
         const isNested = closestSlideshow instanceof Slideshow && closestSlideshow !== this;
-        const cannotMoveInDirection = (movingRight && this.atStart) || (movingLeft && this.atEnd);
+        const cannotMoveInDirection = (movingBackward && this.atStart) || (movingForward && this.atEnd);
 
         // Abort and let the parent slideshow handle the drag if we're moving in a direction where nested slideshow can't move
         if (isNested && cannotMoveInDirection) {
@@ -729,8 +785,16 @@ export class Slideshow extends Component {
           return;
         }
 
+        moved = true;
+        this.#dragging = true;
+        this.setPointerCapture(event.pointerId);
+
+        // Prevent clicks once the user starts dragging
+        document.addEventListener('click', preventDefault, { once: true, signal: clickController.signal });
+
         this.pause();
         this.setAttribute('dragging', '');
+        this.#scroll.snap = false;
       }
 
       // Stop the event from bubbling up to parent slideshow components
@@ -751,14 +815,17 @@ export class Slideshow extends Component {
      */
     const onPointerUp = async (event) => {
       controller.abort();
+      if (event.type !== 'pointerup') clickController.abort();
+      this.#dragging = false;
+
+      if (!moved) return;
+
       const { current, slides } = this;
       const { scroller } = this.refs;
 
-      this.#dragging = false;
-
       if (!slides?.length || !scroller) return;
 
-      const direction = Math.sign(velocity);
+      const direction = Math.sign(velocity) * directionMultiplier;
       const next = this.#sync();
 
       const modifier = current !== next || Math.abs(velocity) < 10 || distanceTravelled < 10 ? 0 : direction;
@@ -797,8 +864,6 @@ export class Slideshow extends Component {
       this.#scroll.snap = true;
       this.resume();
     };
-
-    this.#scroll.snap = false;
 
     document.addEventListener('pointermove', onPointerMove, { signal });
     document.addEventListener('pointerup', onPointerUp, { signal });

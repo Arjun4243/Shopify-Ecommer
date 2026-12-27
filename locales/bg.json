@@ -8,44 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "customer_profile": {
-    "description": "Your personal details and saved addresses, all in one place.",
-    "personal_details": "Personal details",
-    "edit_profile": "Edit profile",
-    "addresses": "Addresses",
-    "manage_addresses": "Manage addresses",
-    "no_address": "You have not added an address yet.",
-    "sign_in_heading": "Welcome to your account",
-    "sign_in_message": "Sign in to view your personal details and saved addresses."
-  },
-  "gemstone_search": {
-    "breadcrumb": "Breadcrumb",
-    "home": "Home",
-    "heading": "Search results for",
-    "summary": "Showing {{ count }} results related to “{{ terms }}”",
-    "count": "{{ count }} products found",
-    "filters": "Filter results",
-    "availability": "Availability",
-    "type": "Gemstone type",
-    "weight": "Carat weight",
-    "shape": "Shape",
-    "color": "Color",
-    "price": "Price range",
-    "min_price": "Minimum price",
-    "max_price": "Maximum price",
-    "sort": "Sort by:",
-    "relevance": "Relevance",
-    "price_ascending": "Price: low to high",
-    "price_descending": "Price: high to low",
-    "title_ascending": "Name: A to Z",
-    "grid_view": "Grid view",
-    "list_view": "List view",
-    "in_stock": "In stock",
-    "out_of_stock": "Out of stock",
-    "carat_unit": "ct",
-    "empty": "No products match your search and filters.",
-    "page_filters": "Filters apply to products on this page. Use pagination to browse more search results."
-  },
   "blocks": {
     "load_video": "Зареждане на видео: {{ description }}",
     "sold_out": "Изчерпано",
@@ -122,7 +84,16 @@
     "price_filter_low": "Ниска цена",
     "price_filter_high": "Висока цена",
     "view_disclosure_information_for_product": "Преглед на оповестената информация за {{ product_title }}",
-    "show_submenu": "Показване на подменю {{ title }}"
+    "show_submenu": "Показване на подменю {{ title }}",
+    "link_to_product": "Продукт: {{ title }}",
+    "link_to_blog": "Блог: {{ title }}",
+    "link_to_page": "Страница: {{ title }}",
+    "link_to_article": "Статия: {{ title }}",
+    "link_to_policy": "Политика: {{ title }}",
+    "link_to_home": "Начална страница",
+    "link_to_catalog": "Всички продукти",
+    "link_to_collections": "Всички колекции",
+    "link_to_collection": "Колекция: {{ title }}"
   },
   "actions": {
     "add_to_cart": "Добавяне към количката",
@@ -319,11 +290,30 @@
     "view_cart": "Преглед на количката",
     "your_cart": "Вашата количка",
     "items_added_to_cart": {
-      "one": "1 артикул е добавен в количката",
+      "one": "{{ count }} артикул е добавен в количката",
       "other": "{{ count }} артикула са добавени в количката"
     },
     "quick_order_list": "Бърз списък с поръчки",
-    "product_disclosures": "Оповестявания за продукта"
+    "product_disclosures": "Оповестявания за продукта",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Включени мита и данъци. Отстъпките, таксите и <a href=\"{{ link }}\">доставката</a> се изчисляват при плащане.",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Включени мита и данъци. Таксите и доставката се изчисляват при плащане.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_with_fees": "Включени мита и данъци. Отстъпките, таксите и доставката се изчисляват при плащане.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts_with_fees": "Включени мита и данъци. Таксите и доставката се изчисляват при плащане.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Включени мита. Данъците, отстъпките, таксите и <a href=\"{{ link }}\">доставката</a> се изчисляват при плащане.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Включени мита. Таксите и доставката се изчисляват при плащане.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Включени мита. Данъците, отстъпките, таксите и доставката се изчисляват при плащане.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Включени мита. Таксите и доставката се изчисляват при плащане.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Данъците, отстъпките, таксите и <a href=\"{{ link }}\">доставката</a> се изчисляват при плащане.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Данъците, таксите и <a href=\"{{ link }}\">доставката</a> се изчисляват при плащане.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Данъците, отстъпките, таксите и доставката се изчисляват при плащане.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Данъците, таксите и доставката се изчисляват при плащане.",
+    "taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Включени данъци. Отстъпките, таксите и <a href=\"{{ link }}\">доставката</a> се изчисляват при плащане.",
+    "taxes_included_shipping_at_checkout_without_policy_with_fees": "Включени данъци. Отстъпките, таксите и доставката се изчисляват при плащане.",
+    "in_store_available": "В наличност в магазина",
+    "in_store_also_available": "Продава се и в магазина — можете да го закупите тук на място",
+    "in_store_only": "Закупете на място в този магазин. Тук не се предлага получаване.",
+    "in_store_available_at_html": "В наличност в <b>{{ location }}</b>",
+    "items_added_to_cart_single": "1 артикул е добавен в количката"
   },
   "gift_cards": {
     "issued": {
@@ -334,9 +324,9 @@
       "add_to_apple_wallet": "Добавяне към Apple Wallet",
       "qr_image_alt": "QR код – сканирайте го, за да използвате ваучера за подарък",
       "copy_code": "Копиране на кода на ваучер за подарък",
-      "expiration_date": "Изтича на {{ expires_on }}",
       "copy_code_success": "Кодът е копиран успешно",
-      "expired": "Изтекъл"
+      "expired": "Изтекъл",
+      "expiration_date_html": "Изтича на <bdi>{{ expires_on }}</bdi>"
     }
   },
   "placeholders": {
@@ -351,27 +341,6 @@
     "blog_post_description": "Откъс от съдържанието на Вашата публикация в блога"
   },
   "products": {
-    "gemstone": {
-      "quick_specs": "Gemstone quick specifications",
-      "shape": "Shape",
-      "color": "Color",
-      "carat_weight": "Carat weight",
-      "specifications": "Specifications",
-      "stone_type": "Stone type",
-      "group": "Group",
-      "weight": "Weight",
-      "dimensions": "Dimensions",
-      "shape_cut": "Shape / Cut",
-      "origin_treatment": "Origin & treatment",
-      "origin": "Origin",
-      "treatment": "Treatment",
-      "certification": "Certification",
-      "certification_status": "Certification status",
-      "laboratory": "Laboratory",
-      "certificate_number": "Certificate number",
-      "certificate_file": "Certificate file",
-      "view_certificate": "View certificate"
-    },
     "product": {
       "add_to_cart": "Добавяне към количката",
       "adding_to_cart": "Добавяне...",
@@ -391,15 +360,6 @@
   },
   "fields": {
     "separator": "до"
-  },
-  "collection_hero": {
-    "breadcrumb_label": "Collection breadcrumb",
-    "home": "Home",
-    "gemstones": "Gemstones",
-    "trust_points_label": "Collection assurances",
-    "trust_natural": "Natural Gemstones",
-    "trust_certified": "Certified Quality",
-    "trust_shipping": "Worldwide Shipping"
   },
   "blogs": {
     "article": {

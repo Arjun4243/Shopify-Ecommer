@@ -8,17 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "account_sheet": {
-    "name": "Kundekontokort",
-    "enable": "Bruk elfenbensfarget og gyllent kontokort",
-    "button_background": "Knappbakgrunn",
-    "button_text": "Knapptekst",
-    "serif_heading": "Bruk klassiske serifoverskrifter"
-  },
-  "gemstone_search": {
-    "banner_image": "Search banner image",
-    "accent_color": "Search accent color"
-  },
   "names": {
     "404": "404",
     "colors": "Fargepalett",
@@ -65,7 +54,6 @@
     "collection": "Samling",
     "collection_card": "Samlingskort",
     "collection_container": "Samling",
-    "collection_hero": "Collection hero",
     "collection_image": "Samlingsbilde",
     "collection_info": "Samlingsinformasjon",
     "collection_list": "Samlingsliste",
@@ -352,7 +340,6 @@
     "icon_background": "Ikonbakgrunn",
     "icons": "Ikoner",
     "image_border_radius": "Hjørneradius for bilde",
-    "installments": "Avdrag",
     "integrated_button": "Integrert knapp",
     "language_selector": "Språkvelger",
     "large": "Stor",
@@ -596,7 +583,9 @@
     "selected_button_style": "Valgt knappestil",
     "open_by_default": "Åpen som standard",
     "title_preset": "Forhåndsinnstilling for tittel",
-    "tablet_aspect_ratio": "Sideforhold på nettbrett"
+    "customer_account_menu": "Kundekontomeny",
+    "shop_pay_payment_options": "Vis betalingsalternativer for Shop Pay",
+    "show_physical_stores": "Vis fysiske butikker"
   },
   "options": {
     "apple": "Eple",
@@ -656,6 +645,7 @@
     "paw_print": "Poteavtrykk",
     "pepper": "Pepper",
     "perfume": "Parfyme",
+    "pinterest": "Pinterest",
     "plane": "Fly",
     "plant": "Plante",
     "portrait": "Stående",
@@ -679,6 +669,7 @@
     "star": "Stjerne",
     "start": "Start",
     "stopwatch": "Stoppeklokke",
+    "tiktok": "TikTok",
     "truck": "Lastebil",
     "tumblr": "Tumblr",
     "twitter": "X (Twitter)",
@@ -848,9 +839,11 @@
     "social_facebook": "Sosialt: Facebook",
     "social_instagram": "Sosialt: Instagram",
     "social_linkedin": "Sosialt: LinkedIn",
+    "social_pinterest": "Sosialt: Pinterest",
     "social_snapchat": "Sosialt: Snapchat",
     "social_spotify": "Sosialt: Spotify",
     "social_threads": "Sosialt: Threads",
+    "social_tiktok": "Sosialt: TikTok",
     "social_tumblr": "Sosialt: Tumblr",
     "social_twitter": "Sosialt: X (Twitter)",
     "social_whatsapp": "Sosialt: WhatsApp",
@@ -868,7 +861,13 @@
     "below_media": "Under mediene",
     "full_frame": "Full ramme",
     "icons": "Ikoner",
-    "input_field": "Inndatafelt"
+    "input_field": "Inndatafelt",
+    "direction_bottom_start": "Nede til venstre",
+    "direction_center": "Senter",
+    "direction_end": "Høyre",
+    "direction_start": "Venstre",
+    "direction_top_end": "Oppe til høyre",
+    "direction_top_start": "Oppe til venstre"
   },
   "content": {
     "advanced": "Avansert",
@@ -1120,7 +1119,9 @@
     "page_text_color_default_info": "Standard for temaseksjoner",
     "actions_display_style": "Ikoner brukes alltid på mobil",
     "edit_input_field_in_theme_settings": "Rediger inndatafelt i [temainnstillinger](/editor?context=theme&category=input%20fields)",
-    "edit_variants_in_theme_settings": "Rediger variantstiler i [temainnstillinger](/editor?context=theme&category=variant%20pickers)"
+    "edit_variants_in_theme_settings": "Rediger variantstiler i [temainnstillinger](/editor?context=theme&category=variant%20pickers)",
+    "shop_pay_payment_options": "Viser Avdrag via Shop Pay og HSA/FSA-merker når det er tilgjengelig.",
+    "show_physical_stores_help": "List også opp steder merket som et fysisk utstillingsvindu som har produktet på lager, selv om de ikke tilbyr henting."
   },
   "categories": {
     "product_list": "Utvalgt samling",

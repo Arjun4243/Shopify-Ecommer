@@ -38,6 +38,7 @@
         class="menu-list menu-list--mobile{% if transparent == blank %} color-custom-{{ block.id }}{% endif %}"
         style="--menu-horizontal-gap: 15px; --mobile-nav-margin: auto;"
         data-hydration-key="header-menu-mobile-navigation-bar"
+        data-navigation-bar-enabled
       >
         <div class="menu-list__scroll-container">
           <ul
@@ -120,6 +121,7 @@
               aria-controls="submenu-{{ forloop.index }}"
               aria-expanded="false"
               ref="disclosure[]"
+              data-skip-node-update
               on:click="/toggle"
             >
               <span class="visually-hidden">{{ 'accessibility.show_submenu' | t: title: link.title }}</span>
@@ -137,7 +139,7 @@
               Collapsed by default via `inert`: keeps the submenu out of the tab order
               and the accessibility tree until it is opened. Toggled in header-menu.js.
             {%- endcomment -%}
-            <div class="menu-list__submenu{{ background_color_classes }}" ref="submenu[]" inert>
+            <div class="menu-list__submenu{{ background_color_classes }}" ref="submenu[]" data-skip-node-update inert>
               <div
                 id="submenu-{{ forloop.index }}"
                 class="menu-list__submenu-inner"
@@ -181,6 +183,7 @@
           ref="menuitem"
           on:click="/toggle"
           data-testid="header-menu-more-button"
+          data-skip-node-update
         >
           <span class="menu-list__link-title">{{ 'actions.more' | t }}</span>
         </button>
@@ -192,6 +195,7 @@
       class="header-menu"
       {{ block.shopify_attributes }}
       data-hydration-key="header-menu"
+      data-skip-node-update
     >
       <div class="header-menu__inner">
         <nav
@@ -206,8 +210,7 @@
             children: children,
             minimum-items: 2,
             data-testid: 'header-menu-overflow-list',
-            attributes: 'data-skip-node-update',
-            more-label-key: 'actions.more_items'
+            attributes: 'data-skip-node-update'
           %}
         </nav>
       </div>
@@ -332,8 +335,7 @@
       display: none;
       top: var(--header-padding);
       height: var(--box-height);
-      left: 0;
-      right: 0;
+      inset-inline: 0;
     }
 
     &[data-safety-box='true']::after {
@@ -399,27 +401,7 @@
 
   .menu-list__link-title {
     padding-inline: var(--gap-sm);
-    position: relative;
-    padding-block: 0.15rem;
-
-    &::after {
-      content: '';
-      position: absolute;
-      inset-inline: var(--gap-sm);
-      inset-block-end: -0.35rem;
-      height: 2px;
-      border-radius: 999px;
-      background-color: currentColor;
-      transform: scaleX(0);
-      transform-origin: center;
-      transition: transform var(--animation-speed) var(--animation-easing);
-    }
   }
-
-  .menu-list__link:hover .menu-list__link-title::after {
-    transform: scaleX(1);
-  }
-
   [slot='overflow'] .menu-list__link-title {
     padding-inline: 0;
   }
@@ -465,7 +447,14 @@
     margin-inline: calc(-1 * var(--menu-horizontal-gap) / 2);
   }
 
+  /* Each reflow sets the overflow list's height from its items, but a menu item is `height: 100%`
+     of the list, so the list measures its own height and keeps the one from its first reflow.
+     Center the list so its links stay on the row's center line when the row grows later, for
+     example when the sticky header shows a logo that is hidden on the home page. */
   .overflow-menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     /* stylelint-disable-next-line declaration-no-important */
     background-color: transparent !important;
     padding: var(--focus-outline-size);
@@ -501,26 +490,12 @@
     visibility: hidden;
     position: absolute;
     width: 100%;
-    left: 0;
+    inset-inline-start: 0;
     top: calc(100% - 1px + var(--border-bottom-width) - (var(--full-open-header-height) - var(--submenu-height)));
     z-index: var(--layer-header-menu);
     padding-inline: var(--padding-inline);
     clip-path: rect(var(--submenu-clip-top) 100% var(--full-open-header-height) 0); /* stylelint-disable-line */
     transition: clip-path var(--submenu-animation-speed) var(--ease-out-cubic); /* stylelint-disable-line */
-  }
-
-  #header-component:has(.menu-list__list-item:where(:not([slot='overflow'])) > .menu-list__submenu:not([inert]))
-    .header__underlay-open {
-    height: var(--header-height);
-    background: linear-gradient(
-      var(--color-background-top-row) 0 var(--top-row-height),
-      var(--color-background-bottom-row) var(--top-row-height) var(--header-height)
-    );
-  }
-
-  #header-component:has(.menu-list__list-item:where(:not([slot='overflow'])) > .menu-list__submenu:not([inert]))
-    .header__underlay-open::after {
-    content: none;
   }
 
   /* Keep the submenu transparent (color-custom paints an opaque bg) so the
@@ -649,58 +624,11 @@
     transform: translateY(calc(var(--full-open-header-height) - var(--submenu-height)));
 
     /* Make overflow menu scrollable when content exceeds viewport */
-   
+    max-height: calc(80vh - var(--header-height));
     overflow-y: auto;
     overflow-x: hidden;
     scrollbar-width: thin;
-    scrollbar-color: rgb(var(--color-foreground-rgb) / var(--opacity-100)) ;
-  }
-
-  .menu-list__list-item:where(:not([slot='overflow'])) > .menu-list__submenu > .menu-list__submenu-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(var(--gap-lg), 2vw, var(--gap-2xl));
-    align-items: stretch;
-    width: min(100%, 1200px);
-    margin-inline: auto;
-    padding: 20px 28px;
-    background-color: #fff;
-    border: var(--style-border-popover);
-    border-radius: 28px;
-    box-shadow: var(--shadow-popover);
-  }
-
-  .menu-list__list-item:where(:not([slot='overflow'])) > .menu-list__submenu > .menu-list__submenu-inner .mega-menu {
-    min-width: 0;
-  }
-
-  .menu-list__list-item:where(:not([slot='overflow'])) > .menu-list__submenu > .menu-list__submenu-inner .mega-menu__grid {
-    gap: var(--gap-md);
-    padding-inline: 0;
-  }
-
-  .mega-menu__grid:has(.mega-menu__list--icon-grid) {
-    display: block;
-    width: fit-content;
-    max-width: 100%;
-  }
-
-  .menu-list__list-item:where(:not([slot='overflow']))
-    > .menu-list__submenu
-    > .menu-list__submenu-inner:has(.mega-menu__list--icon-grid) {
-    width: fit-content;
-    max-width: min(100%, 1200px);
-    padding: 14px 28px;
-  }
-
-  .menu-list__list-item:where(:not([slot='overflow'])) > .menu-list__submenu > .menu-list__submenu-inner .mega-menu__column {
-    padding-inline-end: var(--gap-md);
-    border-inline-end: 1px solid rgb(var(--color-foreground-rgb) / 0.08);
-  }
-
-  .menu-list__list-item:where(:not([slot='overflow'])) > .menu-list__submenu > .menu-list__submenu-inner .mega-menu__column:last-child {
-    border-inline-end: none;
-    padding-inline-end: 0;
+    scrollbar-color: rgb(var(--color-foreground-rgb) / var(--opacity-40)) transparent;
   }
 
   .mega-menu__link {
@@ -714,107 +642,25 @@
     white-space: normal;
     text-decoration: none;
     display: inline-flex;
-    align-items: flex-start;
-    gap: 0.55rem;
-    padding: 0.35rem 0;
-
-    &::before {
-      content: '';
-      flex-shrink: 0;
-      width: 0.55rem;
-      height: 0.55rem;
-      margin-top: 0.45rem;
-      border-radius: 999px;
-      border: 1.5px solid rgb(var(--color-foreground-rgb) / 0.35);
-      transition:
-        border-color var(--animation-speed) var(--animation-easing),
-        background-color var(--animation-speed) var(--animation-easing);
-    }
+    padding: var(--padding-2xs) 0;
 
     &:hover {
       color: var(--menu-child-active-font-color);
-
-      &::before {
-        border-color: currentColor;
-        background-color: currentColor;
-      }
     }
-  }
-
-  .mega-menu__link:has(.mega-menu__link-icon) {
-    display: grid;
-    grid-template-columns: 44px minmax(0, 1fr);
-    align-items: center;
-    gap: 0.75rem;
-    width: 100%;
-    padding-block: 0.25rem;
-
-    &::before {
-      content: none;
-    }
-  }
-
-  .mega-menu__link-icon {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    aspect-ratio: 1;
-    flex-shrink: 0;
-
-    & img {
-      display: block;
-      width: 42px;
-      height: 42px;
-      object-fit: contain;
-    }
-  }
-
-  .mega-menu__link-copy {
-    display: grid;
-    gap: 0.18rem;
-    min-width: 0;
-    white-space: normal;
-  }
-
-  .mega-menu__link-label {
-    font-weight: 500;
-    color: var(--menu-parent-font-color);
-    text-transform: capitalize;
-  }
-
-  .mega-menu__link-description {
-    max-width: 22ch;
-    font-size: max(0.82rem, calc(var(--menu-child-font-size) * 0.92));
-    font-weight: 400;
-    line-height: 1.35;
-    color: rgb(var(--color-foreground-rgb) / 0.68);
   }
 
   .mega-menu__link--parent {
     font-family: var(--menu-parent-font-family);
     font-style: var(--menu-parent-font-style);
-    font-weight: 500;
+    font-weight: var(--menu-parent-font-weight);
     font-size: var(--menu-parent-font-size);
     line-height: var(--menu-parent-font-line-height);
     text-transform: var(--menu-parent-font-case);
     color: var(--menu-parent-font-color);
 
-    &::before {
-      width: 0.85rem;
-      height: 0.85rem;
-      margin-top: 0.2rem;
-      border-radius: 0.35rem;
-      border-color: rgb(var(--color-foreground-rgb) / 0.2);
-      background-color: transparent;
-    }
-
     &:hover {
       color: var(--menu-parent-active-font-color);
     }
-  }
-
-  .mega-menu__link--parent:has(.mega-menu__link-icon)::before {
-    content: none;
   }
 
   @media screen and (max-width: 989px) {
@@ -839,9 +685,9 @@
     border-radius: var(--menu-image-border-radius);
   }
 
-  /* Fix alignment for collection image mode links without images */
-
-  /* Target only top-level links (direct children of column > div) in collection image mode */
+  /* In collection image mode, a top-level link without an image (a page, a search or a blog link)
+     falls back to a text link aligned with the top of the images, with no empty image box.
+     Consecutive links of this kind share one column and stack. */
   .mega-menu__grid:has(.mega-menu__link-image)
     .mega-menu__column
     > div
@@ -850,20 +696,6 @@
     flex-direction: column;
     padding-inline: 0;
     padding-block: var(--padding-sm) 0;
-  }
-
-  .mega-menu__grid:has(.mega-menu__link-image)
-    .mega-menu__column
-    > div
-    > .mega-menu__link:not(:has(.mega-menu__link-image))::before {
-    content: '';
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    margin-bottom: var(--padding-sm);
-    background-color: var(--color-foreground-muted);
-    opacity: 0.1;
-    border-radius: var(--menu-image-border-radius);
   }
 
   .mega-menu__grid {
@@ -891,6 +723,15 @@
 
   .mega-menu__column--span-4 {
     grid-column: span 4;
+  }
+
+  /* A column of many child links splits them into one inner column for each grid track it spans. */
+  .mega-menu__nested-list {
+    column-count: var(--menu-nested-columns);
+  }
+
+  .mega-menu__nested-break {
+    break-after: column;
   }
 
   .mega-menu__column--wide-collection-image {
@@ -938,25 +779,6 @@
     }
   }
 
-  .mega-menu__list--icon-grid {
-    grid-column: 1 / -1;
-    grid-template-columns: repeat(3, minmax(210px, max-content));
-    grid-template-rows: repeat(var(--mega-menu-icon-rows), auto);
-    grid-auto-flow: column;
-    column-gap: clamp(1rem, 3vw, 2.5rem);
-    row-gap: 0.35rem;
-  }
-
-  .mega-menu__list--icon-grid .mega-menu__link:has(.mega-menu__link-icon) {
-    padding-block: 0.2rem;
-  }
-
-  .mega-menu__list--icon-grid .mega-menu__column {
-    grid-column: auto;
-    padding-inline-end: 0;
-    border-inline-end: none;
-  }
-
   .mega-menu__content {
     grid-column: span var(--menu-content-columns-tablet) / -1;
 
@@ -973,6 +795,129 @@
     grid-column: 1;
   }
 
+  /*
+    In the More panel a submenu shares its row with the 200px rail, and an open
+    cart drawer narrows the page further, so it can be far narrower than the
+    viewport that picked the desktop column count. Text, featured product and
+    featured collection submenus step their column count down with the width
+    they actually have, keeping each column at least about 100px wide: the
+    tablet layout below 700px, then three columns, then two. A column of child
+    links that loses grid tracks also loses inner columns, and its links
+    balance across the inner columns that are left.
+  */
+  .menu-list__list-item[slot='overflow'] .menu-list__submenu-inner {
+    container: overflow-submenu / inline-size;
+  }
+
+  @container overflow-submenu (max-width: 699px) {
+    .mega-menu__grid:has(> .mega-menu__list--text),
+    .mega-menu__grid:has(> .mega-menu__content) {
+      grid-template-columns: repeat(var(--menu-columns-tablet), minmax(0, 1fr));
+    }
+
+    .mega-menu__list--text {
+      grid-column: 1 / -1;
+    }
+
+    .mega-menu__grid:has(> .mega-menu__content) > .mega-menu__list {
+      grid-column: span var(--menu-columns-tablet);
+    }
+
+    .mega-menu__content {
+      grid-column: span var(--menu-content-columns-tablet) / -1;
+    }
+
+    .mega-menu__content-list--products {
+      grid-template-columns: repeat(var(--menu-content-columns-tablet), minmax(0, 1fr));
+    }
+
+    .mega-menu__content-list--collections {
+      grid-template-columns: repeat(var(--menu-content-columns-tablet), minmax(0, 300px));
+    }
+
+    .mega-menu__content-list-item--hidden-tablet {
+      display: none;
+    }
+
+    .mega-menu__grid:has(> .mega-menu__content) .mega-menu__nested-list {
+      column-count: min(var(--menu-nested-columns), var(--menu-columns-tablet));
+    }
+
+    .mega-menu__grid:has(> .mega-menu__content) .mega-menu__nested-break {
+      break-after: auto;
+    }
+  }
+
+  /* Below 450px a featured submenu keeps two columns of links and one featured card. */
+  @container overflow-submenu (max-width: 449px) {
+    .mega-menu__grid:has(> .mega-menu__list--text),
+    .mega-menu__grid:has(> .mega-menu__content) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .mega-menu__list--text .mega-menu__column--span-4 {
+      grid-column: span 3;
+    }
+
+    .mega-menu__list--text .mega-menu__column--span-4 .mega-menu__nested-list {
+      column-count: 3;
+    }
+
+    .mega-menu__list--text .mega-menu__column--span-4 .mega-menu__nested-break {
+      break-after: auto;
+    }
+
+    .mega-menu__grid:has(> .mega-menu__content) > .mega-menu__list,
+    .mega-menu__grid:has(> .mega-menu__content) :is(.mega-menu__column--span-3, .mega-menu__column--span-4) {
+      grid-column: span 2;
+    }
+
+    .mega-menu__content {
+      grid-column: span 1 / -1;
+    }
+
+    .mega-menu__content-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mega-menu__content-list-item:nth-child(n + 2) {
+      display: none;
+    }
+
+    .mega-menu__grid:has(> .mega-menu__content) .mega-menu__nested-list {
+      column-count: min(var(--menu-nested-columns), 2);
+    }
+  }
+
+  @container overflow-submenu (max-width: 329px) {
+    .mega-menu__grid:has(> .mega-menu__list--text),
+    .mega-menu__grid:has(> .mega-menu__content) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mega-menu__list--text :is(.mega-menu__column--span-3, .mega-menu__column--span-4) {
+      grid-column: span 2;
+    }
+
+    .mega-menu__list--text :is(.mega-menu__column--span-3, .mega-menu__column--span-4) .mega-menu__nested-list {
+      column-count: 2;
+    }
+
+    .mega-menu__list--text :is(.mega-menu__column--span-3, .mega-menu__column--span-4) .mega-menu__nested-break {
+      break-after: auto;
+    }
+
+    .mega-menu__grid:has(> .mega-menu__content) > .mega-menu__list,
+    .mega-menu__grid:has(> .mega-menu__content)
+      :is(.mega-menu__column--span-2, .mega-menu__column--span-3, .mega-menu__column--span-4) {
+      grid-column: span 1;
+    }
+
+    .mega-menu__grid:has(> .mega-menu__content) .mega-menu__nested-list {
+      column-count: 1;
+    }
+  }
+
   .mega-menu__content-list li {
     white-space: normal;
   }
@@ -987,25 +932,6 @@
   .mega-menu__submenu {
     /* preserves the inherited grid layout when this submenu wrapper is used */
     display: contents;
-  }
-
-  @media screen and (max-width: 989px) {
-    .menu-list__list-item:where(:not([slot='overflow'])) > .menu-list__submenu > .menu-list__submenu-inner {
-      display: block;
-      width: 100%;
-      padding: var(--padding-xl);
-    }
-
-    .menu-list__list-item:where(:not([slot='overflow'])) > .menu-list__submenu > .menu-list__submenu-inner .mega-menu__column {
-      padding-inline-end: 0;
-      border-inline-end: none;
-    }
-
-    .mega-menu__list--icon-grid {
-      grid-template-columns: 1fr;
-      grid-template-rows: none;
-      grid-auto-flow: row;
-    }
   }
 
   /* Hide product cards in collapsed submenus from the IntersectionObserver that fires product view events */
@@ -1262,303 +1188,11 @@
       "default": false
     },
     {
-      "type": "header",
-      "content": "Gemora mobile drawer"
-    },
-    {
-      "type": "checkbox",
-      "id": "mobile_drawer_custom_design",
-      "label": "Use Gemora mobile drawer design",
-      "default": true
-    },
-    {
-      "type": "image_picker",
-      "id": "mobile_drawer_brand_logo",
-      "label": "Brand logo"
-    },
-    {
-      "type": "text",
-      "id": "mobile_drawer_brand_title",
-      "label": "Brand title",
-      "default": "GEMORA"
-    },
-    {
-      "type": "text",
-      "id": "mobile_drawer_brand_subtitle",
-      "label": "Brand subtitle",
-      "default": "TIMELESS BRILLIANCE"
-    },
-    {
-      "type": "range",
-      "id": "mobile_drawer_font_size",
-      "label": "Menu text size",
-      "min": 12,
-      "max": 18,
-      "step": 1,
-      "unit": "px",
-      "default": 14
-    },
-    {
-      "type": "range",
-      "id": "mobile_drawer_card_radius",
-      "label": "Card corner radius",
-      "min": 0,
-      "max": 18,
-      "step": 1,
-      "unit": "px",
-      "default": 8
-    },
-    {
       "type": "color",
-      "id": "mobile_drawer_text_color",
-      "label": "Menu text color",
-      "default": "#2d2926"
-    },
-    {
-      "type": "color",
-      "id": "mobile_drawer_icon_color",
-      "label": "Icon color",
-      "default": "#8a5d34"
-    },
-    {
-      "type": "color",
-      "id": "mobile_drawer_default_background",
-      "label": "Default row background",
-      "default": "#f7f0e8"
-    },
-    {
-      "type": "color",
-      "id": "mobile_drawer_plain_background",
-      "label": "Plain row background",
-      "default": "#fffaf5"
-    },
-    {
-      "type": "text",
-      "id": "mobile_drawer_default_icon",
-      "label": "Default Bootstrap icon class",
-      "default": "bi-circle"
-    },
-    {
-      "type": "header",
-      "content": "Gemora drawer rows"
-    },
-    {
-      "type": "text",
-      "id": "mobile_drawer_home_icon",
-      "label": "Home icon class",
-      "default": "bi-house-door"
-    },
-    {
-      "type": "color",
-      "id": "mobile_drawer_home_background",
-      "label": "Home background",
-      "default": "#f8efe6"
-    },
-    {
-      "type": "text",
-      "id": "mobile_drawer_gemstones_icon",
-      "label": "Gemstones icon class",
-      "default": "bi-gem"
-    },
-    {
-      "type": "image_picker",
-      "id": "mobile_drawer_gemstones_image",
-      "label": "Gemstones background image"
-    },
-    {
-      "type": "color",
-      "id": "mobile_drawer_gemstones_background",
-      "label": "Gemstones background",
-      "default": "#f8e8df"
-    },
-    {
-      "type": "text",
-      "id": "mobile_drawer_precious_icon",
-      "label": "Precious icon class",
-      "default": "bi-circle"
-    },
-    {
-      "type": "image_picker",
-      "id": "mobile_drawer_precious_image",
-      "label": "Precious background image"
-    },
-    {
-      "type": "color",
-      "id": "mobile_drawer_precious_background",
-      "label": "Precious background",
-      "default": "#e7f3f0"
-    },
-    {
-      "type": "text",
-      "id": "mobile_drawer_semi_precious_icon",
-      "label": "Semi-Precious icon class",
-      "default": "bi-flower2"
-    },
-    {
-      "type": "image_picker",
-      "id": "mobile_drawer_semi_precious_image",
-      "label": "Semi-Precious background image"
-    },
-    {
-      "type": "color",
-      "id": "mobile_drawer_semi_precious_background",
-      "label": "Semi-Precious background",
-      "default": "#f0edf8"
-    },
-    {
-      "type": "text",
-      "id": "mobile_drawer_jewellery_icon",
-      "label": "Jewellery icon class",
-      "default": "bi-stars"
-    },
-    {
-      "type": "image_picker",
-      "id": "mobile_drawer_jewellery_image",
-      "label": "Jewellery background image"
-    },
-    {
-      "type": "color",
-      "id": "mobile_drawer_jewellery_background",
-      "label": "Jewellery background",
-      "default": "#f8efe4"
-    },
-    {
-      "type": "text",
-      "id": "mobile_drawer_sale_icon",
-      "label": "Sale icon class",
-      "default": "bi-tag"
-    },
-    {
-      "type": "color",
-      "id": "mobile_drawer_sale_background",
-      "label": "Sale background",
-      "default": "#fdeced"
-    },
-    {
-      "type": "text",
-      "id": "mobile_drawer_more_icon",
-      "label": "More icon class",
-      "default": "bi-three-dots"
-    },
-    {
-      "type": "text",
-      "id": "mobile_drawer_support_icon",
-      "label": "Support icon class",
-      "default": "bi-headset"
-    },
-    {
-      "type": "header",
-      "content": "Gemora submenu rows"
-    },
-    {
-      "type": "text",
-      "id": "mobile_drawer_submenu_banner_subtitle",
-      "label": "Submenu banner subtitle",
-      "default": "Explore our gemstones"
-    },
-    {
-      "type": "color",
-      "id": "mobile_drawer_submenu_banner_default_background",
-      "label": "Submenu banner default background",
-      "default": "#fffaf5"
-    },
-    {
-      "type": "image_picker",
-      "id": "mobile_drawer_gemstones_banner_image",
-      "label": "Gemstones submenu banner image"
-    },
-    {
-      "type": "image_picker",
-      "id": "mobile_drawer_precious_banner_image",
-      "label": "Precious submenu banner image"
-    },
-    {
-      "type": "image_picker",
-      "id": "mobile_drawer_semi_precious_banner_image",
-      "label": "Semi-Precious submenu banner image"
-    },
-    {
-      "type": "image_picker",
-      "id": "mobile_drawer_jewellery_banner_image",
-      "label": "Jewellery submenu banner image"
-    },
-    {
-      "type": "checkbox",
-      "id": "mobile_drawer_submenu_use_image_icons",
-      "label": "Use image icons for submenu rows",
-      "default": true
-    },
-    {
-      "type": "text",
-      "id": "mobile_drawer_submenu_default_icon",
-      "label": "Fallback Bootstrap icon class",
-      "default": "bi-gem"
-    },
-    {
-      "type": "range",
-      "id": "mobile_drawer_submenu_font_size",
-      "label": "Submenu text size",
-      "min": 12,
-      "max": 18,
-      "step": 1,
-      "unit": "px",
-      "default": 14
-    },
-    {
-      "type": "range",
-      "id": "mobile_drawer_submenu_icon_size",
-      "label": "Submenu icon size",
-      "min": 24,
-      "max": 48,
-      "step": 2,
-      "unit": "px",
-      "default": 34
-    },
-    {
-      "type": "range",
-      "id": "mobile_drawer_submenu_card_radius",
-      "label": "Submenu card corner radius",
-      "min": 0,
-      "max": 18,
-      "step": 1,
-      "unit": "px",
-      "default": 8
-    },
-    {
-      "type": "color",
-      "id": "mobile_drawer_submenu_text_color",
-      "label": "Submenu text color",
-      "default": "#2d2926"
-    },
-    {
-      "type": "color",
-      "id": "mobile_drawer_submenu_icon_color",
-      "label": "Submenu icon color",
-      "default": "#8a5d34"
-    },
-    {
-      "type": "color",
-      "id": "mobile_drawer_submenu_default_background",
-      "label": "Submenu default background",
-      "default": "#fffaf5"
-    },
-    {
-      "type": "color",
-      "id": "mobile_drawer_submenu_precious_background",
-      "label": "Precious submenu background",
-      "default": "#e9f6f2"
-    },
-    {
-      "type": "color",
-      "id": "mobile_drawer_submenu_semi_precious_background",
-      "label": "Semi-Precious submenu background",
-      "default": "#f1ecfb"
-    },
-    {
-      "type": "color",
-      "id": "mobile_drawer_submenu_jewellery_background",
-      "label": "Jewellery submenu background",
-      "default": "#fbf0e4"
+      "id": "drawer_divider_color",
+      "label": "t:settings.divider_color",
+      "placeholder": "t:settings.default",
+      "visible_if": "{{ block.settings.drawer_dividers }}"
     }
   ]
 }

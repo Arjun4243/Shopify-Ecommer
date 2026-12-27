@@ -8,17 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "account_sheet": {
-    "name": "Tarjeta de cuenta del cliente",
-    "enable": "Usar tarjeta de cuenta en marfil y dorado",
-    "button_background": "Fondo del botón",
-    "button_text": "Texto del botón",
-    "serif_heading": "Usar títulos con serifas clásicas"
-  },
-  "gemstone_search": {
-    "banner_image": "Search banner image",
-    "accent_color": "Search accent color"
-  },
   "names": {
     "404": "404",
     "colors": "Paleta de colores",
@@ -64,7 +53,6 @@
     "collection": "Colección",
     "collection_card": "Tarjeta de colección",
     "collection_container": "Colección",
-    "collection_hero": "Collection hero",
     "collection_image": "Imagen de la colección",
     "collection_info": "Información de la colección",
     "collection_list": "Lista de colecciones",
@@ -357,7 +345,6 @@
     "icon_background": "Fondo del ícono",
     "icons": "Íconos",
     "image_border_radius": "Radio de las esquinas de la imagen",
-    "installments": "Cuotas",
     "integrated_button": "Botón integrado",
     "language_selector": "Selector de idioma",
     "large": "Grande",
@@ -596,7 +583,9 @@
     "selected_button_style": "Estilo de botón seleccionado",
     "open_by_default": "Abrir de forma predeterminada",
     "title_preset": "Preajuste del título",
-    "tablet_aspect_ratio": "Relación de aspecto en tablet"
+    "customer_account_menu": "Menú de la cuenta de cliente",
+    "shop_pay_payment_options": "Mostrar opciones de pago de Shop Pay",
+    "show_physical_stores": "Mostrar tiendas físicas"
   },
   "options": {
     "apple": "Apple",
@@ -617,6 +606,12 @@
     "dairy_free": "Sin lácteos",
     "dairy": "Lácteos",
     "default": "Predeterminado",
+    "direction_bottom_start": "Abajo a la izquierda",
+    "direction_center": "Centro",
+    "direction_end": "Derecha",
+    "direction_start": "Izquierda",
+    "direction_top_end": "Arriba a la derecha",
+    "direction_top_start": "Arriba a la izquierda",
     "dropdowns": "Desplegables",
     "dots": "Puntos",
     "dryer": "Secadora",
@@ -656,6 +651,7 @@
     "paw_print": "Huella de pata",
     "pepper": "Pimienta",
     "perfume": "Perfume",
+    "pinterest": "Pinterest",
     "plane": "Avión",
     "plant": "Planta",
     "portrait": "Vertical",
@@ -679,6 +675,7 @@
     "star": "Estrella",
     "start": "Inicio",
     "stopwatch": "Cronómetro",
+    "tiktok": "TikTok",
     "truck": "Camión",
     "tumblr": "Tumblr",
     "twitter": "X (Twitter)",
@@ -851,9 +848,11 @@
     "social_facebook": "Redes sociales: Facebook",
     "social_instagram": "Redes sociales: Instagram",
     "social_linkedin": "Redes sociales: LinkedIn",
+    "social_pinterest": "Redes sociales: Pinterest",
     "social_snapchat": "Redes sociales: Snapchat",
     "social_spotify": "Redes sociales: Spotify",
     "social_threads": "Redes sociales: Threads",
+    "social_tiktok": "Redes sociales: TikTok",
     "social_tumblr": "Redes sociales: Tumblr",
     "social_twitter": "Redes sociales: X (Twitter)",
     "social_whatsapp": "Redes sociales: WhatsApp",
@@ -1120,7 +1119,9 @@
     "page_text_color_default_info": "Predeterminado para las secciones del tema",
     "actions_display_style": "Los íconos siempre se usan en la versión móvil",
     "edit_input_field_in_theme_settings": "Edita el campo de entrada en la [configuración del tema](/editor?context=theme&category=input%20fields)",
-    "edit_variants_in_theme_settings": "Edita el estilo de las variantes en la [configuración del tema](/editor?context=theme&category=variant%20pickers)"
+    "edit_variants_in_theme_settings": "Edita el estilo de las variantes en la [configuración del tema](/editor?context=theme&category=variant%20pickers)",
+    "shop_pay_payment_options": "Muestra los emblemas de Cuotas de Shop Pay y HSA/FSA cuando estén disponibles.",
+    "show_physical_stores_help": "Mostrar también las sucursales marcadas como tienda física que tengan el producto en existencias, incluso si no ofrecen retiro."
   },
   "categories": {
     "basic": "Básico",

@@ -8,44 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "customer_profile": {
-    "description": "Your personal details and saved addresses, all in one place.",
-    "personal_details": "Personal details",
-    "edit_profile": "Edit profile",
-    "addresses": "Addresses",
-    "manage_addresses": "Manage addresses",
-    "no_address": "You have not added an address yet.",
-    "sign_in_heading": "Welcome to your account",
-    "sign_in_message": "Sign in to view your personal details and saved addresses."
-  },
-  "gemstone_search": {
-    "breadcrumb": "Breadcrumb",
-    "home": "Home",
-    "heading": "Search results for",
-    "summary": "Showing {{ count }} results related to “{{ terms }}”",
-    "count": "{{ count }} products found",
-    "filters": "Filter results",
-    "availability": "Availability",
-    "type": "Gemstone type",
-    "weight": "Carat weight",
-    "shape": "Shape",
-    "color": "Color",
-    "price": "Price range",
-    "min_price": "Minimum price",
-    "max_price": "Maximum price",
-    "sort": "Sort by:",
-    "relevance": "Relevance",
-    "price_ascending": "Price: low to high",
-    "price_descending": "Price: high to low",
-    "title_ascending": "Name: A to Z",
-    "grid_view": "Grid view",
-    "list_view": "List view",
-    "in_stock": "In stock",
-    "out_of_stock": "Out of stock",
-    "carat_unit": "ct",
-    "empty": "No products match your search and filters.",
-    "page_filters": "Filters apply to products on this page. Use pagination to browse more search results."
-  },
   "blocks": {
     "load_video": "Učitaj videozapis: {{ description }}",
     "sold_out": "Rasprodano",
@@ -123,7 +85,16 @@
     "price_filter_low": "Niska cijena",
     "price_filter_high": "Visoka cijena",
     "view_disclosure_information_for_product": "Prikaži obavijesti o proizvodu {{ product_title }}",
-    "show_submenu": "Prikaži podizbornik {{ title }}"
+    "show_submenu": "Prikaži podizbornik {{ title }}",
+    "link_to_product": "Proizvod: {{ title }}",
+    "link_to_blog": "Blog: {{ title }}",
+    "link_to_page": "Stranica: {{ title }}",
+    "link_to_article": "Članak: {{ title }}",
+    "link_to_policy": "Pravila: {{ title }}",
+    "link_to_home": "Početna stranica",
+    "link_to_catalog": "Svi proizvodi",
+    "link_to_collections": "Sve kolekcije",
+    "link_to_collection": "Kolekcija: {{ title }}"
   },
   "actions": {
     "add_to_cart": "Dodaj u košaricu",
@@ -324,12 +295,31 @@
     "view_cart": "Prikaži košaricu",
     "your_cart": "Vaša košarica",
     "items_added_to_cart": {
-      "one": "1 artikl dodan u košaricu",
+      "one": "Stavki dodanih u košaricu: {{ count }}",
       "other": "Artikala dodano u košaricu: {{ count }}",
       "few": "Artikala dodano u košaricu: {{ count }}"
     },
     "quick_order_list": "Brzi popis narudžbi",
-    "product_disclosures": "Obavijesti o proizvodu"
+    "product_disclosures": "Obavijesti o proizvodu",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Carine, povezane pristojbe i porezi su uključeni. Popusti, naknade i <a href=\"{{ link }}\">dostava</a> izračunavaju se pri plaćanju.",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Carine, povezane pristojbe i porezi su uključeni. Naknade i dostava izračunavaju se pri plaćanju.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_with_fees": "Carine, povezane pristojbe i porezi su uključeni. Popusti, naknade i dostava izračunavaju se pri plaćanju.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts_with_fees": "Carine, povezane pristojbe i porezi su uključeni. Naknade i dostava izračunavaju se pri plaćanju.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Carine i povezane pristojbe su uključene. Porezi, popusti, naknade i <a href=\"{{ link }}\">dostava</a> izračunavaju se pri plaćanju.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Carine i povezane pristojbe su uključene. Naknade i dostava izračunavaju se pri plaćanju.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Carine i povezane pristojbe su uključene. Porezi, popusti, naknade i dostava izračunavaju se pri plaćanju.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Carine i povezane pristojbe su uključene. Naknade i dostava izračunavaju se pri plaćanju.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Porezi, popusti, naknade i <a href=\"{{ link }}\">dostava</a> izračunavaju se pri plaćanju.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Porezi, naknade i <a href=\"{{ link }}\">dostava</a> izračunavaju se pri plaćanju.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Porezi, popusti, naknade i dostava izračunavaju se pri plaćanju.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Porezi, naknade i dostava izračunavaju se pri plaćanju.",
+    "taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Porezi su uključeni. Popusti, naknade i <a href=\"{{ link }}\">dostava</a> izračunavaju se pri plaćanju.",
+    "taxes_included_shipping_at_checkout_without_policy_with_fees": "Porezi su uključeni. Popusti, naknade i dostava izračunavaju se pri plaćanju.",
+    "in_store_available": "Na zalihi u trgovini",
+    "in_store_also_available": "Prodaje se i u trgovini – proizvod ovdje možete kupiti osobno",
+    "in_store_only": "Kupite osobno u ovoj trgovini. Preuzimanje ovdje nije u ponudi.",
+    "in_store_available_at_html": "Na zalihi na lokaciji <b>{{ location }}</b>",
+    "items_added_to_cart_single": "1 artikl dodan u košaricu"
   },
   "gift_cards": {
     "issued": {
@@ -340,9 +330,9 @@
       "add_to_apple_wallet": "Dodaj u Apple Wallet",
       "qr_image_alt": "QR kod – skenirajte ga kako biste iskoristili poklon-karticu",
       "copy_code": "Kopiraj kod poklon-kartice",
-      "expiration_date": "Istječe {{ expires_on }}",
       "copy_code_success": "Kod je uspješno kopiran",
-      "expired": "Isteklo"
+      "expired": "Isteklo",
+      "expiration_date_html": "Istječe <bdi>{{ expires_on }}</bdi>"
     }
   },
   "placeholders": {
@@ -357,27 +347,6 @@
     "blog_post_description": "Izvadak sadržaja vašeg bloga"
   },
   "products": {
-    "gemstone": {
-      "quick_specs": "Gemstone quick specifications",
-      "shape": "Shape",
-      "color": "Color",
-      "carat_weight": "Carat weight",
-      "specifications": "Specifications",
-      "stone_type": "Stone type",
-      "group": "Group",
-      "weight": "Weight",
-      "dimensions": "Dimensions",
-      "shape_cut": "Shape / Cut",
-      "origin_treatment": "Origin & treatment",
-      "origin": "Origin",
-      "treatment": "Treatment",
-      "certification": "Certification",
-      "certification_status": "Certification status",
-      "laboratory": "Laboratory",
-      "certificate_number": "Certificate number",
-      "certificate_file": "Certificate file",
-      "view_certificate": "View certificate"
-    },
     "product": {
       "add_to_cart": "Dodaj u košaricu",
       "added_to_cart": "Dodano u košaricu",
@@ -397,15 +366,6 @@
   },
   "fields": {
     "separator": "do"
-  },
-  "collection_hero": {
-    "breadcrumb_label": "Collection breadcrumb",
-    "home": "Home",
-    "gemstones": "Gemstones",
-    "trust_points_label": "Collection assurances",
-    "trust_natural": "Natural Gemstones",
-    "trust_certified": "Certified Quality",
-    "trust_shipping": "Worldwide Shipping"
   },
   "blogs": {
     "article": {

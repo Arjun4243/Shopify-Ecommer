@@ -41,20 +41,33 @@ class SectionRenderer {
    * @param {boolean} [options.injectStylesheet=false] - When true, extracts
    * `style[data-section-stylesheet]` from the response and injects it into the section wrapper.
    * @param {URL} [options.url] - The URL to render the section from
+   * @param {(html: string) => boolean} [options.shouldRender] - Return false to preserve the current section.
    * @returns {Promise<string>} The rendered section HTML
    */
   async renderSection(sectionId, options) {
     const { cache = !Shopify.designMode, mode = 'full', injectStylesheet = false } = options ?? {};
-    const { url } = options ?? {};
+    const { url, shouldRender } = options ?? {};
     this.#abortPendingMorph(sectionId);
 
     const abortController = new AbortController();
     this.#abortControllersBySectionId.set(sectionId, abortController);
 
-    const renderPromise = this.#renderSection(sectionId, { cache, mode, injectStylesheet, url }, abortController);
+    const renderPromise = this.#renderSection(
+      sectionId,
+      { cache, mode, injectStylesheet, url, shouldRender },
+      abortController
+    );
     this.#pendingRendersBySectionId.set(sectionId, { abortController, promise: renderPromise });
 
     return renderPromise;
+  }
+
+  /**
+   * Cancels a pending render for a section.
+   * @param {string} sectionId - The section ID
+   */
+  abortRender(sectionId) {
+    this.#abortPendingMorph(sectionId);
   }
 
   /**
@@ -65,10 +78,11 @@ class SectionRenderer {
    * @param {'hydration'|'full'} options.mode - Which parts of the section to morph into the DOM
    * @param {boolean} options.injectStylesheet - When true, injects stylesheet from the response
    * @param {URL} [options.url] - The URL to render the section from
+   * @param {(html: string) => boolean} [options.shouldRender] - Return false to preserve the current section.
    * @param {AbortController} abortController - The abort controller for this render
    * @returns {Promise<string>} The rendered section HTML
    */
-  async #renderSection(sectionId, { cache, mode, injectStylesheet, url }, abortController) {
+  async #renderSection(sectionId, { cache, mode, injectStylesheet, url, shouldRender }, abortController) {
     let sectionHTML = '';
 
     try {
@@ -95,8 +109,8 @@ class SectionRenderer {
       }
     }
 
-    if (!abortController.signal.aborted) {
-      morphSection(sectionId, sectionHTML, { mode, injectStylesheet });
+    if (!abortController.signal.aborted && (shouldRender?.(sectionHTML) ?? true)) {
+      await morphSection(sectionId, sectionHTML, { mode, injectStylesheet });
     }
 
     return sectionHTML;
@@ -120,7 +134,7 @@ class SectionRenderer {
    * @param {boolean} useCache - Whether to use the cache
    * @param {URL} url - The URL to render the section for
    * @param {AbortSignal} [signal] - A signal that cancels the section render fetch
-   * @returns {Promise<string>} The rendered section HTML
+   * @returns {Promise<string>} The section HTML, or the body of a response that isn't ok
    */
   async getSectionHTML(sectionId, useCache = true, url = new URL(window.location.href), signal) {
     const sectionUrl = buildSectionRenderingURL(sectionId, url);
@@ -135,9 +149,7 @@ class SectionRenderer {
       if (cachedHTML) return cachedHTML;
     }
 
-    pendingPromise = fetch(sectionUrl, { signal }).then((response) => {
-      return response.text();
-    });
+    pendingPromise = this.#fetchSectionHTML(sectionUrl, signal);
 
     if (shouldSharePendingPromise) {
       pendingPromise = pendingPromise.finally(() => {
@@ -147,9 +159,22 @@ class SectionRenderer {
       this.#pendingPromises.set(sectionUrl, pendingPromise);
     }
 
-    const sectionHTML = await pendingPromise;
+    return pendingPromise;
+  }
 
-    this.#cache.set(sectionUrl, sectionHTML);
+  /**
+   * Fetches a section's HTML and caches it when the response is ok. A response that isn't ok is
+   * returned but not cached, so an error page isn't served from the cache until the page reloads.
+   * The cache write happens here so that it lands before the caller clears its pending entry.
+   * @param {string} sectionUrl - The section rendering URL
+   * @param {AbortSignal} [signal] - A signal that cancels the fetch
+   * @returns {Promise<string>} The response body
+   */
+  async #fetchSectionHTML(sectionUrl, signal) {
+    const response = await fetch(sectionUrl, { signal });
+    const sectionHTML = await response.text();
+    if (response.ok) this.#cache.set(sectionUrl, sectionHTML);
+
     return sectionHTML;
   }
 

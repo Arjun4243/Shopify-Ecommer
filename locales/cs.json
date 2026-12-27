@@ -8,44 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "customer_profile": {
-    "description": "Your personal details and saved addresses, all in one place.",
-    "personal_details": "Personal details",
-    "edit_profile": "Edit profile",
-    "addresses": "Addresses",
-    "manage_addresses": "Manage addresses",
-    "no_address": "You have not added an address yet.",
-    "sign_in_heading": "Welcome to your account",
-    "sign_in_message": "Sign in to view your personal details and saved addresses."
-  },
-  "gemstone_search": {
-    "breadcrumb": "Breadcrumb",
-    "home": "Home",
-    "heading": "Search results for",
-    "summary": "Showing {{ count }} results related to “{{ terms }}”",
-    "count": "{{ count }} products found",
-    "filters": "Filter results",
-    "availability": "Availability",
-    "type": "Gemstone type",
-    "weight": "Carat weight",
-    "shape": "Shape",
-    "color": "Color",
-    "price": "Price range",
-    "min_price": "Minimum price",
-    "max_price": "Maximum price",
-    "sort": "Sort by:",
-    "relevance": "Relevance",
-    "price_ascending": "Price: low to high",
-    "price_descending": "Price: high to low",
-    "title_ascending": "Name: A to Z",
-    "grid_view": "Grid view",
-    "list_view": "List view",
-    "in_stock": "In stock",
-    "out_of_stock": "Out of stock",
-    "carat_unit": "ct",
-    "empty": "No products match your search and filters.",
-    "page_filters": "Filters apply to products on this page. Use pagination to browse more search results."
-  },
   "blocks": {
     "load_video": "Načíst video: {{ description }}",
     "sold_out": "Vyprodáno",
@@ -124,7 +86,16 @@
     "price_filter_low": "Nízká cena",
     "price_filter_high": "Vysoká cena",
     "view_disclosure_information_for_product": "Zobrazit povinné informace o produktu {{ product_title }}",
-    "show_submenu": "Zobrazit podnabídku {{ title }}"
+    "show_submenu": "Zobrazit podnabídku {{ title }}",
+    "link_to_product": "Produkt: {{ title }}",
+    "link_to_blog": "Blog: {{ title }}",
+    "link_to_page": "Stránka: {{ title }}",
+    "link_to_article": "Článek: {{ title }}",
+    "link_to_policy": "Zásady: {{ title }}",
+    "link_to_home": "Domů",
+    "link_to_catalog": "Všechny produkty",
+    "link_to_collections": "Všechny kolekce",
+    "link_to_collection": "Kolekce: {{ title }}"
   },
   "actions": {
     "add_to_cart": "Přidat do košíku",
@@ -328,14 +299,33 @@
     "view_cart": "Zobrazit košík",
     "your_cart": "Váš košík",
     "items_added_to_cart": {
-      "one": "1 položka byla přidána do košíku",
+      "one": "Do košíku byla přidána {{ count }} položka",
       "other": "Počet položek přidaných do košíku: {{ count }}",
       "few": "Počet položek přidaných do košíku: {{ count }}",
       "many": "Počet položek přidaných do košíku: {{ count }}"
     },
     "item_count_cutoff": "Počet položek: více než {{ count }}",
     "quick_order_list": "Seznam pro rychlou objednávku",
-    "product_disclosures": "Povinné informace o produktu"
+    "product_disclosures": "Povinné informace o produktu",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Včetně cel a daní. Slevy, poplatky a <a href=\"{{ link }}\">doprava</a> se vypočítají v pokladně.",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Včetně cel a daní. Poplatky a doprava se vypočítají v pokladně.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_with_fees": "Včetně cel a daní. Slevy, poplatky a doprava se vypočítají v pokladně.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts_with_fees": "Včetně cel a daní. Poplatky a doprava se vypočítají v pokladně.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Včetně cel. Daně, slevy, poplatky a <a href=\"{{ link }}\">doprava</a> se vypočítají v pokladně.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Včetně cel. Poplatky a doprava se vypočítají v pokladně.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Včetně cel. Daně, slevy, poplatky a doprava se vypočítají v pokladně.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Včetně cel. Poplatky a doprava se vypočítají v pokladně.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Daně, slevy, poplatky a <a href=\"{{ link }}\">doprava</a> se vypočítají v pokladně.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Daně, poplatky a <a href=\"{{ link }}\">doprava</a> se vypočítají v pokladně.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Daně, slevy, poplatky a doprava se vypočítají v pokladně.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Daně, poplatky a doprava se vypočítají v pokladně.",
+    "taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Včetně daní. Slevy, poplatky a <a href=\"{{ link }}\">doprava</a> se vypočítají v pokladně.",
+    "taxes_included_shipping_at_checkout_without_policy_with_fees": "Včetně daní. Slevy, poplatky a doprava se vypočítají v pokladně.",
+    "in_store_available": "Skladem v obchodě",
+    "in_store_also_available": "V prodeji také v obchodě – můžete zakoupit osobně zde",
+    "in_store_only": "Zakupte osobně v tomto obchodě. Vyzvednutí zde není k dispozici.",
+    "in_store_available_at_html": "Skladem v lokalitě <b>{{ location }}</b>",
+    "items_added_to_cart_single": "1 položka byla přidána do košíku"
   },
   "gift_cards": {
     "issued": {
@@ -346,9 +336,9 @@
       "add_to_apple_wallet": "Přidat do Apple Peněženky",
       "qr_image_alt": "QR kód: po naskenování můžete uplatnit svou dárkovou kartu",
       "copy_code": "Zkopírovat kód dárkové karty",
-      "expiration_date": "Platnost skončí {{ expires_on }}",
       "copy_code_success": "Kód byl úspěšně zkopírován",
-      "expired": "Po konci platnosti"
+      "expired": "Po konci platnosti",
+      "expiration_date_html": "Vyprší <bdi>{{ expires_on }}</bdi>"
     }
   },
   "placeholders": {
@@ -363,27 +353,6 @@
     "blog_post_description": "Úryvek z obsahu vašeho blogového příspěvku"
   },
   "products": {
-    "gemstone": {
-      "quick_specs": "Gemstone quick specifications",
-      "shape": "Shape",
-      "color": "Color",
-      "carat_weight": "Carat weight",
-      "specifications": "Specifications",
-      "stone_type": "Stone type",
-      "group": "Group",
-      "weight": "Weight",
-      "dimensions": "Dimensions",
-      "shape_cut": "Shape / Cut",
-      "origin_treatment": "Origin & treatment",
-      "origin": "Origin",
-      "treatment": "Treatment",
-      "certification": "Certification",
-      "certification_status": "Certification status",
-      "laboratory": "Laboratory",
-      "certificate_number": "Certificate number",
-      "certificate_file": "Certificate file",
-      "view_certificate": "View certificate"
-    },
     "product": {
       "add_to_cart": "Přidat do košíku",
       "adding_to_cart": "Přidávání do košíku...",
@@ -403,15 +372,6 @@
   },
   "fields": {
     "separator": "až"
-  },
-  "collection_hero": {
-    "breadcrumb_label": "Collection breadcrumb",
-    "home": "Home",
-    "gemstones": "Gemstones",
-    "trust_points_label": "Collection assurances",
-    "trust_natural": "Natural Gemstones",
-    "trust_certified": "Certified Quality",
-    "trust_shipping": "Worldwide Shipping"
   },
   "blogs": {
     "article": {

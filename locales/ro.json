@@ -8,44 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "customer_profile": {
-    "description": "Your personal details and saved addresses, all in one place.",
-    "personal_details": "Personal details",
-    "edit_profile": "Edit profile",
-    "addresses": "Addresses",
-    "manage_addresses": "Manage addresses",
-    "no_address": "You have not added an address yet.",
-    "sign_in_heading": "Welcome to your account",
-    "sign_in_message": "Sign in to view your personal details and saved addresses."
-  },
-  "gemstone_search": {
-    "breadcrumb": "Breadcrumb",
-    "home": "Home",
-    "heading": "Search results for",
-    "summary": "Showing {{ count }} results related to “{{ terms }}”",
-    "count": "{{ count }} products found",
-    "filters": "Filter results",
-    "availability": "Availability",
-    "type": "Gemstone type",
-    "weight": "Carat weight",
-    "shape": "Shape",
-    "color": "Color",
-    "price": "Price range",
-    "min_price": "Minimum price",
-    "max_price": "Maximum price",
-    "sort": "Sort by:",
-    "relevance": "Relevance",
-    "price_ascending": "Price: low to high",
-    "price_descending": "Price: high to low",
-    "title_ascending": "Name: A to Z",
-    "grid_view": "Grid view",
-    "list_view": "List view",
-    "in_stock": "In stock",
-    "out_of_stock": "Out of stock",
-    "carat_unit": "ct",
-    "empty": "No products match your search and filters.",
-    "page_filters": "Filters apply to products on this page. Use pagination to browse more search results."
-  },
   "blocks": {
     "load_video": "Încarcă clipul video: {{ description }}",
     "sold_out": "Stoc epuizat",
@@ -123,7 +85,16 @@
     "search_suggestions_available": "Sugestii de căutare disponibile pentru „{{ query }}”",
     "price_filter_low": "Preț mic",
     "price_filter_high": "Preț mare",
-    "view_disclosure_information_for_product": "Vizualizează mențiunile referitoare la produsul {{ product_title }}"
+    "view_disclosure_information_for_product": "Vizualizează mențiunile referitoare la produsul {{ product_title }}",
+    "link_to_product": "Produs: {{ title }}",
+    "link_to_blog": "Blog: {{ title }}",
+    "link_to_page": "Pagină: {{ title }}",
+    "link_to_article": "Articol: {{ title }}",
+    "link_to_policy": "Politică: {{ title }}",
+    "link_to_home": "Pagina principală",
+    "link_to_catalog": "Toate produsele",
+    "link_to_collections": "Toate colecțiile",
+    "link_to_collection": "Colecție: {{ title }}"
   },
   "actions": {
     "add_to_cart": "Adaugă în coș",
@@ -323,13 +294,32 @@
     "view_cart": "Vizualizează coșul",
     "your_cart": "Coșul tău",
     "items_added_to_cart": {
-      "one": "1 articol a fost adăugat în coș",
+      "one": "{{ count }} articol adăugat în coș",
       "other": "{{ count }} articole au fost adăugate în coș",
       "few": "{{ count }} articole au fost adăugate în coș"
     },
     "item_count_cutoff": "Peste {{ count }} articole",
     "quick_order_list": "Lista comenzilor rapide",
-    "product_disclosures": "Mențiuni referitoare la produs"
+    "product_disclosures": "Mențiuni referitoare la produs",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Taxe vamale și taxe incluse. Reducerile, comisioanele și <a href=\"{{ link }}\">expedierea</a> se calculează la plată.",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Taxe vamale și taxe incluse. Comisioanele și expedierea se calculează la plată.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_with_fees": "Taxe vamale și taxe incluse. Reducerile, comisioanele și expedierea se calculează la plată.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts_with_fees": "Taxe vamale și taxe incluse. Comisioanele și expedierea se calculează la plată.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Taxe vamale incluse. Taxele, reducerile, comisioanele și <a href=\"{{ link }}\">expedierea</a> se calculează la plată.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Taxe vamale incluse. Comisioanele și expedierea se calculează la plată.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Taxe vamale incluse. Taxele, reducerile, comisioanele și expedierea se calculează la plată.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Taxe vamale incluse. Comisioanele și expedierea se calculează la plată.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Taxele, reducerile, comisioanele și <a href=\"{{ link }}\">expedierea</a> se calculează la plată.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Taxele, comisioanele și <a href=\"{{ link }}\">expedierea</a> se calculează la plată.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Taxele, reducerile, comisioanele și expedierea se calculează la plată.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Taxele, comisioanele și expedierea se calculează la plată.",
+    "taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Taxe incluse. Reducerile, comisioanele și <a href=\"{{ link }}\">expedierea</a> se calculează la plată.",
+    "taxes_included_shipping_at_checkout_without_policy_with_fees": "Taxe incluse. Reducerile, comisioanele și expedierea se calculează la plată.",
+    "in_store_available_at_html": "În stoc la <b>{{ location }}</b>",
+    "in_store_available": "În stoc în magazin",
+    "in_store_only": "Cumpărați personal din acest magazin. Ridicarea nu este disponibilă aici.",
+    "in_store_also_available": "Disponibil și în magazin — îl puteți cumpăra personal de aici",
+    "items_added_to_cart_single": "1 articol a fost adăugat în coș"
   },
   "gift_cards": {
     "issued": {
@@ -340,19 +330,10 @@
       "add_to_apple_wallet": "Adaugă la Apple Wallet",
       "qr_image_alt": "Cod QR – scanează pentru valorificarea cardului cadou",
       "copy_code": "Copiază codul cardului cadou",
-      "expiration_date": "Expiră pe {{ expires_on }}",
       "copy_code_success": "Codul a fost copiat cu succes",
-      "expired": "Expirat"
+      "expired": "Expirat",
+      "expiration_date_html": "Expiră la <bdi>{{ expires_on }}</bdi>"
     }
-  },
-  "collection_hero": {
-    "breadcrumb_label": "Collection breadcrumb",
-    "home": "Home",
-    "gemstones": "Gemstones",
-    "trust_points_label": "Collection assurances",
-    "trust_natural": "Natural Gemstones",
-    "trust_certified": "Certified Quality",
-    "trust_shipping": "Worldwide Shipping"
   },
   "blogs": {
     "article": {
@@ -390,27 +371,6 @@
     "blog_post_description": "Un fragment din postarea pe blog"
   },
   "products": {
-    "gemstone": {
-      "quick_specs": "Gemstone quick specifications",
-      "shape": "Shape",
-      "color": "Color",
-      "carat_weight": "Carat weight",
-      "specifications": "Specifications",
-      "stone_type": "Stone type",
-      "group": "Group",
-      "weight": "Weight",
-      "dimensions": "Dimensions",
-      "shape_cut": "Shape / Cut",
-      "origin_treatment": "Origin & treatment",
-      "origin": "Origin",
-      "treatment": "Treatment",
-      "certification": "Certification",
-      "certification_status": "Certification status",
-      "laboratory": "Laboratory",
-      "certificate_number": "Certificate number",
-      "certificate_file": "Certificate file",
-      "view_certificate": "View certificate"
-    },
     "product": {
       "add_to_cart": "Adaugă în coș",
       "adding_to_cart": "Se adaugă...",

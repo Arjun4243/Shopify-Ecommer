@@ -154,7 +154,7 @@
       "options": [
         {
           "value": "left",
-          "label": "t:options.left"
+          "label": "t:options.direction_start"
         },
         {
           "value": "bottom",
@@ -162,7 +162,7 @@
         },
         {
           "value": "right",
-          "label": "t:options.right"
+          "label": "t:options.direction_end"
         }
       ],
       "default": "bottom",
@@ -217,19 +217,6 @@
         }
       ],
       "default": "adapt"
-    },
-    {
-      "type": "select",
-      "id": "tablet_aspect_ratio",
-      "label": "t:settings.tablet_aspect_ratio",
-      "options": [
-        { "value": "inherit", "label": "t:options.auto" },
-        { "value": "5/4", "label": "t:options.landscape" },
-        { "value": "1", "label": "t:options.square" },
-        { "value": "1/1.25", "label": "t:options.portrait" }
-      ],
-      "default": "inherit",
-      "visible_if": "{{ block.settings.media_presentation == 'carousel' }}"
     },
     {
       "type": "checkbox",

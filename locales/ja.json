@@ -8,44 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "customer_profile": {
-    "description": "Your personal details and saved addresses, all in one place.",
-    "personal_details": "Personal details",
-    "edit_profile": "Edit profile",
-    "addresses": "Addresses",
-    "manage_addresses": "Manage addresses",
-    "no_address": "You have not added an address yet.",
-    "sign_in_heading": "Welcome to your account",
-    "sign_in_message": "Sign in to view your personal details and saved addresses."
-  },
-  "gemstone_search": {
-    "breadcrumb": "Breadcrumb",
-    "home": "Home",
-    "heading": "Search results for",
-    "summary": "Showing {{ count }} results related to “{{ terms }}”",
-    "count": "{{ count }} products found",
-    "filters": "Filter results",
-    "availability": "Availability",
-    "type": "Gemstone type",
-    "weight": "Carat weight",
-    "shape": "Shape",
-    "color": "Color",
-    "price": "Price range",
-    "min_price": "Minimum price",
-    "max_price": "Maximum price",
-    "sort": "Sort by:",
-    "relevance": "Relevance",
-    "price_ascending": "Price: low to high",
-    "price_descending": "Price: high to low",
-    "title_ascending": "Name: A to Z",
-    "grid_view": "Grid view",
-    "list_view": "List view",
-    "in_stock": "In stock",
-    "out_of_stock": "Out of stock",
-    "carat_unit": "ct",
-    "empty": "No products match your search and filters.",
-    "page_filters": "Filters apply to products on this page. Use pagination to browse more search results."
-  },
   "blocks": {
     "load_video": "ビデオを読み込む: {{ description }}",
     "sold_out": "売り切れ",
@@ -122,7 +84,16 @@
     "price_filter_low": "低価格",
     "price_filter_high": "高価格",
     "view_disclosure_information_for_product": "{{ product_title }} の開示情報を表示",
-    "show_submenu": "{{ title }} のサブメニューを表示"
+    "show_submenu": "{{ title }} のサブメニューを表示",
+    "link_to_product": "商品：{{ title }}",
+    "link_to_blog": "ブログ：{{ title }}",
+    "link_to_page": "ページ：{{ title }}",
+    "link_to_article": "記事：{{ title }}",
+    "link_to_policy": "ポリシー：{{ title }}",
+    "link_to_home": "ホーム",
+    "link_to_catalog": "すべての商品",
+    "link_to_collections": "すべてのコレクション",
+    "link_to_collection": "コレクション：{{ title }}"
   },
   "actions": {
     "add_to_cart": "カートに追加",
@@ -319,11 +290,30 @@
     "view_cart": "カートを見る",
     "your_cart": "あなたのカート",
     "items_added_to_cart": {
-      "one": "1個のアイテムがカートに追加されました",
+      "one": "{{ count }} 点のアイテムをカートに追加しました",
       "other": "{{ count }}個のアイテムがカートに追加されました"
     },
     "quick_order_list": "クイック注文リスト",
-    "product_disclosures": "商品の開示情報"
+    "product_disclosures": "商品の開示情報",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_with_fees_html": "関税および税込み。ディスカウント、手数料、<a href=\"{{ link }}\">送料</a>はチェックアウト時に計算されます。",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "関税および税込み。手数料と送料はチェックアウト時に計算されます。",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_with_fees": "関税および税込み。ディスカウント、手数料、送料はチェックアウト時に計算されます。",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts_with_fees": "関税および税込み。手数料と送料はチェックアウト時に計算されます。",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "関税込み。税、ディスカウント、手数料、<a href=\"{{ link }}\">送料</a>はチェックアウト時に計算されます。",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "関税込み。手数料と送料はチェックアウト時に計算されます。",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "関税込み。税、ディスカウント、手数料、送料はチェックアウト時に計算されます。",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "関税込み。手数料と送料はチェックアウト時に計算されます。",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "税、ディスカウント、手数料、<a href=\"{{ link }}\">送料</a>はチェックアウト時に計算されます。",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "税、手数料、<a href=\"{{ link }}\">送料</a>はチェックアウト時に計算されます。",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "税、ディスカウント、手数料、送料はチェックアウト時に計算されます。",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "税、手数料、送料はチェックアウト時に計算されます。",
+    "taxes_included_shipping_at_checkout_with_policy_with_fees_html": "税込み。ディスカウント、手数料、<a href=\"{{ link }}\">送料</a>はチェックアウト時に計算されます。",
+    "taxes_included_shipping_at_checkout_without_policy_with_fees": "税込み。ディスカウント、手数料、送料はチェックアウト時に計算されます。",
+    "in_store_available": "ストアに在庫あり",
+    "in_store_also_available": "ストアでも販売しています。店頭で直接ご購入いただけます。",
+    "in_store_only": "こちらのストアで直接ご購入ください。ここでは受取をご利用いただけません。",
+    "in_store_available_at_html": "<b>{{ location }}</b>に在庫あり",
+    "items_added_to_cart_single": "1個のアイテムがカートに追加されました"
   },
   "gift_cards": {
     "issued": {
@@ -334,9 +324,9 @@
       "add_to_apple_wallet": "Apple Walletに追加する",
       "qr_image_alt": "QRコード: スキャンしてギフトカードにクーポンを使う",
       "copy_code": "ギフトカードコードをコピーする",
-      "expiration_date": "{{ expires_on }}に期限が切れます",
       "copy_code_success": "コードは正常にコピーされました",
-      "expired": "期限切れ"
+      "expired": "期限切れ",
+      "expiration_date_html": "<bdi>{{ expires_on }}</bdi> まで有効"
     }
   },
   "placeholders": {
@@ -351,27 +341,6 @@
     "blog_post_description": "ブログ記事の内容の抜粋"
   },
   "products": {
-    "gemstone": {
-      "quick_specs": "Gemstone quick specifications",
-      "shape": "Shape",
-      "color": "Color",
-      "carat_weight": "Carat weight",
-      "specifications": "Specifications",
-      "stone_type": "Stone type",
-      "group": "Group",
-      "weight": "Weight",
-      "dimensions": "Dimensions",
-      "shape_cut": "Shape / Cut",
-      "origin_treatment": "Origin & treatment",
-      "origin": "Origin",
-      "treatment": "Treatment",
-      "certification": "Certification",
-      "certification_status": "Certification status",
-      "laboratory": "Laboratory",
-      "certificate_number": "Certificate number",
-      "certificate_file": "Certificate file",
-      "view_certificate": "View certificate"
-    },
     "product": {
       "add_to_cart": "カートに追加する",
       "added_to_cart": "カートに追加済み",
@@ -391,15 +360,6 @@
   },
   "fields": {
     "separator": "〜"
-  },
-  "collection_hero": {
-    "breadcrumb_label": "Collection breadcrumb",
-    "home": "Home",
-    "gemstones": "Gemstones",
-    "trust_points_label": "Collection assurances",
-    "trust_natural": "Natural Gemstones",
-    "trust_certified": "Certified Quality",
-    "trust_shipping": "Worldwide Shipping"
   },
   "blogs": {
     "article": {

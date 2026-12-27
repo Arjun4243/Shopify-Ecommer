@@ -9,79 +9,63 @@
  */
 {
   "sections": {
-    "17898196119e1449f5": {
-      "type": "_blocks",
-      "settings": {
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "flex-start",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 12,
-        "section_width": "page-width",
-        "section_height": "",
-        "section_height_custom": 50,
-        "background_media": "none",
-        "background_color": "",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_color": "",
-        "border_radius": 0,
-        "padding-block-start": 0,
-        "padding-block-end": 0
-      }
-    },
     "hero_jVaWmY": {
       "type": "hero",
       "blocks": {
-        "home_slide_default": {
-          "type": "home-slide",
+        "text_YLPk4p": {
+          "type": "text",
+          "name": "t:names.heading",
           "settings": {
-            "heading_line_1": "Discover the",
-            "heading_accent": "Beauty",
-            "heading_line_2": "of Nature",
-            "mobile_accent_word": "of",
-            "mobile_heading_line_2": "Nature",
-            "text": "Premium natural gemstones and jewellery, carefully selected for your special moments.",
-            "button_label": "Shop Now",
-            "button_link": "shopify://collections/all",
-            "heading_color": "#08322d",
-            "accent_color": "#8a5d34",
-            "text_color": "#163c36",
-            "button_background": "#073f35",
-            "button_color": "#ffffff"
+            "text": "<p>Browse our latest products</p>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "h2",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "{{ settings.color_palette.background }}",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "button_H9gpTf": {
+          "type": "button",
+          "name": "t:names.button",
+          "settings": {
+            "label": "Shop all",
+            "link": "shopify://collections/all",
+            "open_in_new_tab": false,
+            "style_class": "button-custom",
+            "custom_button_background": "rgba(0,0,0,0)",
+            "custom_button_text": "{{ settings.color_palette.background }}",
+            "custom_button_border": "{{ settings.color_palette.background }}",
+            "link_text_color": "",
+            "width": "fit-content",
+            "custom_width": 100,
+            "width_mobile": "fit-content",
+            "custom_width_mobile": 100
           },
           "blocks": {}
         }
       },
       "block_order": [
-        "home_slide_default"
+        "text_YLPk4p",
+        "button_H9gpTf"
       ],
       "name": "t:names.hero",
       "settings": {
-        "use_home_slideshow": true,
-        "home_slideshow_autoplay_speed": 5,
-        "home_slideshow_heading_line_1": "Discover the",
-        "home_slideshow_heading_accent": "Beauty",
-        "home_slideshow_heading_line_2": "of Nature",
-        "home_slideshow_text": "Premium natural gemstones and jewellery, carefully selected for your special moments.",
-        "home_slideshow_button_label": "Shop Now",
-        "home_slideshow_button_link": "shopify://collections/all",
-        "home_slideshow_heading_color": "#08322d",
-        "home_slideshow_accent_color": "#8a5d34",
-        "home_slideshow_text_color": "#163c36",
-        "home_slideshow_button_background": "#073f35",
-        "home_slideshow_button_color": "#ffffff",
         "media_type_1": "image",
+        "image_1": "shopify://shop_images/Home_hero_section_banner_laptop.png",
         "media_type_2": "image",
         "stack_media_on_mobile": false,
         "custom_mobile_media": false,
@@ -101,7 +85,7 @@
         "section_height": "medium",
         "section_height_custom": 50,
         "background_color": "rgba(0,0,0,0)",
-        "toggle_overlay": false,
+        "toggle_overlay": true,
         "overlay_color": "#12121266",
         "overlay_style": "solid",
         "gradient_direction": "to bottom",
@@ -111,224 +95,208 @@
         "padding-block-end": 72
       }
     },
-    "trust_benefits_home": {
-      "type": "trust-benefits",
+    "product_list_fa6P9H": {
+      "type": "product-list",
       "blocks": {
-        "certified": {
-          "type": "trust_benefit_card",
+        "static-header": {
+          "type": "_product-list-content",
+          "name": "t:names.header",
+          "static": true,
           "settings": {
-            "icon": "gem",
-            "heading": "Certified Gemstones",
-            "text": "GIA, IGI, GRS & More"
-          }
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "flex-end",
+            "align_baseline": true,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "background_media": "none",
+            "background_color": "",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_list_text_YFtzcL": {
+              "type": "_product-list-text",
+              "name": "t:names.collection_title",
+              "settings": {
+                "text": "<h3>{{ closest.collection.title }}</h3>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h4",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_list_button_MWeP9V": {
+              "type": "_product-list-button",
+              "name": "t:names.product_list_button",
+              "settings": {
+                "label": "View all",
+                "open_in_new_tab": false,
+                "style_class": "link",
+                "custom_button_background": "{{ settings.color_palette.foreground }}",
+                "custom_button_text": "{{ settings.color_palette.background }}",
+                "custom_button_border": "{{ settings.color_palette.background }}",
+                "link_text_color": "",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_list_text_YFtzcL",
+            "product_list_button_MWeP9V"
+          ]
         },
-        "authentic": {
-          "type": "trust_benefit_card",
+        "static-product-card": {
+          "type": "_product-card",
+          "name": "t:names.product_card",
+          "static": true,
           "settings": {
-            "icon": "shield",
-            "heading": "100% Authentic",
-            "text": "Natural & Untreated"
-          }
-        },
-        "shipping": {
-          "type": "trust_benefit_card",
-          "settings": {
-            "icon": "truck",
-            "heading": "Worldwide Shipping",
-            "text": "Insured & Secure"
-          }
-        },
-        "trusted": {
-          "type": "trust_benefit_card",
-          "settings": {
-            "icon": "badge",
-            "heading": "Trusted Since 2026",
-            "text": "Dubai Based Company"
-          }
+            "product_card_gap": 4,
+            "background_color": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_card_gallery_677WP3": {
+              "type": "_product-card-gallery",
+              "name": "t:names.product_card_media",
+              "settings": {
+                "image_ratio": "adapt",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_color": "",
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_title_YXxMTj": {
+              "type": "product-title",
+              "name": "t:names.product_title",
+              "settings": {
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "text_color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "price_JQzVV4": {
+              "type": "price",
+              "name": "t:names.product_price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "h6",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "text_color": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_card_gallery_677WP3",
+            "product_title_YXxMTj",
+            "price_JQzVV4"
+          ]
         }
       },
-      "block_order": [
-        "certified",
-        "authentic",
-        "shipping",
-        "trusted"
-      ],
+      "name": "t:names.product_list",
       "settings": {
-        "accessibility_label": "Our customer benefits",
-        "background": "#fffaf3",
-        "vertical_padding": 8,
-        "show_mobile_chevrons": true
-      }
-    },
-    "shop_by_colour": {
-      "type": "gemstone-collection-slider",
-      "settings": {
-        "collections": [],
-        "group_value": "Color",
-        "heading": "Shop by Colour",
-        "subtitle": "Find gemstones in your favourite colour",
-        "show_view_all": false,
-        "view_all_label": "View all",
-        "view_all_link": "",
-        "marquee_duration": 35
-      }
-    },
-    "home_second_banner": {
-      "type": "home-second-banner",
-      "settings": {
-        "image_url": "https://cdn.shopify.com/s/files/1/1003/6353/4631/files/Home-second-banner.webp?v=1792404158",
-        "heading_line_1": "Custom",
-        "heading_line_2": "Gemstone Jewellery",
-        "description": "Your stone. Your design. Handcrafted by experts.",
-        "cta_label": "Create Your Own",
-        "link": "/pages/support",
-        "features_label": "Custom jewellery process",
-        "feature_1": "Choose Your Gemstone",
-        "feature_2": "Personalised Design",
-        "feature_3": "Expert Craftsmanship",
-        "full_width": true,
-        "border_radius": 8
-      }
-    },
-    "shop_by_origin": {
-      "type": "gemstone-collection-slider",
-      "settings": {
-        "collections": [
-          "afghanistan",
-          "africa",
-          "burma",
-          "burma-1",
-          "mozambique",
-          "russia",
-          "india",
-          "sri-lanka",
-          "zambia",
-          "thailand",
-          "italian",
-          "ethiopia"
-        ],
-        "group_value": "Country",
-        "heading": "Buy Gemstone by Origin's",
-        "subtitle": "",
-        "show_view_all": false,
-        "view_all_label": "View all",
-        "view_all_link": "",
-        "marquee_duration": 35
-      }
-    },
-    "shop_by_shape": {
-      "type": "gemstone-collection-slider",
-      "settings": {
-        "collections": [],
-        "group_value": "Shape",
-        "heading": "Shop by Shape",
-        "subtitle": "Find gemstones by shape",
-        "show_view_all": false,
-        "view_all_label": "View all",
-        "view_all_link": "",
-        "marquee_duration": 35
-      }
-    },
-    "shop_by_certification": {
-      "type": "gemstone-collection-slider",
-      "settings": {
-        "collections": [],
-        "group_value": "certificate",
-        "heading": "Shop by Certification",
-        "subtitle": "Browse gemstones by certification",
-        "show_view_all": false,
-        "view_all_label": "View all",
-        "view_all_link": "",
-        "marquee_duration": 35
-      }
-    },
-    "gemstone_editorial_home": {
-      "type": "gemstone-editorial-home",
-      "settings": {
-        "hero_image_url": "https://cdn.shopify.com/s/files/1/1003/6353/4631/files/ethical-gemstones-origins-hero.png?v=1792507847",
-        "hero_image_alt": "Colorful gemstones on a warm stone display",
-        "hero_eyebrow": "Orelle Gemstones and Jewellery LLC, Dubai · Dubai",
-        "hero_heading": "Ethically sourced gemstones from the world’s best origins",
-        "hero_description": "Discover natural gemstones from Sri Lanka, Burma, Zambia, Mozambique and beyond.",
-        "hero_cta_label": "Explore by Origin",
-        "hero_cta_link": "/collections",
-        "blog": "news",
-        "article_count": 4,
-        "articles_eyebrow": "Stories & guides",
-        "articles_heading": "Learn Gemstones",
-        "articles_description": "Find out about gemstone benefits, how to use them, jewellery ideas and much more.",
-        "articles_link_label": "View All Articles",
-        "read_article_label": "Read More",
-        "certification_group": "certificate",
-        "certification_heading": "Our Certifications",
-        "certification_description": "All our gemstones come with trusted international lab certificates.",
-        "benefits_eyebrow": "The Orelle Gemstones and Jewellery LLC, Dubai promise",
-        "benefits_heading": "Why Choose Orelle Gemstones and Jewellery LLC, Dubai",
-        "benefit_1_title": "Certified & Natural",
-        "benefit_1_text": "Lab tested gemstones",
-        "benefit_2_title": "Authenticity Guaranteed",
-        "benefit_2_text": "100% genuine stones",
-        "benefit_3_title": "Worldwide Shipping",
-        "benefit_3_text": "Secure & insured",
-        "benefit_4_title": "Expert Guidance",
-        "benefit_4_text": "Personalised support",
-        "benefit_5_title": "Dubai Based",
-        "benefit_5_text": "Since 2005",
-        "about_image_url": "https://cdn.shopify.com/s/files/1/1003/6353/4631/files/About-banner.webp?v=1790332980",
-        "about_image_alt": "Orelle Gemstones and Jewellery LLC, Dubai gemstone collection",
-        "about_eyebrow": "Our story",
-        "about_heading": "About Orelle Gemstones and Jewellery LLC, Dubai",
-        "about_description": "Based in Dubai, Orelle Gemstones and Jewellery LLC, Dubai is a trusted name in natural gemstones and custom jewellery. With years of experience, a passion for authenticity and a commitment to quality, we bring you the finest gemstones from around the world.",
-        "about_cta_label": "Our Story",
-        "about_cta_link": "/pages/about",
-        "newsletter_eyebrow": "Stay in touch",
-        "newsletter_heading": "Join Our Gemstone Community",
-        "newsletter_description": "Get the latest updates, gemstone guides and exclusive offers.",
-        "newsletter_button": "Subscribe"
-      }
-    },
-    "178981965052546672": {
-      "type": "_blocks",
-      "settings": {
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "flex-start",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "flex-start",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 12,
+        "collection": "all",
+        "layout_type": "grid",
+        "carousel_on_mobile": false,
+        "max_products": 8,
+        "columns": 4,
+        "mobile_columns": "2",
+        "mobile_card_size": "60cqw",
+        "columns_gap": 8,
+        "rows_gap": 24,
+        "icons_style": "arrow",
+        "icons_shape": "none",
         "section_width": "page-width",
-        "section_height": "",
-        "section_height_custom": 50,
-        "background_media": "none",
-        "background_color": "",
-        "video_position": "cover",
-        "background_image_position": "cover",
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_color": "",
-        "border_radius": 0,
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "horizontal_alignment": "flex-start",
+        "gap": 28,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 48,
+        "padding-block-end": 48
       }
     }
   },
   "order": [
-    "17898196119e1449f5",
     "hero_jVaWmY",
-    "trust_benefits_home",
-    "shop_by_colour",
-    "home_second_banner",
-    "shop_by_origin",
-    "shop_by_shape",
-    "shop_by_certification",
-    "gemstone_editorial_home",
-    "178981965052546672"
+    "product_list_fa6P9H"
   ]
 }

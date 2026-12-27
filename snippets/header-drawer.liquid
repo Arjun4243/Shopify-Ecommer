@@ -50,20 +50,8 @@
 ></script>
 
 <header-drawer
-  class="header-drawer {{ class }}{% if block_settings.mobile_drawer_custom_design %} header-drawer--gemora{% endif %}"
-  style="
-    --menu-image-border-radius: {{ image_border_radius }}px;
-    --resource-card-corner-radius: {{ image_border_radius }}px;
-    --gemora-mobile-card-radius: {{ block_settings.mobile_drawer_card_radius | default: 8 }}px;
-    --gemora-mobile-text-color: {{ block_settings.mobile_drawer_text_color | default: '#2d2926' }};
-    --gemora-mobile-icon-color: {{ block_settings.mobile_drawer_icon_color | default: '#8a5d34' }};
-    --gemora-mobile-font-size: {{ block_settings.mobile_drawer_font_size | default: 14 }}px;
-    --gemora-mobile-submenu-card-radius: {{ block_settings.mobile_drawer_submenu_card_radius | default: 8 }}px;
-    --gemora-mobile-submenu-text-color: {{ block_settings.mobile_drawer_submenu_text_color | default: '#2d2926' }};
-    --gemora-mobile-submenu-icon-color: {{ block_settings.mobile_drawer_submenu_icon_color | default: '#8a5d34' }};
-    --gemora-mobile-submenu-font-size: {{ block_settings.mobile_drawer_submenu_font_size | default: 14 }}px;
-    --gemora-mobile-submenu-icon-size: {{ block_settings.mobile_drawer_submenu_icon_size | default: 34 }}px;
-  "
+  class="header-drawer {{ class }}"
+  style="--menu-image-border-radius: {{ image_border_radius }}px; --resource-card-corner-radius: {{ image_border_radius }}px;{% if block_settings.drawer_divider_color != blank %} --drawer-divider-color: {{ block_settings.drawer_divider_color }};{% endif %}"
 >
   <details
     id="Details-menu-drawer-container"
@@ -91,55 +79,18 @@
         {% if block_settings.background_color != blank or block_settings.text_color != blank %}
           color-custom-{{ block.id }}
         {% endif %}
-        {% if block_settings.mobile_drawer_custom_design %}
-          menu-drawer--gemora
-        {% endif %}
       "
     >
-      <div class="menu-drawer__header">
-        {% if block_settings.mobile_drawer_custom_design %}
-          <div class="gemora-mobile-drawer-brand">
-            {% if block_settings.mobile_drawer_brand_logo != blank %}
-              <img
-                src="{{ block_settings.mobile_drawer_brand_logo | image_url: width: 160 }}"
-                alt="{{ block_settings.mobile_drawer_brand_title | escape }}"
-                class="gemora-mobile-drawer-brand__logo"
-                loading="eager"
-                width="120"
-                height="38"
-              >
-            {% else %}
-              <span class="gemora-mobile-drawer-brand__mark" aria-hidden="true">
-                <i class="bi bi-gem"></i>
-              </span>
-              <span class="gemora-mobile-drawer-brand__text">
-                <span class="gemora-mobile-drawer-brand__title">{{ block_settings.mobile_drawer_brand_title | escape }}</span>
-                {% if block_settings.mobile_drawer_brand_subtitle != blank %}
-                  <span class="gemora-mobile-drawer-brand__subtitle">
-                    {{- block_settings.mobile_drawer_brand_subtitle | escape -}}
-                  </span>
-                {% endif %}
-              </span>
-            {% endif %}
-          </div>
-        {% else %}
-          <span class="menu-drawer__header-title">Menu</span>
-        {% endif %}
-        <button
-          class="button close-button menu-drawer__close-button focus-inset"
-          type="button"
-          aria-label="{{ 'actions.close' | t }}"
-          on:click="/close"
-        >
-          {% if block_settings.mobile_drawer_custom_design %}
-            <i class="bi bi-x-lg" aria-hidden="true"></i>
-          {% else %}
-            <span class="svg-wrapper header-drawer-icon header-drawer-icon--close">
-              {{- 'icon-close-menu.svg' | inline_asset_content -}}
-            </span>
-          {% endif %}
-        </button>
-      </div>
+      <button
+        class="button close-button menu-drawer__close-button focus-inset"
+        type="button"
+        aria-label="{{ 'actions.close' | t }}"
+        on:click="/close"
+      >
+        <span class="svg-wrapper header-drawer-icon header-drawer-icon--close">
+          {{- 'icon-close-menu.svg' | inline_asset_content -}}
+        </span>
+      </button>
       <nav
         class="menu-drawer__navigation"
         style="
@@ -160,90 +111,11 @@
             {% assign animation_index = 0 %}
             {%- for link in linklist.links -%}
               {% assign animation_index = animation_index | plus: 1 %}
-              {% liquid
-                assign link_handle = link.title | handleize
-                assign disable_gemora_mobile_submenu = false
-                if block_settings.mobile_drawer_custom_design
-                  case link_handle
-                    when 'precious', 'semi-precious', 'jewellery', 'jewelry'
-                      assign disable_gemora_mobile_submenu = true
-                  endcase
-                endif
-              %}
               <li
                 style="--menu-drawer-animation-index: {{ animation_index }};"
                 class="{%- if block_settings.drawer_accordion -%}menu-drawer__list-item--deep{%- else -%}menu-drawer__list-item--flat{%- endif -%}{% if block_settings.drawer_dividers %} menu-drawer__list-item--divider{% endif %}"
               >
-                {% if block_settings.mobile_drawer_custom_design and disable_gemora_mobile_submenu %}
-                  <a
-                    id="HeaderDrawer-{{ link.handle }}"
-                    href="{{ link.url }}"
-                    class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element gemora-mobile-drawer__item"
-                    {% if link.current %}
-                      aria-current="page"
-                    {% endif %}
-                  >
-                    {% render 'mobile-drawer-card-content', link: link, block_settings: block_settings %}
-                  </a>
-                {% elsif block_settings.mobile_drawer_custom_design and link.links != blank %}
-                  <details
-                    id="Details-menu-drawer-menu-item-{{ forloop.index }}"
-                    class="menu-drawer__menu-container{% if block_settings.drawer_dividers %} menu-drawer__menu-container--divider{% endif %}"
-                  >
-                    <summary
-                      id="HeaderDrawer-{{ link.handle }}"
-                      class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element{% if link.child_active %} menu-drawer__menu-item--active{% endif %} gemora-mobile-drawer__item"
-                      on:click="header-drawer/open/submenu"
-                    >
-                      {% render 'mobile-drawer-card-content',
-                        link: link,
-                        block_settings: block_settings,
-                        action_icon: 'bi-chevron-right'
-                      %}
-                    </summary>
-                    <div
-                      id="link-{{ link.handle | escape }}"
-                      class="menu-drawer__submenu has-submenu"
-                      tabindex="-1"
-                      style="--menu-drawer-animation-index: {{ animation_index }};"
-                    >
-                      <div class="menu-drawer__inner-submenu">
-                        {% render 'mobile-drawer-submenu-header', link: link, block_settings: block_settings %}
-                        <ul
-                          class="menu-drawer__menu menu-drawer__menu--childlist gemora-mobile-submenu"
-                          role="list"
-                          tabindex="-1"
-                        >
-                          {%- for childlink in link.links -%}
-                            {% capture childlink_url %}
-                              {% render 'resolve-menu-link-url', link: childlink %}
-                            {% endcapture %}
-                            <li
-                              class="menu-drawer__list-item"
-                              style="--menu-drawer-animation-index: {{ forloop.index }};"
-                            >
-                              <a
-                                id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
-                                href="{{ childlink_url | strip }}"
-                                class="menu-drawer__menu-item menu-drawer__menu-item--child gemora-mobile-submenu__item{% if childlink.current %} menu-drawer__menu-item--active{% endif %}"
-                                {% if childlink.current %}
-                                  aria-current="page"
-                                {% endif %}
-                              >
-                                {% render 'mobile-drawer-submenu-link-content',
-                                  link: childlink,
-                                  parent_title: link.title,
-                                  block_settings: block_settings,
-                                  action_icon: ''
-                                %}
-                              </a>
-                            </li>
-                          {%- endfor -%}
-                        </ul>
-                      </div>
-                    </div>
-                  </details>
-                {% elsif block_settings.drawer_accordion and link.links != blank %}
+                {% if block_settings.drawer_accordion and link.links != blank %}
                   {%- comment -%}
                     Accordion for links with children, in menus with fewer than 3 levels of links
                   {%- endcomment -%}
@@ -260,20 +132,12 @@
                     >
                       <summary
                         id="HeaderDrawer-{{ link.handle }}"
-                        class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element{% if block_settings.mobile_drawer_custom_design %} gemora-mobile-drawer__item{% endif %}"
+                        class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element"
                       >
-                        {% if block_settings.mobile_drawer_custom_design %}
-                          {% render 'mobile-drawer-card-content',
-                            link: link,
-                            block_settings: block_settings,
-                            action_icon: 'bi-chevron-down'
-                          %}
-                        {% else %}
-                          <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>
-                          <span class="svg-wrapper icon-plus">
-                            {{- 'icon-plus.svg' | inline_asset_content -}}
-                          </span>
-                        {% endif %}
+                        <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>
+                        <span class="svg-wrapper icon-plus">
+                          {{- 'icon-plus.svg' | inline_asset_content -}}
+                        </span>
                       </summary>
                       {% liquid
                         assign render_link_image = false
@@ -329,16 +193,12 @@
                   <a
                     id="HeaderDrawer-{{ link.handle }}"
                     href="{{ link.url }}"
-                    class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element{% if block_settings.mobile_drawer_custom_design %} gemora-mobile-drawer__item{% endif %}"
+                    class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element"
                     {% if link.current %}
                       aria-current="page"
                     {% endif %}
                   >
-                    {% if block_settings.mobile_drawer_custom_design %}
-                      {% render 'mobile-drawer-card-content', link: link, block_settings: block_settings %}
-                    {% else %}
-                      <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>
-                    {% endif %}
+                    <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>
                   </a>
                   {% liquid
                     assign render_link_image = false
@@ -387,16 +247,12 @@
                   <a
                     id="HeaderDrawer-{{ link.handle }}"
                     href="{{ link.url }}"
-                    class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element{% if block_settings.mobile_drawer_custom_design %} gemora-mobile-drawer__item{% endif %}"
+                    class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element"
                     {% if link.current %}
                       aria-current="page"
                     {% endif %}
                   >
-                    {% if block_settings.mobile_drawer_custom_design %}
-                      {% render 'mobile-drawer-card-content', link: link, block_settings: block_settings %}
-                    {% else %}
-                      <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>
-                    {% endif %}
+                    <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>
                   </a>
                 {% endif %}
               </li>
@@ -408,21 +264,11 @@
             {% assign animation_index = 0 %}
             {%- for link in linklist.links -%}
               {% assign animation_index = animation_index | plus: 1 %}
-              {% liquid
-                assign link_handle = link.title | handleize
-                assign disable_gemora_mobile_submenu = false
-                if block_settings.mobile_drawer_custom_design
-                  case link_handle
-                    when 'precious', 'semi-precious', 'jewellery', 'jewelry'
-                      assign disable_gemora_mobile_submenu = true
-                  endcase
-                endif
-              %}
               <li
                 class="menu-drawer__list-item"
                 style="--menu-drawer-animation-index: {{ animation_index }};"
               >
-                {%- if link.links != blank and disable_gemora_mobile_submenu == false -%}
+                {%- if link.links != blank -%}
                   {%- comment -%}
                     Regardless of the Accordion setting, in menus with 3 levels of links, we use a details element to handle the top level of the menu for links that have children.
                   {%- endcomment -%}
@@ -432,21 +278,13 @@
                   >
                     <summary
                       id="HeaderDrawer-{{ link.handle }}"
-                      class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element{% if link.child_active %} menu-drawer__menu-item--active{% endif %}{% if block_settings.mobile_drawer_custom_design %} gemora-mobile-drawer__item{% endif %}"
+                      class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element{% if link.child_active %} menu-drawer__menu-item--active{% endif %}"
                       on:click="header-drawer/open/submenu"
                     >
-                      {% if block_settings.mobile_drawer_custom_design %}
-                        {% render 'mobile-drawer-card-content',
-                          link: link,
-                          block_settings: block_settings,
-                          action_icon: 'bi-chevron-right'
-                        %}
-                      {% else %}
-                        <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>
-                        <span class="svg-wrapper icon-caret icon-caret--forward">
-                          {{- 'icon-caret.svg' | inline_asset_content -}}
-                        </span>
-                      {% endif %}
+                      <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>
+                      <span class="svg-wrapper icon-caret icon-caret--forward">
+                        {{- 'icon-caret.svg' | inline_asset_content -}}
+                      </span>
                     </summary>
                     <div
                       id="link-{{ link.handle | escape }}"
@@ -497,7 +335,7 @@
                           endif
                         %}
                         <ul
-                          class="menu-drawer__menu menu-drawer__menu--childlist{% if block_settings.mobile_drawer_custom_design %} gemora-mobile-submenu{% endif %}{% if render_link_image and link.levels == 1 %} menu-drawer__menu--grid{% endif %}"
+                          class="menu-drawer__menu menu-drawer__menu--childlist{% if render_link_image and link.levels == 1 %} menu-drawer__menu--grid{% endif %}"
                           role="list"
                           tabindex="-1"
                         >
@@ -738,16 +576,12 @@
                   <a
                     id="HeaderDrawer-{{ link.handle }}"
                     href="{{ link.url }}"
-                    class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element{% if block_settings.mobile_drawer_custom_design %} gemora-mobile-drawer__item{% endif %}"
+                    class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element"
                     {% if link.current %}
                       aria-current="page"
                     {% endif %}
                   >
-                    {% if block_settings.mobile_drawer_custom_design %}
-                      {% render 'mobile-drawer-card-content', link: link, block_settings: block_settings %}
-                    {% else %}
-                      <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>
-                    {% endif %}
+                    <span class="menu-drawer__menu-item-text wrap-text">{{ link.title | escape }}</span>
                   </a>
                 {%- endif -%}
               </li>
@@ -959,6 +793,15 @@
     transform: rotate(90deg);
   }
 
+  /* Forward/backward carets follow reading direction */
+  [dir='rtl'] .icon-caret--forward svg {
+    transform: rotate(90deg);
+  }
+
+  [dir='rtl'] .icon-caret--backward svg {
+    transform: rotate(-90deg);
+  }
+
   .header__icon--menu {
     position: initial;
   }
@@ -968,18 +811,13 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 10px 10px 10px 10px;
+    padding: var(--padding-lg);
   }
 
   .header__icon--summary .header-drawer-icon {
     margin: auto;
     width: var(--icon-size-xs);
     height: var(--icon-size-xs);
-  }
-
-  .header__icon--summary .header-drawer-icon--open {
-    width: 20px;
-    height: 20px;
   }
 
   .menu-drawer__featured-content {
@@ -1052,13 +890,18 @@
     width: var(--drawer-width);
     max-width: var(--drawer-max-width);
     z-index: var(--layer-menu-drawer);
-    left: 0;
+    inset-inline-start: 0;
     top: 0;
-    padding: 0;
+
+    /* Inline-start-anchored drawer spans the full physical viewport (viewport-fit=cover); keep its
+       content clear of the status bar, side notch, and home indicator. Subtract the
+       designed menu gutter so link text aligns with the page, not inset twice. */
+    padding-block: var(--safe-area-inset-top) var(--safe-area-inset-bottom);
+    padding-inline: max(0px, calc(var(--safe-area-inset-left) - var(--drawer-padding))) 0;
     background-color: var(--color-background);
     overflow: auto;
     display: flex;
-    border-right: var(--style-border-drawer);
+    border-inline-end: var(--style-border-drawer);
     flex-direction: column;
 
     @media screen and (min-width: 750px) {
@@ -1066,22 +909,11 @@
     }
   }
 
-  .menu-drawer__header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 48px;
-    padding-inline-start: 16px;
-    border-block-end: 1px solid rgb(var(--color-foreground-rgb) / 0.08);
-  }
-
-  .menu-drawer__header-title {
-    color: var(--color-foreground);
-    font-family: var(--menu-top-level-font-family);
-    font-size: 13px;
-    font-weight: var(--menu-top-level-font-weight);
-    line-height: 1;
-    text-transform: uppercase;
+  /* The drawer enters from the inline-start edge: the slide transforms and the
+     physical safe-area notch flip in RTL */
+  [dir='rtl'] .menu-drawer {
+    transform: translateX(100%);
+    padding-inline-start: max(0px, calc(var(--safe-area-inset-right) - var(--drawer-padding)));
   }
 
   /* When opening a submenu we don't want the first-level menu to be scrollable, so we reset the overflow  */
@@ -1092,7 +924,7 @@
   .menu-drawer__backdrop {
     position: fixed;
     top: 0;
-    left: 0;
+    inset-inline-start: 0;
     width: 100vw;
     height: 100dvh;
     backdrop-filter: brightness(0.75);
@@ -1107,7 +939,9 @@
 
   .menu-drawer,
   details[open] > .menu-drawer__submenu {
-    transition: transform var(--drawer-animation-speed) ease, visibility var(--drawer-animation-speed) ease,
+    transition:
+      transform var(--drawer-animation-speed) ease,
+      visibility var(--drawer-animation-speed) ease,
       opacity var(--drawer-animation-speed) ease;
   }
 
@@ -1148,7 +982,6 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    min-height: 48px;
   }
 
   /* Submenu header with a centered, clickable title flanked by the back and
@@ -1161,14 +994,10 @@
   .menu-drawer__title {
     justify-self: center;
     min-width: 0;
-    padding: 12px 16px;
+    padding: var(--padding-md) var(--padding-sm);
     color: var(--color-foreground);
     text-align: center;
     text-decoration: none;
-    font-family: var(--menu-top-level-font-family);
-    font-size: 13px;
-    font-weight: var(--menu-top-level-font-weight);
-    text-transform: uppercase;
     line-height: 1.2;
   }
 
@@ -1182,10 +1011,12 @@
   }
 
   .menu-drawer__menu--grid {
+    --menu-drawer-grid-gap: var(--padding-sm);
+
     display: grid;
     width: 100%;
     grid-template-columns: 1fr 1fr;
-    gap: var(--padding-sm);
+    gap: var(--menu-drawer-grid-gap);
     padding-inline-end: var(--menu-drawer-inline-padding);
     padding-block-start: var(--padding-xs);
   }
@@ -1204,7 +1035,7 @@
   }
 
   .menu-drawer__list-item--divider {
-    border-block-end: 1px solid var(--color-border);
+    border-block-end: 1px solid var(--drawer-divider-color, var(--color-border));
   }
 
   .menu-drawer__list-item--deep:not(.menu-drawer__list-item--divider) .menu-drawer__menu {
@@ -1216,7 +1047,7 @@
   }
 
   .menu-drawer__menu-container--divider {
-    border-block-end: 1px solid var(--color-border);
+    border-block-end: 1px solid var(--drawer-divider-color, var(--color-border));
   }
 
   .menu-drawer__menu > .menu-drawer__list-item {
@@ -1250,20 +1081,17 @@
 
   .menu-drawer__list-item--flat .menu-drawer__menu--childlist {
     width: 100%;
-    padding: 10px 12px;
-    margin-block-start: 8px;
-    border: 1px solid rgb(var(--color-foreground-rgb) / 0.08);
-    border-radius: 14px;
-    background:
-      linear-gradient(135deg, rgb(250 246 255 / 0.94), rgb(244 251 255 / 0.9)),
-      var(--color-background);
-    box-shadow: 0 14px 34px rgb(var(--color-foreground-rgb) / 0.08);
+    padding-inline: 0;
   }
 
   .menu-drawer-container[open] .menu-drawer__animated-element {
     animation: menu-drawer-nav-open var(--drawer-animation-speed) ease-in-out;
     animation-delay: calc(var(--drawer-animation-speed) + (var(--menu-drawer-animation-index) - 1) * 0.1s);
     animation-fill-mode: backwards;
+  }
+
+  [dir='rtl'] .menu-drawer-container[open] .menu-drawer__animated-element {
+    animation-name: menu-drawer-nav-open-rtl;
   }
 
   .menu-drawer__menu accordion-custom .details-content--no-animation {
@@ -1289,7 +1117,7 @@
     font-family: var(--menu-top-level-font-family);
     font-style: var(--menu-top-level-font-style);
     font-weight: var(--menu-top-level-font-weight);
-    font-size: 14px;
+    font-size: var(--menu-top-level-font-size);
     line-height: var(--menu-top-level-font-line-height);
     text-transform: var(--menu-top-level-font-case);
     color: var(--menu-top-level-font-color);
@@ -1304,7 +1132,7 @@
     font-family: var(--menu-parent-font-family);
     font-style: var(--menu-parent-font-style);
     font-weight: var(--menu-parent-font-weight);
-    font-size: 14px;
+    font-size: var(--menu-parent-font-size);
     line-height: var(--menu-parent-font-line-height);
     text-transform: var(--menu-parent-font-case);
     color: var(--menu-parent-font-color);
@@ -1318,18 +1146,13 @@
     font-family: var(--menu-child-font-family);
     font-style: var(--menu-child-font-style);
     font-weight: var(--menu-child-font-weight);
-    font-size: 14px;
+    font-size: var(--menu-child-font-size);
     line-height: var(--menu-child-font-line-height);
     text-transform: var(--menu-child-font-case);
     color: var(--menu-child-font-color);
-    border-radius: 10px;
-    padding: 9px 12px;
-    transition: color 180ms ease, background-color 180ms ease, transform 180ms ease;
 
     &:hover {
       color: var(--menu-child-font-color);
-      background-color: rgb(var(--color-foreground-rgb) / 0.05);
-      transform: translateX(3px);
     }
   }
 
@@ -1381,53 +1204,48 @@
     object-fit: cover;
   }
 
-  /* Fix alignment for collection image mode links without images in drawer */
-
-  /* Target menu items in grids that have images */
+  /* In a collection image grid, a link without an image (a page, a search or a blog link)
+     falls back to a text link with no empty image box. It keeps the minimum touch target, with
+     its text at the bottom */
   .menu-drawer__menu--grid:has(.menu-drawer__link-image) .menu-drawer__menu-item:not(:has(> .menu-drawer__link-image)) {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    justify-content: flex-start;
+    justify-content: flex-end;
     row-gap: var(--padding-3xs);
-    padding: 0;
+    min-height: var(--minimum-touch-target);
+    padding-block: var(--menu-drawer-grid-gap) 0;
+    padding-inline: 0;
   }
 
+  /* A text link row spans the whole grid and is as high as its link */
+  .menu-drawer__menu--grid:has(.menu-drawer__link-image) > .menu-drawer__list-item:not(:has(.menu-drawer__link-image)) {
+    grid-column: 1 / -1;
+    min-height: auto;
+  }
+
+  /* A text link row after another row moves up over the grid gap, which the link's top padding
+     replaces. Then the space above each text link is the same, below an image label or another
+     text link, and the touch targets do not overlap */
   .menu-drawer__menu--grid:has(.menu-drawer__link-image)
-    .menu-drawer__menu-item:not(:has(> .menu-drawer__link-image))::before {
-    content: '';
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background-color: var(--color-foreground-muted);
-    opacity: 0.1;
-    border-radius: var(--menu-image-border-radius);
+    > .menu-drawer__list-item:not(:has(.menu-drawer__link-image), :first-child) {
+    margin-block-start: calc(-1 * var(--menu-drawer-grid-gap));
   }
 
   .menu-drawer__close-button {
     position: relative;
-    right: auto;
+    inset-inline-end: auto;
     top: auto;
     width: fit-content;
     height: fit-content;
     color: inherit;
-    padding: 12px 16px;
-    transition: color 180ms ease, transform 180ms ease;
+    padding: var(--padding-lg);
   }
 
-  .menu-drawer__close-button .header-drawer-icon--close {
-    width: 20px;
-    height: 20px;
-    transition: transform 220ms ease;
-  }
-
-  .menu-drawer__close-button:hover {
-    color: #8a148f;
-    transform: scale(1.06);
-  }
-
-  .menu-drawer__close-button:hover .header-drawer-icon--close {
-    transform: rotate(90deg);
+  /* Match the specificity of the base [dir='rtl'] .close-button safe-area rule so
+     the relatively positioned drawer button keeps inset-inline-end: auto in RTL */
+  [dir='rtl'] .menu-drawer__close-button {
+    inset-inline-end: auto;
   }
 
   .menu-drawer__back-button {
@@ -1438,7 +1256,7 @@
     align-items: center;
     color: var(--color-foreground);
     background-color: transparent;
-    text-align: left;
+    text-align: start;
     text-decoration: none;
     white-space: nowrap;
     overflow-x: hidden;
@@ -1482,7 +1300,7 @@
     padding-inline-start: 0;
 
     .localization-form__select {
-      text-align: left;
+      text-align: start;
     }
   }
 
@@ -1493,61 +1311,6 @@
     padding-block: var(--padding-lg);
     padding-inline-start: var(--padding-xl);
     flex-shrink: 0;
-  }
-
-  .menu-drawer__menu-item > .icon-plus {
-    width: 24px;
-    height: 24px;
-    margin-inline-start: 8px;
-    padding: 0;
-    border-radius: 999px;
-    color: #8a148f;
-    background: linear-gradient(135deg, rgb(250 240 255), rgb(244 251 255));
-    box-shadow: 0 6px 16px rgb(138 20 143 / 0.12);
-    position: relative;
-    transition: color 180ms ease, background 180ms ease, box-shadow 180ms ease, transform 180ms ease;
-  }
-
-  .menu-drawer__menu-item > .icon-plus svg {
-    display: none;
-  }
-
-  .menu-drawer__menu-item > .icon-plus::before,
-  .menu-drawer__menu-item > .icon-plus::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 9px;
-    height: 2px;
-    border-radius: 999px;
-    background: currentColor;
-    transition: transform 220ms ease;
-  }
-
-  .menu-drawer__menu-item > .icon-plus::before {
-    transform: translate(-82%, -50%) rotate(45deg);
-  }
-
-  .menu-drawer__menu-item > .icon-plus::after {
-    transform: translate(-18%, -50%) rotate(-45deg);
-  }
-
-  .menu-drawer__menu-item:hover > .icon-plus {
-    color: #6d0f72;
-    background: linear-gradient(135deg, rgb(246 229 255), rgb(235 248 255));
-    box-shadow: 0 8px 20px rgb(138 20 143 / 0.18);
-    transform: translateY(-1px);
-  }
-
-  details[open] > summary .menu-drawer__menu-item > .icon-plus::before,
-  details[open] > summary.menu-drawer__menu-item > .icon-plus::before {
-    transform: translate(-82%, -50%) rotate(-45deg);
-  }
-
-  details[open] > summary .menu-drawer__menu-item > .icon-plus::after,
-  details[open] > summary.menu-drawer__menu-item > .icon-plus::after {
-    transform: translate(-18%, -50%) rotate(45deg);
   }
 
   .menu-drawer__list-item--divider .menu-drawer__menu-item > .svg-wrapper {
@@ -1564,7 +1327,12 @@
     width: 100%;
     top: 0;
     height: 100dvh;
-    left: 0;
+    inset-inline-start: 0;
+
+    /* Submenus are absolutely positioned so they bypass the drawer's safe-area padding;
+       apply the same insets directly */
+    padding-block: var(--safe-area-inset-top) var(--safe-area-inset-bottom);
+    padding-inline: max(0px, calc(var(--safe-area-inset-left) - var(--drawer-padding))) 0;
     background-color: var(--color-background);
     z-index: var(--layer-flat);
     transform: translateX(-5%);
@@ -1573,8 +1341,13 @@
     opacity: 0;
   }
 
+  [dir='rtl'] .menu-drawer__submenu {
+    transform: translateX(5%);
+    padding-inline-start: max(0px, calc(var(--safe-area-inset-right) - var(--drawer-padding)));
+  }
+
   .menu-drawer__back-button > .svg-wrapper {
-    margin-right: var(--padding-md);
+    margin-inline-end: var(--padding-md);
     width: var(--icon-size-xs);
     height: var(--icon-size-xs);
   }
@@ -1605,8 +1378,8 @@
   .menu-drawer__account shop-user-avatar {
     --shop-avatar-size: 2.4rem;
 
-    margin-right: 0.55rem;
-    margin-left: -0.45rem;
+    margin-inline-end: 0.55rem;
+    margin-inline-start: -0.45rem;
   }
 
   .menu-drawer__link-image,
@@ -1621,6 +1394,20 @@
       visibility: hidden;
       opacity: 0;
       transform: translateX(-0.5rem);
+    }
+
+    100% {
+      visibility: visible;
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes menu-drawer-nav-open-rtl {
+    0% {
+      visibility: hidden;
+      opacity: 0;
+      transform: translateX(0.5rem);
     }
 
     100% {
@@ -1683,7 +1470,8 @@
     width: fit-content;
     height: fit-content;
     margin: 0;
-    padding: var(--padding-xl) var(--padding-xl) var(--padding-xl) var(--padding-xs);
+    padding-block: var(--padding-xl);
+    padding-inline: var(--padding-xs) var(--padding-xl);
   }
 
   .menu-drawer__localization:not(drawer-localization-component) .language-selector {
@@ -1750,371 +1538,14 @@
 
   .drawer-localization .language-selector .svg-wrapper.icon-caret {
     transform: translateY(-50%) rotate(0deg);
-    right: 20px;
+    inset-inline-end: 20px;
+  }
+
+  [dir='rtl'] .drawer-localization .language-selector .svg-wrapper.icon-caret {
+    right: auto; /* stylelint-disable-line csstools/use-logical -- clearing an un-converted physical right in RTL */
   }
 
   .drawer-localization .language-selector .svg-wrapper.icon-caret svg {
     transform: none;
-  }
-
-  .menu-drawer--gemora {
-    --drawer-width: min(93vw, 340px);
-    --drawer-max-width: 340px;
-    padding: 14px 12px 16px;
-    color: var(--color-foreground);
-    background:
-      radial-gradient(circle at 85% 14%, rgb(196 154 108 / 0.12), transparent 28%),
-      linear-gradient(135deg, #fffaf5, #ffffff 52%, #fff7f1);
-    border-right: 0;
-    box-shadow: 18px 0 42px rgb(37 24 17 / 0.18);
-  }
-
-  .menu-drawer--gemora .menu-drawer__header {
-    min-height: 38px;
-    padding: 0 2px 12px;
-    border-block-end: 0;
-  }
-
-  .gemora-mobile-drawer-brand {
-    display: flex;
-    min-width: 0;
-    align-items: center;
-    gap: 9px;
-    color: #2e2722;
-  }
-
-  .gemora-mobile-drawer-brand__logo {
-    display: block;
-    width: auto;
-    max-width: 156px;
-    height: auto;
-    max-height: 42px;
-    object-fit: contain;
-  }
-
-  .gemora-mobile-drawer-brand__mark {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    color: #9a6734;
-    font-size: 24px;
-  }
-
-  .gemora-mobile-drawer-brand__text {
-    display: grid;
-    min-width: 0;
-    gap: 2px;
-    line-height: 1;
-  }
-
-  .gemora-mobile-drawer-brand__title {
-    font-family: var(--font-heading--family);
-    font-size: 18px;
-    font-weight: 600;
-    letter-spacing: 0;
-    text-transform: uppercase;
-  }
-
-  .gemora-mobile-drawer-brand__subtitle {
-    font-size: 7px;
-    font-weight: 600;
-    letter-spacing: 0;
-    text-transform: uppercase;
-    color: #9a6734;
-  }
-
-  .menu-drawer--gemora .menu-drawer__close-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    padding: 0;
-    color: #352c27;
-    font-size: 18px;
-    border-radius: 999px;
-    background: transparent;
-  }
-
-  .menu-drawer--gemora .menu-drawer__navigation {
-    padding: 0;
-  }
-
-  .menu-drawer--gemora .menu-drawer__menu.has-submenu {
-    display: grid;
-    gap: 8px;
-    margin: 0;
-    padding: 0 2px;
-  }
-
-  .menu-drawer--gemora .menu-drawer__menu > .menu-drawer__list-item {
-    min-height: 0;
-  }
-
-  .menu-drawer--gemora .menu-drawer__list-item--flat {
-    margin-block-end: 0;
-  }
-
-  .menu-drawer--gemora .gemora-mobile-drawer__item {
-    min-height: 54px;
-    padding: 0;
-    border-radius: var(--gemora-mobile-card-radius, 8px);
-    color: var(--gemora-mobile-text-color, #2d2926);
-    overflow: hidden;
-  }
-
-  .menu-drawer--gemora .gemora-mobile-drawer-card {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    min-height: 54px;
-    padding: 0 16px;
-    isolation: isolate;
-    background:
-      var(--gemora-mobile-card-image, none) right 12px bottom / auto 58px no-repeat,
-      linear-gradient(90deg, var(--gemora-mobile-card-background), rgb(255 255 255 / 0.72));
-  }
-
-  .menu-drawer--gemora .gemora-mobile-drawer-card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background: linear-gradient(
-      90deg,
-      rgb(255 255 255 / 0.86),
-      rgb(255 255 255 / 0.92) 55%,
-      rgb(255 255 255 / 0.42) 72%,
-      transparent 88%
-    );
-  }
-
-  .menu-drawer--gemora .gemora-mobile-drawer-card__content {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    min-width: 0;
-    max-width: calc(100% - 82px);
-    gap: 15px;
-  }
-
-  .menu-drawer--gemora .gemora-mobile-drawer-card__icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 18px;
-    height: 18px;
-    flex: 0 0 18px;
-    color: var(--gemora-mobile-icon-color, #8a5d34);
-    font-size: 18px;
-    line-height: 1;
-  }
-
-  .menu-drawer--gemora .gemora-mobile-drawer-card__content .menu-drawer__menu-item-text {
-    min-width: 0;
-    color: inherit;
-    font-family: var(--font-heading--family);
-    font-size: var(--gemora-mobile-font-size, 14px);
-    font-weight: 600;
-    line-height: 1.2;
-    text-transform: none;
-  }
-
-  .menu-drawer--gemora .gemora-mobile-drawer-card__action {
-    position: relative;
-    z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 22px;
-    height: 22px;
-    margin-inline-start: auto;
-    color: currentColor;
-    font-size: 12px;
-  }
-
-  .menu-drawer--gemora .menu-drawer__utility-links {
-    margin: auto 0 0;
-    padding: 0 2px;
-  }
-
-  .menu-drawer--gemora .menu-drawer__submenu {
-    transform: translateX(-100%);
-    background:
-      radial-gradient(circle at 85% 14%, rgb(196 154 108 / 0.12), transparent 28%),
-      linear-gradient(135deg, #fffaf5, #ffffff 52%, #fff7f1);
-  }
-
-  .menu-drawer--gemora .menu-drawer__inner-submenu {
-    padding: 14px 12px 16px;
-  }
-
-  .menu-drawer--gemora .gemora-mobile-submenu-banner {
-    position: relative;
-    display: grid;
-    grid-template-columns: 36px minmax(0, 1fr);
-    align-items: center;
-    min-height: 58px;
-    margin-block-end: 10px;
-    padding: 8px;
-    color: var(--gemora-mobile-text-color, #2d2926);
-    border-radius: 16px;
-    overflow: hidden;
-    background:
-      var(--gemora-submenu-banner-image, none) right 12px center / auto 58px no-repeat,
-      linear-gradient(90deg, var(--gemora-submenu-banner-background), #ffffff 58%, rgb(255 255 255 / 0.72));
-  }
-
-  .menu-drawer--gemora .gemora-mobile-submenu-banner::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background: linear-gradient(
-      90deg,
-      rgb(255 255 255 / 0.98),
-      rgb(255 255 255 / 0.94) 44%,
-      rgb(255 255 255 / 0.52) 62%,
-      transparent 82%
-    );
-  }
-
-  .menu-drawer--gemora .gemora-mobile-submenu-banner__button,
-  .menu-drawer--gemora .gemora-mobile-submenu-banner .menu-drawer__back-button,
-  .menu-drawer--gemora .gemora-mobile-submenu-banner .menu-drawer__close-button {
-    position: relative;
-    z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    padding: 0;
-    color: #2d2926;
-    font-size: 18px;
-    border-radius: 999px;
-    background: rgb(255 255 255 / 0.82);
-    box-shadow: none;
-  }
-
-  .menu-drawer--gemora .gemora-mobile-submenu-banner__title {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    gap: 4px;
-    justify-self: start;
-    max-width: 138px;
-    padding: 0 8px;
-    color: inherit;
-    text-align: left;
-    text-decoration: none;
-  }
-
-  .menu-drawer--gemora .gemora-mobile-submenu-banner__heading {
-    font-family: var(--font-heading--family);
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 0.96;
-    overflow-wrap: anywhere;
-  }
-
-  .menu-drawer--gemora .gemora-mobile-submenu-banner__subtitle {
-    font-size: 8px;
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: 0;
-    text-transform: uppercase;
-    color: rgb(45 41 38 / 0.48);
-  }
-
-  .menu-drawer--gemora .gemora-mobile-submenu {
-    display: grid;
-    flex-grow: 0;
-    align-content: start;
-    gap: 7px;
-    padding: 0 2px;
-  }
-
-  .menu-drawer--gemora .gemora-mobile-submenu .menu-drawer__list-item,
-  .menu-drawer--gemora .menu-drawer__submenu .menu-drawer__list-item {
-    display: block;
-    min-height: 0;
-    margin: 0;
-  }
-
-  .menu-drawer--gemora .menu-drawer__menu--childlist.gemora-mobile-submenu,
-  .menu-drawer--gemora .menu-drawer__menu--grandchildlist {
-    margin: 0;
-  }
-
-  .menu-drawer--gemora .gemora-mobile-submenu__item {
-    min-height: 46px;
-    padding: 0;
-    border-radius: var(--gemora-mobile-submenu-card-radius, 8px);
-    color: var(--gemora-mobile-submenu-text-color, #2d2926);
-    background: transparent;
-    overflow: hidden;
-  }
-
-  .menu-drawer--gemora .gemora-mobile-submenu-card {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    min-height: 46px;
-    gap: 12px;
-    padding: 6px 12px;
-    background: linear-gradient(90deg, var(--gemora-mobile-submenu-background), rgb(255 255 255 / 0.8));
-  }
-
-  .menu-drawer--gemora .gemora-mobile-submenu-card__icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: var(--gemora-mobile-submenu-icon-size, 34px);
-    height: var(--gemora-mobile-submenu-icon-size, 34px);
-    max-width: var(--gemora-mobile-submenu-icon-size, 34px);
-    max-height: var(--gemora-mobile-submenu-icon-size, 34px);
-    flex: 0 0 var(--gemora-mobile-submenu-icon-size, 34px);
-    color: var(--gemora-mobile-submenu-icon-color, #8a5d34);
-    font-size: 18px;
-    overflow: hidden;
-  }
-
-  .menu-drawer--gemora .gemora-mobile-submenu-card__icon img {
-    display: block;
-    width: var(--gemora-mobile-submenu-icon-size, 34px) !important;
-    height: var(--gemora-mobile-submenu-icon-size, 34px) !important;
-    max-width: 100% !important;
-    max-height: 100% !important;
-    aspect-ratio: 1 / 1;
-    object-fit: contain;
-  }
-
-  .menu-drawer--gemora .gemora-mobile-submenu-card .menu-drawer__menu-item-text {
-    min-width: 0;
-    color: inherit;
-    font-family: var(--font-heading--family);
-    font-size: var(--gemora-mobile-submenu-font-size, 14px);
-    font-weight: 600;
-    line-height: 1.2;
-    text-transform: capitalize;
-    white-space: normal;
-  }
-
-  .menu-drawer--gemora .gemora-mobile-submenu-card__action {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 20px;
-    height: 20px;
-    margin-inline-start: auto;
-    font-size: 12px;
   }
 {% endstylesheet %}

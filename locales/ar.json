@@ -8,44 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "customer_profile": {
-    "description": "Your personal details and saved addresses, all in one place.",
-    "personal_details": "Personal details",
-    "edit_profile": "Edit profile",
-    "addresses": "Addresses",
-    "manage_addresses": "Manage addresses",
-    "no_address": "You have not added an address yet.",
-    "sign_in_heading": "Welcome to your account",
-    "sign_in_message": "Sign in to view your personal details and saved addresses."
-  },
-  "gemstone_search": {
-    "breadcrumb": "Breadcrumb",
-    "home": "Home",
-    "heading": "Search results for",
-    "summary": "Showing {{ count }} results related to “{{ terms }}”",
-    "count": "{{ count }} products found",
-    "filters": "Filter results",
-    "availability": "Availability",
-    "type": "Gemstone type",
-    "weight": "Carat weight",
-    "shape": "Shape",
-    "color": "Color",
-    "price": "Price range",
-    "min_price": "Minimum price",
-    "max_price": "Maximum price",
-    "sort": "Sort by:",
-    "relevance": "Relevance",
-    "price_ascending": "Price: low to high",
-    "price_descending": "Price: high to low",
-    "title_ascending": "Name: A to Z",
-    "grid_view": "Grid view",
-    "list_view": "List view",
-    "in_stock": "In stock",
-    "out_of_stock": "Out of stock",
-    "carat_unit": "ct",
-    "empty": "No products match your search and filters.",
-    "page_filters": "Filters apply to products on this page. Use pagination to browse more search results."
-  },
   "accessibility": {
     "account": "الحساب",
     "active_filters": "عوامل التصفية النشطة:",
@@ -106,7 +68,16 @@
       "many": "تم تطبيق {{ count }} من عوامل التصفية",
       "two": "تم تطبيق {{ count }} من عوامل التصفية",
       "zero": "تم تطبيق {{ count }} من عوامل التصفية"
-    }
+    },
+    "link_to_product": "المنتج: {{ title }}",
+    "link_to_blog": "المدونة: {{ title }}",
+    "link_to_page": "الصفحة: {{ title }}",
+    "link_to_article": "المقال: {{ title }}",
+    "link_to_policy": "السياسة: {{ title }}",
+    "link_to_home": "الصفحة الرئيسية",
+    "link_to_catalog": "جميع المنتجات",
+    "link_to_collections": "جميع المجموعات",
+    "link_to_collection": "المجموعة: {{ title }}"
   },
   "actions": {
     "add": "إضافة",
@@ -174,15 +145,6 @@
     "sold_out": "نفد المخزون",
     "payment_methods": "طرق الدفع",
     "slider_label": "شريط التمرير"
-  },
-  "collection_hero": {
-    "breadcrumb_label": "Collection breadcrumb",
-    "home": "Home",
-    "gemstones": "Gemstones",
-    "trust_points_label": "Collection assurances",
-    "trust_natural": "Natural Gemstones",
-    "trust_certified": "Certified Quality",
-    "trust_shipping": "Worldwide Shipping"
   },
   "blogs": {
     "article": {
@@ -374,13 +336,32 @@
       "zero": "{{ count }} من المنتجات"
     },
     "items_added_to_cart": {
-      "one": "تمت إضافة عنصر واحد إلى سلة التسوق",
+      "one": "تمت إضافة {{ count }} قطعة إلى السلة",
       "other": "تمت إضافة {{ count }} من العناصر إلى سلة التسوق",
       "few": "تمت إضافة {{ count }} من العناصر إلى سلة التسوق",
       "many": "تمت إضافة {{ count }} من العناصر إلى سلة التسوق",
       "two": "تمت إضافة {{ count }} من العناصر إلى سلة التسوق",
       "zero": "تمت إضافة {{ count }} من العناصر إلى سلة التسوق"
-    }
+    },
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_with_fees_html": "الرسوم الجمركية والضرائب مشمولة. تُحسب الخصومات والرسوم و<a href=\"{{ link }}\">الشحن</a> عند الدفع.",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "الرسوم الجمركية والضرائب مشمولة. تُحسب الرسوم والشحن عند الدفع.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_with_fees": "الرسوم الجمركية والضرائب مشمولة. تُحسب الخصومات والرسوم والشحن عند الدفع.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts_with_fees": "الرسوم الجمركية والضرائب مشمولة. تُحسب الرسوم والشحن عند الدفع.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "الرسوم الجمركية مشمولة. تُحسب الضرائب والخصومات والرسوم و<a href=\"{{ link }}\">الشحن</a> عند الدفع.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "الرسوم الجمركية مشمولة. تُحسب الرسوم والشحن عند الدفع.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "الرسوم الجمركية مشمولة. تُحسب الضرائب والخصومات والرسوم والشحن عند الدفع.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "الرسوم الجمركية مشمولة. تُحسب الرسوم والشحن عند الدفع.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "تُحسب الضرائب والخصومات والرسوم و<a href=\"{{ link }}\">الشحن</a> عند الدفع.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "تُحسب الضرائب والرسوم و<a href=\"{{ link }}\">الشحن</a> عند الدفع.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "تُحسب الضرائب والخصومات والرسوم والشحن عند الدفع.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "تُحسب الضرائب والرسوم والشحن عند الدفع.",
+    "taxes_included_shipping_at_checkout_with_policy_with_fees_html": "الضرائب مشمولة. تُحسب الخصومات والرسوم و<a href=\"{{ link }}\">الشحن</a> عند الدفع.",
+    "taxes_included_shipping_at_checkout_without_policy_with_fees": "الضرائب مشمولة. تُحسب الخصومات والرسوم والشحن عند الدفع.",
+    "in_store_available": "متوفر في المتجر",
+    "in_store_also_available": "يُباع أيضًا في المتجر — يمكنك الشراء من هنا شخصيًا",
+    "in_store_only": "اشترِ شخصيًا من هذا المتجر. خدمة استلام الطلب غير متوفرة هنا.",
+    "in_store_available_at_html": "متوفر في <b>{{ location }}</b>",
+    "items_added_to_cart_single": "تمت إضافة عنصر واحد إلى سلة التسوق"
   },
   "fields": {
     "separator": "إلى"
@@ -394,9 +375,9 @@
       "add_to_apple_wallet": "الإضافة إلى Apple Wallet",
       "qr_image_alt": "رمز QR — امسحه ضوئيًا لاسترداد بطاقة الهدايا",
       "copy_code": "نسخ كود بطاقة الهدايا",
-      "expiration_date": "تنتهي الصلاحية في {{ expires_on }}",
       "copy_code_success": "تم نسخ الكود بنجاح",
-      "expired": "منتهية الصلاحية"
+      "expired": "منتهية الصلاحية",
+      "expiration_date_html": "ينتهي في <bdi>{{ expires_on }}</bdi>"
     }
   },
   "placeholders": {
@@ -411,27 +392,6 @@
     "blog_post_description": "مقتطف من محتوى منشور المدونة الخاص بك"
   },
   "products": {
-    "gemstone": {
-      "quick_specs": "Gemstone quick specifications",
-      "shape": "Shape",
-      "color": "Color",
-      "carat_weight": "Carat weight",
-      "specifications": "Specifications",
-      "stone_type": "Stone type",
-      "group": "Group",
-      "weight": "Weight",
-      "dimensions": "Dimensions",
-      "shape_cut": "Shape / Cut",
-      "origin_treatment": "Origin & treatment",
-      "origin": "Origin",
-      "treatment": "Treatment",
-      "certification": "Certification",
-      "certification_status": "Certification status",
-      "laboratory": "Laboratory",
-      "certificate_number": "Certificate number",
-      "certificate_file": "Certificate file",
-      "view_certificate": "View certificate"
-    },
     "product": {
       "add_to_cart": "إضافة إلى سلة التسوق",
       "adding_to_cart": "جاري الإضافة...",

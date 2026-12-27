@@ -8,44 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "customer_profile": {
-    "description": "Your personal details and saved addresses, all in one place.",
-    "personal_details": "Personal details",
-    "edit_profile": "Edit profile",
-    "addresses": "Addresses",
-    "manage_addresses": "Manage addresses",
-    "no_address": "You have not added an address yet.",
-    "sign_in_heading": "Welcome to your account",
-    "sign_in_message": "Sign in to view your personal details and saved addresses."
-  },
-  "gemstone_search": {
-    "breadcrumb": "Breadcrumb",
-    "home": "Home",
-    "heading": "Search results for",
-    "summary": "Showing {{ count }} results related to “{{ terms }}”",
-    "count": "{{ count }} products found",
-    "filters": "Filter results",
-    "availability": "Availability",
-    "type": "Gemstone type",
-    "weight": "Carat weight",
-    "shape": "Shape",
-    "color": "Color",
-    "price": "Price range",
-    "min_price": "Minimum price",
-    "max_price": "Maximum price",
-    "sort": "Sort by:",
-    "relevance": "Relevance",
-    "price_ascending": "Price: low to high",
-    "price_descending": "Price: high to low",
-    "title_ascending": "Name: A to Z",
-    "grid_view": "Grid view",
-    "list_view": "List view",
-    "in_stock": "In stock",
-    "out_of_stock": "Out of stock",
-    "carat_unit": "ct",
-    "empty": "No products match your search and filters.",
-    "page_filters": "Filters apply to products on this page. Use pagination to browse more search results."
-  },
   "blocks": {
     "load_video": "동영상 로드: {{ description }}",
     "sold_out": "품절",
@@ -122,7 +84,16 @@
     "search_suggestions_available": "\"{{ query }}\"에 대한 검색 제안이 있습니다",
     "price_filter_low": "낮은 가격",
     "price_filter_high": "높은 가격",
-    "view_disclosure_information_for_product": "{{ product_title }}에 대한 고지 정보 보기"
+    "view_disclosure_information_for_product": "{{ product_title }}에 대한 고지 정보 보기",
+    "link_to_product": "제품: {{ title }}",
+    "link_to_blog": "블로그: {{ title }}",
+    "link_to_page": "페이지: {{ title }}",
+    "link_to_article": "게시물: {{ title }}",
+    "link_to_policy": "정책: {{ title }}",
+    "link_to_home": "홈",
+    "link_to_catalog": "모든 제품",
+    "link_to_collections": "모든 컬렉션",
+    "link_to_collection": "컬렉션: {{ title }}"
   },
   "actions": {
     "add_to_cart": "카트에 추가",
@@ -318,12 +289,31 @@
     "view_cart": "카트 보기",
     "your_cart": "카트",
     "items_added_to_cart": {
-      "one": "카트에 1개 품목이 추가됨",
+      "one": "카트에 품목 {{ count }}개 추가됨",
       "other": "카트에 {{ count }}개 품목이 추가됨"
     },
     "item_count_cutoff": "{{ count }}개 이상의 품목",
     "quick_order_list": "빠른 주문 목록",
-    "product_disclosures": "제품 고지 사항"
+    "product_disclosures": "제품 고지 사항",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_with_fees_html": "관세 및 세금 포함. 할인, 수수료, <a href=\"{{ link }}\">배송</a>은 체크아웃 시 계산됩니다.",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "관세 및 세금 포함. 수수료 및 배송은 체크아웃 시 계산됩니다.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_with_fees": "관세 및 세금 포함. 할인, 수수료, 배송은 체크아웃 시 계산됩니다.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts_with_fees": "관세 및 세금 포함. 수수료 및 배송은 체크아웃 시 계산됩니다.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "관세 포함. 세금, 할인, 수수료, <a href=\"{{ link }}\">배송</a>은 체크아웃 시 계산됩니다.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "관세 포함. 수수료 및 배송은 체크아웃 시 계산됩니다.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "관세 포함. 세금, 할인, 수수료, 배송은 체크아웃 시 계산됩니다.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "관세 포함. 수수료 및 배송은 체크아웃 시 계산됩니다.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "세금, 할인, 수수료, <a href=\"{{ link }}\">배송</a>은 체크아웃 시 계산됩니다.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "세금, 수수료, <a href=\"{{ link }}\">배송</a>은 체크아웃 시 계산됩니다.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "세금, 할인, 수수료, 배송은 체크아웃 시 계산됩니다.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "세금, 수수료, 배송은 체크아웃 시 계산됩니다.",
+    "taxes_included_shipping_at_checkout_with_policy_with_fees_html": "세금 포함. 할인, 수수료, <a href=\"{{ link }}\">배송</a>은 체크아웃 시 계산됩니다.",
+    "taxes_included_shipping_at_checkout_without_policy_with_fees": "세금 포함. 할인, 수수료, 배송은 체크아웃 시 계산됩니다.",
+    "in_store_available": "스토어에 재고 있음",
+    "in_store_also_available": "스토어에서도 판매 중 — 이곳에서 직접 구매할 수 있습니다",
+    "in_store_only": "이 스토어에서 직접 구매하십시오. 이곳에서는 픽업을 제공하지 않습니다.",
+    "in_store_available_at_html": "<b>{{ location }}</b>에 재고 있음",
+    "items_added_to_cart_single": "카트에 1개 품목이 추가됨"
   },
   "gift_cards": {
     "issued": {
@@ -334,9 +324,9 @@
       "add_to_apple_wallet": "Apple Wallet에 추가",
       "qr_image_alt": "QR 코드 — 스캔하여 기프트 카드 사용",
       "copy_code": "기프트 카드 코드 복사",
-      "expiration_date": "만료: {{ expires_on }}",
       "copy_code_success": "코드 복사 완료",
-      "expired": "만료됨"
+      "expired": "만료됨",
+      "expiration_date_html": "<bdi>{{ expires_on }}</bdi> 만료"
     }
   },
   "placeholders": {
@@ -351,27 +341,6 @@
     "blog_post_description": "블로그 게시물 콘텐츠의 요약"
   },
   "products": {
-    "gemstone": {
-      "quick_specs": "Gemstone quick specifications",
-      "shape": "Shape",
-      "color": "Color",
-      "carat_weight": "Carat weight",
-      "specifications": "Specifications",
-      "stone_type": "Stone type",
-      "group": "Group",
-      "weight": "Weight",
-      "dimensions": "Dimensions",
-      "shape_cut": "Shape / Cut",
-      "origin_treatment": "Origin & treatment",
-      "origin": "Origin",
-      "treatment": "Treatment",
-      "certification": "Certification",
-      "certification_status": "Certification status",
-      "laboratory": "Laboratory",
-      "certificate_number": "Certificate number",
-      "certificate_file": "Certificate file",
-      "view_certificate": "View certificate"
-    },
     "product": {
       "add_to_cart": "카트에 추가",
       "added_to_cart": "카트에 추가됨",
@@ -391,15 +360,6 @@
   },
   "fields": {
     "separator": "~"
-  },
-  "collection_hero": {
-    "breadcrumb_label": "Collection breadcrumb",
-    "home": "Home",
-    "gemstones": "Gemstones",
-    "trust_points_label": "Collection assurances",
-    "trust_natural": "Natural Gemstones",
-    "trust_certified": "Certified Quality",
-    "trust_shipping": "Worldwide Shipping"
   },
   "blogs": {
     "article": {

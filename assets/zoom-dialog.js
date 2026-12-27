@@ -7,8 +7,11 @@ import {
   debounce,
   preloadImage,
   isLowPowerDevice,
+  lockScroll,
+  unlockScroll,
 } from '@theme/utilities';
 import { scrollIntoView } from '@theme/scrolling';
+import { getScrollTop, scrollTo } from '@theme/scroll-container';
 import { ZoomMediaSelectedEvent } from '@theme/events';
 import { DialogCloseEvent } from '@theme/dialog';
 /**
@@ -26,14 +29,56 @@ export class ZoomDialog extends Component {
 
   #highResImagesLoaded = /** @type {Set<string>} */ (new Set());
 
+  /** Whether this dialog holds the page scroll lock. */
+  #pageScrollLocked = false;
+
+  /** The page scroll position when the dialog opened, restored when it closes. */
+  #previousScrollTop = 0;
+
   connectedCallback() {
     super.connectedCallback();
     this.refs.dialog.addEventListener('scroll', this.handleScroll);
+    this.refs.dialog.addEventListener('close', this.#onDialogClose);
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
     this.refs.dialog.removeEventListener('scroll', this.handleScroll);
+    this.refs.dialog.removeEventListener('close', this.#onDialogClose);
+    unlockScroll(this.refs.dialog);
+    this.#pageScrollLocked = false;
+  }
+
+  /**
+   * Unlocks the page and announces the close on `window` however the dialog closed,
+   * including the browser closing it on a close request such as the Android Back button.
+   */
+  #onDialogClose = () => {
+    this.#unlockPageScroll();
+    window.dispatchEvent(new DialogCloseEvent());
+  };
+
+  /**
+   * Locks the page behind the dialog, so the page scrollbar cannot move it while the dialog is open.
+   */
+  #lockPageScroll() {
+    if (this.#pageScrollLocked) return;
+
+    this.#pageScrollLocked = true;
+    this.#previousScrollTop = getScrollTop();
+    lockScroll(this.refs.dialog);
+  }
+
+  /**
+   * Unlocks the page and puts it back where it was when the dialog opened, because the lock
+   * can change the page width and clamp its scroll position.
+   */
+  #unlockPageScroll() {
+    if (!this.#pageScrollLocked) return;
+
+    this.#pageScrollLocked = false;
+    unlockScroll(this.refs.dialog);
+    scrollTo({ top: this.#previousScrollTop, behavior: 'instant' });
   }
 
   /**
@@ -50,6 +95,7 @@ export class ZoomDialog extends Component {
     const targetThumbnail = thumbnails.children[index];
 
     const open = () => {
+      this.#lockPageScroll();
       dialog.showModal();
 
       for (const target of [targetThumbnail, targetImage]) {
@@ -181,8 +227,8 @@ export class ZoomDialog extends Component {
 
   closeDialog() {
     const { dialog } = this.refs;
+    this.#unlockPageScroll();
     dialog.close();
-    window.dispatchEvent(new DialogCloseEvent());
   }
 
   /**

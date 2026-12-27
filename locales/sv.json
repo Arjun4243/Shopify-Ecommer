@@ -8,44 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "customer_profile": {
-    "description": "Your personal details and saved addresses, all in one place.",
-    "personal_details": "Personal details",
-    "edit_profile": "Edit profile",
-    "addresses": "Addresses",
-    "manage_addresses": "Manage addresses",
-    "no_address": "You have not added an address yet.",
-    "sign_in_heading": "Welcome to your account",
-    "sign_in_message": "Sign in to view your personal details and saved addresses."
-  },
-  "gemstone_search": {
-    "breadcrumb": "Breadcrumb",
-    "home": "Home",
-    "heading": "Search results for",
-    "summary": "Showing {{ count }} results related to “{{ terms }}”",
-    "count": "{{ count }} products found",
-    "filters": "Filter results",
-    "availability": "Availability",
-    "type": "Gemstone type",
-    "weight": "Carat weight",
-    "shape": "Shape",
-    "color": "Color",
-    "price": "Price range",
-    "min_price": "Minimum price",
-    "max_price": "Maximum price",
-    "sort": "Sort by:",
-    "relevance": "Relevance",
-    "price_ascending": "Price: low to high",
-    "price_descending": "Price: high to low",
-    "title_ascending": "Name: A to Z",
-    "grid_view": "Grid view",
-    "list_view": "List view",
-    "in_stock": "In stock",
-    "out_of_stock": "Out of stock",
-    "carat_unit": "ct",
-    "empty": "No products match your search and filters.",
-    "page_filters": "Filters apply to products on this page. Use pagination to browse more search results."
-  },
   "blocks": {
     "load_video": "Ladda video: {{ description }}",
     "sold_out": "Slutsåld",
@@ -122,7 +84,16 @@
     "search_suggestions_available": "Sökförslag tillgängliga för \"{{ query }}\"",
     "price_filter_low": "Lågt pris",
     "price_filter_high": "Högt pris",
-    "view_disclosure_information_for_product": "Visa produktupplysningar för {{ product_title }}"
+    "view_disclosure_information_for_product": "Visa produktupplysningar för {{ product_title }}",
+    "link_to_product": "Produkt: {{ title }}",
+    "link_to_blog": "Blogg: {{ title }}",
+    "link_to_page": "Sida: {{ title }}",
+    "link_to_article": "Artikel: {{ title }}",
+    "link_to_policy": "Policy: {{ title }}",
+    "link_to_home": "Startsida",
+    "link_to_catalog": "Alla produkter",
+    "link_to_collections": "Alla produktserier",
+    "link_to_collection": "Produktserie: {{ title }}"
   },
   "actions": {
     "add_to_cart": "Lägg till i varukorgen",
@@ -318,12 +289,31 @@
     "view_cart": "Visa varukorg",
     "your_cart": "Din varukorg",
     "items_added_to_cart": {
-      "one": "1 artikel har lagts till i varukorgen",
+      "one": "{{ count }} artikel har lagts till i varukorgen",
       "other": "{{ count }} artiklar har lagts till i varukorgen"
     },
     "item_count_cutoff": "Fler än {{ count }} artiklar",
     "quick_order_list": "Snabborderlista",
-    "product_disclosures": "Produktupplysningar"
+    "product_disclosures": "Produktupplysningar",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Tull och skatt ingår. Rabatter, avgifter och <a href=\"{{ link }}\">frakt</a> beräknas i kassan.",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Tull och skatt ingår. Avgifter och frakt beräknas i kassan.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_with_fees": "Tull och skatt ingår. Rabatter, avgifter och frakt beräknas i kassan.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts_with_fees": "Tull och skatt ingår. Avgifter och frakt beräknas i kassan.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Tull ingår. Skatt, rabatter, avgifter och <a href=\"{{ link }}\">frakt</a> beräknas i kassan.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Tull ingår. Avgifter och frakt beräknas i kassan.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Tull ingår. Skatt, rabatter, avgifter och frakt beräknas i kassan.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Tull ingår. Avgifter och frakt beräknas i kassan.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Skatt, rabatter, avgifter och <a href=\"{{ link }}\">frakt</a> beräknas i kassan.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Skatt, avgifter och <a href=\"{{ link }}\">frakt</a> beräknas i kassan.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Skatt, rabatter, avgifter och frakt beräknas i kassan.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Skatt, avgifter och frakt beräknas i kassan.",
+    "taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Skatt ingår. Rabatter, avgifter och <a href=\"{{ link }}\">frakt</a> beräknas i kassan.",
+    "taxes_included_shipping_at_checkout_without_policy_with_fees": "Skatt ingår. Rabatter, avgifter och frakt beräknas i kassan.",
+    "in_store_available": "I lager i butik",
+    "in_store_also_available": "Säljs även i butik – du kan köpa den här på plats",
+    "in_store_only": "Köp på plats i den här butiken. Hämtning erbjuds inte här.",
+    "in_store_available_at_html": "I lager på <b>{{ location }}</b>",
+    "items_added_to_cart_single": "1 artikel har lagts till i varukorgen"
   },
   "gift_cards": {
     "issued": {
@@ -334,19 +324,10 @@
       "add_to_apple_wallet": "Lägg till i Apple Wallet",
       "qr_image_alt": "QR-kod – skanna för att lösa in presentkort",
       "copy_code": "Kopiera presentkortskod",
-      "expiration_date": "Går ut {{ expires_on }}",
       "copy_code_success": "Koden kopierades",
-      "expired": "Har utgått"
+      "expired": "Har utgått",
+      "expiration_date_html": "Löper ut <bdi>{{ expires_on }}</bdi>"
     }
-  },
-  "collection_hero": {
-    "breadcrumb_label": "Collection breadcrumb",
-    "home": "Home",
-    "gemstones": "Gemstones",
-    "trust_points_label": "Collection assurances",
-    "trust_natural": "Natural Gemstones",
-    "trust_certified": "Certified Quality",
-    "trust_shipping": "Worldwide Shipping"
   },
   "blogs": {
     "article": {
@@ -383,27 +364,6 @@
     "blog_post_description": "Ett utdrag ur bloggpostens innehåll"
   },
   "products": {
-    "gemstone": {
-      "quick_specs": "Gemstone quick specifications",
-      "shape": "Shape",
-      "color": "Color",
-      "carat_weight": "Carat weight",
-      "specifications": "Specifications",
-      "stone_type": "Stone type",
-      "group": "Group",
-      "weight": "Weight",
-      "dimensions": "Dimensions",
-      "shape_cut": "Shape / Cut",
-      "origin_treatment": "Origin & treatment",
-      "origin": "Origin",
-      "treatment": "Treatment",
-      "certification": "Certification",
-      "certification_status": "Certification status",
-      "laboratory": "Laboratory",
-      "certificate_number": "Certificate number",
-      "certificate_file": "Certificate file",
-      "view_certificate": "View certificate"
-    },
     "product": {
       "add_to_cart": "Lägg till i varukorgen",
       "adding_to_cart": "Lägger till ...",

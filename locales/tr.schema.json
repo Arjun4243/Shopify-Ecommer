@@ -8,17 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "account_sheet": {
-    "name": "Müşteri hesabı kartı",
-    "enable": "Fildişi ve altın hesap kartını kullan",
-    "button_background": "Düğme arka planı",
-    "button_text": "Düğme metni",
-    "serif_heading": "Klasik serif başlıkları kullan"
-  },
-  "gemstone_search": {
-    "banner_image": "Search banner image",
-    "accent_color": "Search accent color"
-  },
   "names": {
     "404": "404",
     "custom_section": "Özel bölüm",
@@ -66,7 +55,6 @@
     "collection": "Koleksiyon",
     "collection_card": "Koleksiyon kartı",
     "collection_container": "Koleksiyon",
-    "collection_hero": "Collection hero",
     "collection_image": "Koleksiyon görseli",
     "collection_info": "Koleksiyon bilgileri",
     "collection_list": "Koleksiyon listesi",
@@ -358,7 +346,6 @@
     "icon_background": "Simge arka planı",
     "icons": "Simgeler",
     "image_border_radius": "Görsel köşe yarıçapı",
-    "installments": "Taksitler",
     "integrated_button": "Entegre düğme",
     "language_selector": "Dil seçici",
     "large": "Büyük",
@@ -596,7 +583,9 @@
     "selected_button_style": "Seçili düğme stili",
     "open_by_default": "Varsayılan olarak açık",
     "title_preset": "Başlık ön ayarı",
-    "tablet_aspect_ratio": "Tablet en boy oranı"
+    "customer_account_menu": "Müşteri hesabı menüsü",
+    "shop_pay_payment_options": "Shop Pay ödeme seçeneklerini göster",
+    "show_physical_stores": "Fiziksel mağazaları göster"
   },
   "options": {
     "apple": "Apple",
@@ -615,6 +604,12 @@
     "custom": "Özel",
     "dairy_free": "Süt ürünü içermez",
     "dairy": "Süt ürünü",
+    "direction_bottom_start": "Sol alt",
+    "direction_center": "Orta",
+    "direction_end": "Sağ",
+    "direction_start": "Sol",
+    "direction_top_end": "Sağ üst",
+    "direction_top_start": "Sol üst",
     "dropdowns": "Açılır listeler",
     "dots": "Noktalar",
     "dryer": "Kurutucu",
@@ -642,6 +637,7 @@
     "paw_print": "Pati izi",
     "pepper": "Biber",
     "perfume": "Parfüm",
+    "pinterest": "Pinterest",
     "plane": "Uçak",
     "plant": "Bitki",
     "price_tag": "Fiyat etiketi",
@@ -659,6 +655,7 @@
     "star": "Yıldız",
     "start": "Başlangıç",
     "stopwatch": "Kronometre",
+    "tiktok": "TikTok",
     "truck": "Kamyon",
     "tumblr": "Tumblr",
     "twitter": "X (Twitter)",
@@ -849,9 +846,11 @@
     "social_facebook": "Sosyal: Facebook",
     "social_instagram": "Sosyal: Instagram",
     "social_linkedin": "Sosyal: LinkedIn",
+    "social_pinterest": "Sosyal: Pinterest",
     "social_snapchat": "Sosyal: Snapchat",
     "social_spotify": "Sosyal: Spotify",
     "social_threads": "Sosyal: Threads",
+    "social_tiktok": "Sosyal: TikTok",
     "social_tumblr": "Sosyal: Tumblr",
     "social_twitter": "Sosyal: X (Twitter)",
     "social_whatsapp": "Sosyal: WhatsApp",
@@ -1120,7 +1119,9 @@
     "page_text_color_default_info": "Tema bölümleri için varsayılan",
     "actions_display_style": "Mobilde her zaman simgeler kullanılır",
     "edit_input_field_in_theme_settings": "[Tema ayarlarında](/editor?context=theme&category=input%20fields) giriş alanını düzenle",
-    "edit_variants_in_theme_settings": "Varyasyon stilini [tema ayarlarından](/editor?context=theme&category=variant%20pickers) düzenleyin"
+    "edit_variants_in_theme_settings": "Varyasyon stilini [tema ayarlarından](/editor?context=theme&category=variant%20pickers) düzenleyin",
+    "shop_pay_payment_options": "Kullanılabilir olduğunda Shop Pay Taksitli Alışveriş ve HSA/FSA rozetlerini gösterir.",
+    "show_physical_stores_help": "Teslim alım sunmasalar bile, ürünün stokta bulunduğu ve fiziksel mağaza olarak işaretlenmiş konumları da listeleyin."
   },
   "categories": {
     "product_list": "Öne çıkan koleksiyon",

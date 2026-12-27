@@ -1,10 +1,22 @@
 import { Component } from '@theme/component';
-import { debounce, onAnimationEnd, prefersReducedMotion } from '@theme/utilities';
-import { sectionRenderer } from '@theme/section-renderer';
+import {
+  debounce,
+  isMacTextEditingKey,
+  onAnimationEnd,
+  prefersReducedMotion,
+  requestIdleCallback,
+} from '@theme/utilities';
+import { sectionRenderer, normalizeSectionId } from '@theme/section-renderer';
 import { morph } from '@theme/morph';
 import { RecentlyViewed } from '@theme/recently-viewed-products';
 import { DialogCloseEvent, DialogOpenEvent, DialogComponent } from '@theme/dialog';
 import { SearchUpdateEvent } from '@shopify/events';
+
+/**
+ * Storefront answers `/search/suggest` with 417 and a plain-text body when predictive search
+ * does not support the buyer's language (for example Arabic or Hebrew).
+ */
+const UNSUPPORTED_LOCALE_STATUS = 417;
 
 /**
  * A custom element that allows the user to search for resources available on the store.
@@ -30,6 +42,12 @@ class PredictiveSearchComponent extends Component {
   #activeFetch = null;
 
   #emptyStateLoaded = false;
+
+  /**
+   * False after `/search/suggest` rejects the buyer's language. The modal then keeps its empty
+   * state, and Enter still opens full search.
+   */
+  #predictiveSearchSupported = true;
 
   /**
    * Get the dialog component.
@@ -89,13 +107,21 @@ class PredictiveSearchComponent extends Component {
   }
 
   /**
-   * Handles the CMD+K key combination.
+   * Toggles the search modal on Control+K or Meta+K (Command+K on macOS), on every platform, the way
+   * the Shopify admin's search does. Control+K is the one that Windows passes to the page, because
+   * Windows keeps Win+K for its Cast panel. On a Mac, Control+K in a text field stays with the field,
+   * which deletes to the end of the line. Preventing the default stops the browser's own Control+K,
+   * which moves focus to the address bar. The search buttons in `snippets/search.liquid` and the close
+   * button in `snippets/search-modal.liquid` declare these keys in `aria-keyshortcuts`: change them
+   * together.
    * @param {KeyboardEvent} event - The keyboard event.
    */
   #handleKeyboardShortcut = (event) => {
-    if (event.metaKey && event.key === 'k') {
-      this.dialog?.toggleDialog();
-    }
+    if (!(event.metaKey || event.ctrlKey) || event.key !== 'k') return;
+    if (isMacTextEditingKey(event, event.composedPath()[0] ?? null)) return;
+
+    event.preventDefault();
+    this.dialog?.toggleDialog();
   };
 
   /**
@@ -187,6 +213,8 @@ class PredictiveSearchComponent extends Component {
       return;
     }
 
+    // Horizontal arrows fall through to native text-caret movement, which the
+    // browser already mirrors in RTL.
     if (!this.#allResultsItems?.length || event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       return;
     }
@@ -308,15 +336,17 @@ class PredictiveSearchComponent extends Component {
   }
 
   /**
-   * Fetch search results using the section renderer and update the results container.
+   * Fetch predictive search results and update the results container.
    * @param {string} searchTerm - The term to search for
    */
   async #getSearchResults(searchTerm) {
-    if (!this.dataset.sectionId) return;
+    if (!this.dataset.sectionId || !this.#predictiveSearchSupported) return;
 
     const url = new URL(Theme.routes.predictive_search_url, location.origin);
     url.searchParams.set('q', searchTerm);
     url.searchParams.set('resources[limit_scope]', 'each');
+    url.searchParams.set('section_id', normalizeSectionId(this.dataset.sectionId));
+    url.searchParams.sort();
 
     const { predictiveSearchResults } = this.refs;
 
@@ -333,8 +363,17 @@ class PredictiveSearchComponent extends Component {
       })
     );
 
-    sectionRenderer
-      .getSectionHTML(this.dataset.sectionId, false, url)
+    fetch(url)
+      .then((response) => {
+        if (response.status === UNSUPPORTED_LOCALE_STATUS) {
+          this.#predictiveSearchSupported = false;
+          return '';
+        }
+
+        if (!response.ok) throw new Error(`Predictive search failed with status ${response.status}`);
+
+        return response.text();
+      })
       .then((resultsMarkup) => {
         if (!resultsMarkup) {
           deferredPromise.resolve({ totalCount: 0 });

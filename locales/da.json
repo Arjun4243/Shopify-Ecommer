@@ -8,44 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "customer_profile": {
-    "description": "Your personal details and saved addresses, all in one place.",
-    "personal_details": "Personal details",
-    "edit_profile": "Edit profile",
-    "addresses": "Addresses",
-    "manage_addresses": "Manage addresses",
-    "no_address": "You have not added an address yet.",
-    "sign_in_heading": "Welcome to your account",
-    "sign_in_message": "Sign in to view your personal details and saved addresses."
-  },
-  "gemstone_search": {
-    "breadcrumb": "Breadcrumb",
-    "home": "Home",
-    "heading": "Search results for",
-    "summary": "Showing {{ count }} results related to “{{ terms }}”",
-    "count": "{{ count }} products found",
-    "filters": "Filter results",
-    "availability": "Availability",
-    "type": "Gemstone type",
-    "weight": "Carat weight",
-    "shape": "Shape",
-    "color": "Color",
-    "price": "Price range",
-    "min_price": "Minimum price",
-    "max_price": "Maximum price",
-    "sort": "Sort by:",
-    "relevance": "Relevance",
-    "price_ascending": "Price: low to high",
-    "price_descending": "Price: high to low",
-    "title_ascending": "Name: A to Z",
-    "grid_view": "Grid view",
-    "list_view": "List view",
-    "in_stock": "In stock",
-    "out_of_stock": "Out of stock",
-    "carat_unit": "ct",
-    "empty": "No products match your search and filters.",
-    "page_filters": "Filters apply to products on this page. Use pagination to browse more search results."
-  },
   "blocks": {
     "load_video": "Indlæs video: {{ description }}",
     "sold_out": "Udsolgt",
@@ -122,7 +84,16 @@
     "price_filter_low": "Lav pris",
     "price_filter_high": "Høj pris",
     "view_disclosure_information_for_product": "Se deklarationsoplysninger for {{ product_title }}",
-    "show_submenu": "Vis undermenu for {{ title }}"
+    "show_submenu": "Vis undermenu for {{ title }}",
+    "link_to_product": "Produkt: {{ title }}",
+    "link_to_blog": "Blog: {{ title }}",
+    "link_to_page": "Side: {{ title }}",
+    "link_to_article": "Artikel: {{ title }}",
+    "link_to_policy": "Politik: {{ title }}",
+    "link_to_home": "Forside",
+    "link_to_catalog": "Alle produkter",
+    "link_to_collections": "Alle kollektioner",
+    "link_to_collection": "Kollektion: {{ title }}"
   },
   "actions": {
     "add_to_cart": "Læg i indkøbskurven",
@@ -318,12 +289,31 @@
     "view_cart": "Se indkøbskurv",
     "your_cart": "Din indkøbskurv",
     "items_added_to_cart": {
-      "one": "1 vare er lagt i indkøbskurven",
+      "one": "{{ count }} vare er lagt i indkøbskurven",
       "other": "{{ count }} varer lagt i indkøbskurven"
     },
     "item_count_cutoff": "Mere end {{ count }} varer",
     "quick_order_list": "Hurtig ordreliste",
-    "product_disclosures": "Produktdeklarationer"
+    "product_disclosures": "Produktdeklarationer",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Told og skatter inkluderet. Rabatter, gebyrer og <a href=\"{{ link }}\">forsendelse</a> beregnes ved betaling.",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Told og skatter inkluderet. Gebyrer og forsendelse beregnes ved betaling.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_with_fees": "Told og skatter inkluderet. Rabatter, gebyrer og forsendelse beregnes ved betaling.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts_with_fees": "Told og skatter inkluderet. Gebyrer og forsendelse beregnes ved betaling.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Told inkluderet. Skatter, rabatter, gebyrer og <a href=\"{{ link }}\">forsendelse</a> beregnes ved betaling.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Told inkluderet. Gebyrer og forsendelse beregnes ved betaling.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Told inkluderet. Skatter, rabatter, gebyrer og forsendelse beregnes ved betaling.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Told inkluderet. Gebyrer og forsendelse beregnes ved betaling.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Skatter, rabatter, gebyrer og <a href=\"{{ link }}\">forsendelse</a> beregnes ved betaling.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Skatter, gebyrer og <a href=\"{{ link }}\">forsendelse</a> beregnes ved betaling.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Skatter, rabatter, gebyrer og forsendelse beregnes ved betaling.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Skatter, gebyrer og forsendelse beregnes ved betaling.",
+    "taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Skatter inkluderet. Rabatter, gebyrer og <a href=\"{{ link }}\">forsendelse</a> beregnes ved betaling.",
+    "taxes_included_shipping_at_checkout_without_policy_with_fees": "Skatter inkluderet. Rabatter, gebyrer og forsendelse beregnes ved betaling.",
+    "in_store_available": "På lager i butikken",
+    "in_store_also_available": "Sælges også i butikken – du kan købe det fysisk her",
+    "in_store_only": "Køb fysisk i denne butik. Afhentning tilbydes ikke her.",
+    "in_store_available_at_html": "På lager på <b>{{ location }}</b>",
+    "items_added_to_cart_single": "1 vare er lagt i indkøbskurven"
   },
   "gift_cards": {
     "issued": {
@@ -334,9 +324,9 @@
       "add_to_apple_wallet": "Føj til Apple Wallet",
       "qr_image_alt": "QR-kode – scan for at indløse gavekort",
       "copy_code": "Kopiér gavekortskode",
-      "expiration_date": "Udløber {{ expires_on }}",
       "copy_code_success": "Koden er blevet kopieret",
-      "expired": "Udløbet"
+      "expired": "Udløbet",
+      "expiration_date_html": "Udløber <bdi>{{ expires_on }}</bdi>"
     }
   },
   "placeholders": {
@@ -351,27 +341,6 @@
     "blog_post_description": "Et uddrag fra dit blogopslag"
   },
   "products": {
-    "gemstone": {
-      "quick_specs": "Gemstone quick specifications",
-      "shape": "Shape",
-      "color": "Color",
-      "carat_weight": "Carat weight",
-      "specifications": "Specifications",
-      "stone_type": "Stone type",
-      "group": "Group",
-      "weight": "Weight",
-      "dimensions": "Dimensions",
-      "shape_cut": "Shape / Cut",
-      "origin_treatment": "Origin & treatment",
-      "origin": "Origin",
-      "treatment": "Treatment",
-      "certification": "Certification",
-      "certification_status": "Certification status",
-      "laboratory": "Laboratory",
-      "certificate_number": "Certificate number",
-      "certificate_file": "Certificate file",
-      "view_certificate": "View certificate"
-    },
     "product": {
       "add_to_cart": "Læg i indkøbskurven",
       "added_to_cart": "Lagt i indkøbskurv",
@@ -391,15 +360,6 @@
   },
   "fields": {
     "separator": "til"
-  },
-  "collection_hero": {
-    "breadcrumb_label": "Collection breadcrumb",
-    "home": "Home",
-    "gemstones": "Gemstones",
-    "trust_points_label": "Collection assurances",
-    "trust_natural": "Natural Gemstones",
-    "trust_certified": "Certified Quality",
-    "trust_shipping": "Worldwide Shipping"
   },
   "blogs": {
     "article": {

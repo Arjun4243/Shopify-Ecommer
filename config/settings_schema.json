@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "Horizon",
-    "theme_version": "4.1.4",
+    "theme_version": "4.5.1",
     "theme_author": "Shopify",
     "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
     "theme_support_url": "https://support.shopify.com/"
@@ -53,25 +53,6 @@
         "type": "image_picker",
         "id": "favicon",
         "label": "t:settings.favicon"
-      }
-    ]
-  },
-  {
-    "name": "Contact information",
-    "settings": [
-      {
-        "type": "text",
-        "id": "store_email",
-        "label": "Store email address",
-        "default": "info@orelle.ae",
-        "info": "This email is used for displayed contact links across the theme."
-      },
-      {
-        "type": "text",
-        "id": "store_phone",
-        "label": "Store phone number",
-        "default": "+971585838454",
-        "info": "This phone number is used for displayed contact links across the theme."
       }
     ]
   },
@@ -1204,15 +1185,15 @@
         "options": [
           {
             "value": "bottom-left",
-            "label": "t:options.bottom_left"
+            "label": "t:options.direction_bottom_start"
           },
           {
             "value": "top-left",
-            "label": "t:options.top_left"
+            "label": "t:options.direction_top_start"
           },
           {
             "value": "top-right",
-            "label": "t:options.top_right"
+            "label": "t:options.direction_top_end"
           }
         ],
         "default": "top-left",
@@ -1570,7 +1551,8 @@
       {
         "type": "checkbox",
         "id": "show_installments",
-        "label": "t:settings.installments",
+        "label": "t:settings.shop_pay_payment_options",
+        "info": "t:info.shop_pay_payment_options",
         "default": true
       },
       {
@@ -1769,98 +1751,6 @@
           }
         ],
         "default": "paragraph"
-      }
-    ]
-  },
-  {
-    "name": "t:account_sheet.name",
-    "settings": [
-      {
-        "type": "checkbox",
-        "id": "account_sheet_jewel_style",
-        "label": "t:account_sheet.enable",
-        "default": true
-      },
-      {
-        "type": "color",
-        "id": "account_sheet_background",
-        "label": "t:settings.background_color",
-        "default": "#fcf8ef",
-        "visible_if": "{{ settings.account_sheet_jewel_style }}"
-      },
-      {
-        "type": "color",
-        "id": "account_sheet_text",
-        "label": "t:settings.text_color",
-        "default": "#062f25",
-        "visible_if": "{{ settings.account_sheet_jewel_style }}"
-      },
-      {
-        "type": "color",
-        "id": "account_sheet_border",
-        "label": "t:settings.border_color",
-        "default": "#bf9453",
-        "visible_if": "{{ settings.account_sheet_jewel_style }}"
-      },
-      {
-        "type": "color",
-        "id": "account_sheet_button_background",
-        "label": "t:account_sheet.button_background",
-        "default": "#063d2e",
-        "visible_if": "{{ settings.account_sheet_jewel_style }}"
-      },
-      {
-        "type": "color",
-        "id": "account_sheet_button_text",
-        "label": "t:account_sheet.button_text",
-        "default": "#fff9ee",
-        "visible_if": "{{ settings.account_sheet_jewel_style }}"
-      },
-      {
-        "type": "checkbox",
-        "id": "account_sheet_serif_heading",
-        "label": "t:account_sheet.serif_heading",
-        "default": true,
-        "visible_if": "{{ settings.account_sheet_jewel_style }}"
-      }
-    ]
-  },
-  {
-    "name": "t:mobile_search_dock.name",
-    "settings": [
-      {
-        "type": "checkbox",
-        "id": "mobile_search_dock_enabled",
-        "label": "t:mobile_search_dock.enable",
-        "default": true
-      },
-      {
-        "type": "color",
-        "id": "mobile_search_dock_background",
-        "label": "t:settings.background_color",
-        "default": "#ffffff",
-        "visible_if": "{{ settings.mobile_search_dock_enabled }}"
-      },
-      {
-        "type": "color",
-        "id": "mobile_search_dock_border",
-        "label": "t:settings.border_color",
-        "default": "#bf9453",
-        "visible_if": "{{ settings.mobile_search_dock_enabled }}"
-      },
-      {
-        "type": "color",
-        "id": "mobile_search_dock_button_background",
-        "label": "t:mobile_search_dock.button_background",
-        "default": "#063d2e",
-        "visible_if": "{{ settings.mobile_search_dock_enabled }}"
-      },
-      {
-        "type": "color",
-        "id": "mobile_search_dock_button_text",
-        "label": "t:mobile_search_dock.button_text",
-        "default": "#ffffff",
-        "visible_if": "{{ settings.mobile_search_dock_enabled }}"
       }
     ]
   },

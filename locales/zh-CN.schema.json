@@ -8,17 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "account_sheet": {
-    "name": "客户账户卡片",
-    "enable": "使用象牙白与金色账户卡片",
-    "button_background": "按钮背景",
-    "button_text": "按钮文字",
-    "serif_heading": "使用经典衬线标题"
-  },
-  "gemstone_search": {
-    "banner_image": "Search banner image",
-    "accent_color": "Search accent color"
-  },
   "names": {
     "404": "404",
     "colors": "调色板",
@@ -64,7 +53,6 @@
     "collection": "产品系列",
     "collection_card": "产品系列卡片",
     "collection_container": "产品系列",
-    "collection_hero": "Collection hero",
     "collection_image": "产品系列图片",
     "collection_info": "产品系列信息",
     "collection_list": "产品系列列表",
@@ -359,7 +347,6 @@
     "icon_background": "图标背景",
     "icons": "图标",
     "image_border_radius": "图片角半径",
-    "installments": "分期付款",
     "integrated_button": "集成式按钮",
     "language_selector": "语言选择器",
     "large": "大",
@@ -596,7 +583,9 @@
     "selected_button_style": "所选按钮样式",
     "open_by_default": "默认展开",
     "title_preset": "标题预设",
-    "tablet_aspect_ratio": "平板电脑宽高比"
+    "customer_account_menu": "客户账户菜单",
+    "shop_pay_payment_options": "显示 Shop Pay 付款选项",
+    "show_physical_stores": "显示实体店"
   },
   "options": {
     "apple": "Apple",
@@ -656,6 +645,7 @@
     "paw_print": "爪印",
     "pepper": "辣椒",
     "perfume": "香水",
+    "pinterest": "Pinterest",
     "plane": "飞机",
     "plant": "植物",
     "portrait": "纵向",
@@ -679,6 +669,7 @@
     "star": "星形",
     "start": "开头",
     "stopwatch": "秒表",
+    "tiktok": "TikTok",
     "truck": "卡车",
     "tumblr": "Tumblr",
     "twitter": "X (Twitter)",
@@ -852,9 +843,11 @@
     "social_facebook": "社交：Facebook",
     "social_instagram": "社交：Instagram",
     "social_linkedin": "社交：LinkedIn",
+    "social_pinterest": "社交：Pinterest",
     "social_snapchat": "社交：Snapchat",
     "social_spotify": "社交：Spotify",
     "social_threads": "社交：Threads",
+    "social_tiktok": "社交：TikTok",
     "social_tumblr": "社交：Tumblr",
     "social_twitter": "社交：X (Twitter)",
     "social_whatsapp": "社交：WhatsApp",
@@ -868,7 +861,13 @@
     "below_media": "媒体文件下方",
     "full_frame": "全画幅",
     "icons": "图标",
-    "input_field": "输入字段"
+    "input_field": "输入字段",
+    "direction_bottom_start": "左下方",
+    "direction_center": "居中",
+    "direction_end": "右侧",
+    "direction_start": "左侧",
+    "direction_top_end": "右上方",
+    "direction_top_start": "左上方"
   },
   "content": {
     "advanced": "高级",
@@ -1120,7 +1119,9 @@
     "page_text_color_default_info": "模板分区的默认设置",
     "actions_display_style": "在移动设备上始终使用图标",
     "edit_input_field_in_theme_settings": "在[模板设置](/editor?context=theme&category=input%20fields)中编辑输入字段",
-    "edit_variants_in_theme_settings": "在[模板设置](/editor?context=theme&category=variant%20pickers)中编辑多属性样式"
+    "edit_variants_in_theme_settings": "在[模板设置](/editor?context=theme&category=variant%20pickers)中编辑多属性样式",
+    "shop_pay_payment_options": "可用时显示 Shop Pay 分期付款和 HSA/FSA 徽章。",
+    "show_physical_stores_help": "同时列出标记为实体店面且该产品有库存的地点，即使这些地点不提供取货服务。"
   },
   "categories": {
     "basic": "基本",

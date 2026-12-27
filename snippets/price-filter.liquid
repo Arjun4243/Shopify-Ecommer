@@ -19,7 +19,6 @@
     assign is_vertical = true
   endif
 -%}
-{% render 'catalog-price-styles' %}
 {% capture accordion_children %}
   <details
     class="facets__panel"
@@ -46,16 +45,12 @@
         >
           {%- if filter.min_value.value != null or filter.max_value.value != null %}
             {%- if filter.min_value.value != null and filter.max_value.value != null %}
-              {{- filter.min_value.value | money | strip_html -}}
-              –
-              {{- filter.max_value.value | money | strip_html -}}
+              <bdi>{{ filter.min_value.value | money | strip_html }}–{{ filter.max_value.value | money | strip_html }}</bdi>
             {%- elsif filter.min_value.value != null -%}
-              {{ filter.min_value.value | money | strip_html }}–{{ filter.range_max | money | strip_html }}
+              <bdi>{{ filter.min_value.value | money | strip_html }}–{{ filter.range_max | money | strip_html }}</bdi>
 
             {%- elsif filter.max_value.value != null -%}
-              {{- 0 | money | strip_html -}}
-              –
-              {{- filter.max_value.value | money | strip_html -}}
+              <bdi>{{ 0 | money | strip_html }}–{{ filter.max_value.value | money | strip_html }}</bdi>
             {%- endif -%}
           {%- endif -%}
         </span>
@@ -72,13 +67,10 @@
     >
       {% assign min_input_max_value = filter.max_value.value | default: filter.range_max %}
       {% assign max_input_min_value = filter.min_value.value | default: 0 %}
-      {% assign range_slider_max = filter.range_max | money_without_currency | replace: ',', '' %}
-      {% assign range_slider_min_value = filter.min_value.value | default: 0 | money_without_currency | replace: ',', '' %}
-      {% assign range_slider_max_value = filter.max_value.value | default: filter.range_max | money_without_currency | replace: ',', '' %}
 
       <price-facet-component
         class="
-          price-facet catalog-price
+          price-facet
           {%- if filter_style == 'horizontal' %}
             price-facet--horizontal
           {%- endif %}
@@ -86,10 +78,9 @@
         id="facet-inputs-{{ filter.param_name | escape | replace: '.', '-' }}"
         data-money-format="{{ shop.money_format | strip_html }}"
         data-currency="{{ localization.country.currency.iso_code }}"
-        data-currency-symbol="{{ cart.currency.symbol }}"
         on:change="/updatePriceFilterAndResults"
       >
-        <div class="facets__inputs-wrapper facets__inputs-wrapper--row" data-price-inputs>
+        <div class="facets__inputs-wrapper facets__inputs-wrapper--row">
           <div
             class="price-facet__inputs-wrapper"
           >
@@ -148,33 +139,16 @@
           </div>
         </div>
 
-        <label class="catalog-price__label" for="PriceMaxRange-{{ id_prefix }}-{{ filter.label | handleize }}">
-          {{ 'catalog_price.up_to' | t }}
-          <span ref="selectedRangeValue">{{ filter.max_value.value | default: filter.range_max | money | strip_html }}</span>
-        </label>
-        <div ref="rangeWrapper">
-          <input
-            type="hidden"
-            min="0"
-            max="{{ range_slider_max }}"
-            value="{{ range_slider_min_value }}"
-            ref="minRange"
-          >
-          <input
-            id="PriceMaxRange-{{ id_prefix }}-{{ filter.label | handleize }}"
-            type="range"
-            class="catalog-price__slider"
-            min="{{ range_slider_min_value }}"
-            max="{{ range_slider_max }}"
-            value="{{ range_slider_max_value }}"
-            step="0.01"
-            ref="maxRange"
-            aria-label="{{ 'accessibility.price_filter_high' | t }}"
-          >
-        </div>
-        <div class="catalog-price__values">
-          <span ref="minRangeValue">{{ filter.min_value.value | default: 0 | money | strip_html }}</span>
-          <span ref="maxRangeValue">{{ filter.range_max | money | strip_html }}</span>
+        <div
+          class="
+            price-facet__highest-price
+            {%- if filter_style == 'horizontal' %}
+              price-facet__highest-price--horizontal
+            {%- endif %}
+          "
+        >
+          {%- capture formatted_highest_price -%}<bdi>{{ filter.range_max | money }}</bdi>{%- endcapture -%}
+          {{ 'content.price_filter_html' | t: price: formatted_highest_price }}
         </div>
 
         {% if filter.min_value.value != null or filter.max_value.value != null %}
@@ -236,8 +210,8 @@
 
   .price-facet__input {
     width: 100%;
-    text-align: right;
-    padding-left: calc(2.5 * var(--input-padding-x));
+    text-align: end;
+    padding-inline-start: calc(2.5 * var(--input-padding-x));
   }
 
   .price-facet__input::placeholder {
@@ -251,13 +225,18 @@
     font-size: var(--font-paragraph--size);
   }
 
-  price-facet-component:defined [data-price-inputs] {
-    display: none;
+  .price-facet__highest-price {
+    color: var(--color-foreground-muted);
+    padding: var(--padding-xs) 0 var(--padding-sm);
+  }
+
+  .price-facet__highest-price--horizontal {
+    padding: 0 var(--padding-md) var(--padding-xs);
   }
 
   .price-facet__label {
     top: 0;
-    left: 0;
+    inset-inline-start: 0;
     color: var(--facets-input-label-color);
     padding: var(--input-padding-y) var(--input-padding-x);
     transform: none;

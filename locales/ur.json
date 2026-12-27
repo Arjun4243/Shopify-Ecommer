@@ -8,44 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "customer_profile": {
-    "description": "Your personal details and saved addresses, all in one place.",
-    "personal_details": "Personal details",
-    "edit_profile": "Edit profile",
-    "addresses": "Addresses",
-    "manage_addresses": "Manage addresses",
-    "no_address": "You have not added an address yet.",
-    "sign_in_heading": "Welcome to your account",
-    "sign_in_message": "Sign in to view your personal details and saved addresses."
-  },
-  "gemstone_search": {
-    "breadcrumb": "Breadcrumb",
-    "home": "Home",
-    "heading": "Search results for",
-    "summary": "Showing {{ count }} results related to “{{ terms }}”",
-    "count": "{{ count }} products found",
-    "filters": "Filter results",
-    "availability": "Availability",
-    "type": "Gemstone type",
-    "weight": "Carat weight",
-    "shape": "Shape",
-    "color": "Color",
-    "price": "Price range",
-    "min_price": "Minimum price",
-    "max_price": "Maximum price",
-    "sort": "Sort by:",
-    "relevance": "Relevance",
-    "price_ascending": "Price: low to high",
-    "price_descending": "Price: high to low",
-    "title_ascending": "Name: A to Z",
-    "grid_view": "Grid view",
-    "list_view": "List view",
-    "in_stock": "In stock",
-    "out_of_stock": "Out of stock",
-    "carat_unit": "ct",
-    "empty": "No products match your search and filters.",
-    "page_filters": "Filters apply to products on this page. Use pagination to browse more search results."
-  },
   "accessibility": {
     "account": "اکاؤنٹ",
     "active_filters": "فعال فلٹر:",
@@ -102,7 +64,16 @@
     "filter_count": {
       "one": "{{ count }} فلٹر لاگو کیا گیا",
       "other": "{{ count }} فلٹر لاگو کیے گئے"
-    }
+    },
+    "link_to_product": "پروڈکٹ: {{ title }}",
+    "link_to_blog": "بلاگ: {{ title }}",
+    "link_to_page": "صفحہ: {{ title }}",
+    "link_to_article": "مضمون: {{ title }}",
+    "link_to_policy": "پالیسی: {{ title }}",
+    "link_to_home": "ہوم",
+    "link_to_catalog": "تمام پروڈکٹس",
+    "link_to_collections": "تمام کلیکشنز",
+    "link_to_collection": "کلیکشن: {{ title }}"
   },
   "actions": {
     "add": "شامل کریں",
@@ -166,15 +137,6 @@
     "sold_out": "فروخت ہو گیا",
     "payment_methods": "ادائیگی کے طریقے",
     "slider_label": "سلائیڈر"
-  },
-  "collection_hero": {
-    "breadcrumb_label": "Collection breadcrumb",
-    "home": "Home",
-    "gemstones": "Gemstones",
-    "trust_points_label": "Collection assurances",
-    "trust_natural": "Natural Gemstones",
-    "trust_certified": "Certified Quality",
-    "trust_shipping": "Worldwide Shipping"
   },
   "blogs": {
     "article": {
@@ -350,9 +312,28 @@
       "other": "{{ count }} پروڈکٹ"
     },
     "items_added_to_cart": {
-      "one": "کارٹ میں 1 آئٹم شامل کر دیا گیا",
+      "one": "{{ count }} آئٹم کارٹ میں شامل کر دیا گیا",
       "other": "کارٹ میں {{ count }} آئٹم شامل کر دیے گئے"
-    }
+    },
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_with_fees_html": "محصولات اور ٹیکس شامل ہیں۔ رعایتوں، فیس اور <a href=\"{{ link }}\">شپنگ</a> کا حساب چیک آؤٹ پر لگایا جاتا ہے۔",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "محصولات اور ٹیکس شامل ہیں۔ فیس اور شپنگ کا حساب چیک آؤٹ پر لگایا جاتا ہے۔",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_with_fees": "محصولات اور ٹیکس شامل ہیں۔ رعایتوں، فیس اور شپنگ کا حساب چیک آؤٹ پر لگایا جاتا ہے۔",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts_with_fees": "محصولات اور ٹیکس شامل ہیں۔ فیس اور شپنگ کا حساب چیک آؤٹ پر لگایا جاتا ہے۔",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "محصولات شامل ہیں۔ ٹیکس، رعایتوں، فیس اور <a href=\"{{ link }}\">شپنگ</a> کا حساب چیک آؤٹ پر لگایا جاتا ہے۔",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "محصولات شامل ہیں۔ فیس اور شپنگ کا حساب چیک آؤٹ پر لگایا جاتا ہے۔",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "محصولات شامل ہیں۔ ٹیکس، رعایتوں، فیس اور شپنگ کا حساب چیک آؤٹ پر لگایا جاتا ہے۔",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "محصولات شامل ہیں۔ فیس اور شپنگ کا حساب چیک آؤٹ پر لگایا جاتا ہے۔",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "ٹیکس، رعایتوں، فیس اور <a href=\"{{ link }}\">شپنگ</a> کا حساب چیک آؤٹ پر لگایا جاتا ہے۔",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "ٹیکس، فیس اور <a href=\"{{ link }}\">شپنگ</a> کا حساب چیک آؤٹ پر لگایا جاتا ہے۔",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "ٹیکس، رعایتوں، فیس اور شپنگ کا حساب چیک آؤٹ پر لگایا جاتا ہے۔",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "ٹیکس، فیس اور شپنگ کا حساب چیک آؤٹ پر لگایا جاتا ہے۔",
+    "taxes_included_shipping_at_checkout_with_policy_with_fees_html": "ٹیکس شامل ہیں۔ رعایتوں، فیس اور <a href=\"{{ link }}\">شپنگ</a> کا حساب چیک آؤٹ پر لگایا جاتا ہے۔",
+    "taxes_included_shipping_at_checkout_without_policy_with_fees": "ٹیکس شامل ہیں۔ رعایتوں، فیس اور شپنگ کا حساب چیک آؤٹ پر لگایا جاتا ہے۔",
+    "in_store_available": "اسٹور میں اسٹاک میں موجود",
+    "in_store_also_available": "اسٹور میں بھی فروخت ہوتا ہے — آپ اسے یہاں خود آ کر خرید سکتے ہیں",
+    "in_store_only": "اس اسٹور پر خود آ کر خریدیں۔ یہاں پک اپ کی سہولت دستیاب نہیں ہے۔",
+    "in_store_available_at_html": "<b>{{ location }}</b> پر اسٹاک میں موجود",
+    "items_added_to_cart_single": "کارٹ میں 1 آئٹم شامل کر دیا گیا"
   },
   "fields": {
     "separator": "تا"
@@ -366,9 +347,9 @@
       "add_to_apple_wallet": "Apple Wallet میں شامل کریں",
       "qr_image_alt": "QR کوڈ — گفٹ کارڈ ریڈیم کرنے کے لیے سکین کریں",
       "copy_code": "گفٹ کارڈ کا کوڈ کاپی کریں",
-      "expiration_date": "{{ expires_on }} کو میعاد ختم ہو رہی ہے",
       "copy_code_success": "کوڈ کامیابی کے ساتھ کاپی ہو گیا",
-      "expired": "میعاد ختم ہو گئی"
+      "expired": "میعاد ختم ہو گئی",
+      "expiration_date_html": "میعاد ختم ہونے کی تاریخ <bdi>{{ expires_on }}</bdi>"
     }
   },
   "placeholders": {
@@ -383,27 +364,6 @@
     "blog_post_description": "آپ کی بلاگ پوسٹ کے مواد کا ایک اقتباس"
   },
   "products": {
-    "gemstone": {
-      "quick_specs": "Gemstone quick specifications",
-      "shape": "Shape",
-      "color": "Color",
-      "carat_weight": "Carat weight",
-      "specifications": "Specifications",
-      "stone_type": "Stone type",
-      "group": "Group",
-      "weight": "Weight",
-      "dimensions": "Dimensions",
-      "shape_cut": "Shape / Cut",
-      "origin_treatment": "Origin & treatment",
-      "origin": "Origin",
-      "treatment": "Treatment",
-      "certification": "Certification",
-      "certification_status": "Certification status",
-      "laboratory": "Laboratory",
-      "certificate_number": "Certificate number",
-      "certificate_file": "Certificate file",
-      "view_certificate": "View certificate"
-    },
     "product": {
       "add_to_cart": "کارٹ میں شامل کریں",
       "adding_to_cart": "شامل کیا جا رہا ہے...",

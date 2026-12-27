@@ -8,44 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "customer_profile": {
-    "description": "Your personal details and saved addresses, all in one place.",
-    "personal_details": "Personal details",
-    "edit_profile": "Edit profile",
-    "addresses": "Addresses",
-    "manage_addresses": "Manage addresses",
-    "no_address": "You have not added an address yet.",
-    "sign_in_heading": "Welcome to your account",
-    "sign_in_message": "Sign in to view your personal details and saved addresses."
-  },
-  "gemstone_search": {
-    "breadcrumb": "Breadcrumb",
-    "home": "Home",
-    "heading": "Search results for",
-    "summary": "Showing {{ count }} results related to “{{ terms }}”",
-    "count": "{{ count }} products found",
-    "filters": "Filter results",
-    "availability": "Availability",
-    "type": "Gemstone type",
-    "weight": "Carat weight",
-    "shape": "Shape",
-    "color": "Color",
-    "price": "Price range",
-    "min_price": "Minimum price",
-    "max_price": "Maximum price",
-    "sort": "Sort by:",
-    "relevance": "Relevance",
-    "price_ascending": "Price: low to high",
-    "price_descending": "Price: high to low",
-    "title_ascending": "Name: A to Z",
-    "grid_view": "Grid view",
-    "list_view": "List view",
-    "in_stock": "In stock",
-    "out_of_stock": "Out of stock",
-    "carat_unit": "ct",
-    "empty": "No products match your search and filters.",
-    "page_filters": "Filters apply to products on this page. Use pagination to browse more search results."
-  },
   "blocks": {
     "load_video": "Videoyu yükle: {{ description }}",
     "sold_out": "Tükendi",
@@ -122,7 +84,16 @@
     "search_suggestions_available": "\"{{ query }}\" için kullanılabilir arama önerileri",
     "price_filter_low": "Düşük fiyat",
     "price_filter_high": "Yüksek fiyat",
-    "view_disclosure_information_for_product": "{{ product_title }} için bildirim bilgilerini görüntüleyin"
+    "view_disclosure_information_for_product": "{{ product_title }} için bildirim bilgilerini görüntüleyin",
+    "link_to_product": "Ürün: {{ title }}",
+    "link_to_blog": "Blog: {{ title }}",
+    "link_to_page": "Sayfa: {{ title }}",
+    "link_to_article": "Makale: {{ title }}",
+    "link_to_policy": "Politika: {{ title }}",
+    "link_to_home": "Ana sayfa",
+    "link_to_catalog": "Tüm ürünler",
+    "link_to_collections": "Tüm koleksiyonlar",
+    "link_to_collection": "Koleksiyon: {{ title }}"
   },
   "actions": {
     "add_to_cart": "Sepete ekle",
@@ -318,12 +289,31 @@
     "view_cart": "Sepeti görüntüle",
     "your_cart": "Sepetiniz",
     "items_added_to_cart": {
-      "one": "1 ürün sepete eklendi",
+      "one": "Sepete {{ count }} ürün eklendi",
       "other": "{{ count }} ürün sepete eklendi"
     },
     "item_count_cutoff": "{{ count }} adetten fazla ürün",
     "quick_order_list": "Hızlı sipariş listesi",
-    "product_disclosures": "Ürün bildirimleri"
+    "product_disclosures": "Ürün bildirimleri",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Gümrük vergileri ve vergiler dâhildir. İndirimler, ücretler ve <a href=\"{{ link }}\">kargo</a> ödeme adımında hesaplanır.",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Gümrük vergileri ve vergiler dâhildir. Ücretler ve kargo ödeme adımında hesaplanır.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_with_fees": "Gümrük vergileri ve vergiler dâhildir. İndirimler, ücretler ve kargo ödeme adımında hesaplanır.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts_with_fees": "Gümrük vergileri ve vergiler dâhildir. Ücretler ve kargo ödeme adımında hesaplanır.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Gümrük vergileri dâhildir. Vergiler, indirimler, ücretler ve <a href=\"{{ link }}\">kargo</a> ödeme adımında hesaplanır.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Gümrük vergileri dâhildir. Ücretler ve kargo ödeme adımında hesaplanır.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Gümrük vergileri dâhildir. Vergiler, indirimler, ücretler ve kargo ödeme adımında hesaplanır.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Gümrük vergileri dâhildir. Ücretler ve kargo ödeme adımında hesaplanır.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Vergiler, indirimler, ücretler ve <a href=\"{{ link }}\">kargo</a> ödeme adımında hesaplanır.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Vergiler, ücretler ve <a href=\"{{ link }}\">kargo</a> ödeme adımında hesaplanır.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Vergiler, indirimler, ücretler ve kargo ödeme adımında hesaplanır.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Vergiler, ücretler ve kargo ödeme adımında hesaplanır.",
+    "taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Vergiler dâhildir. İndirimler, ücretler ve <a href=\"{{ link }}\">kargo</a> ödeme adımında hesaplanır.",
+    "taxes_included_shipping_at_checkout_without_policy_with_fees": "Vergiler dâhildir. İndirimler, ücretler ve kargo ödeme adımında hesaplanır.",
+    "in_store_available": "Mağazada stokta",
+    "in_store_also_available": "Ayrıca mağazada da satılmaktadır, buradan bizzat satın alabilirsiniz.",
+    "in_store_only": "Bu mağazadan bizzat satın alın. Burada teslim alım sunulmamaktadır.",
+    "in_store_available_at_html": "<b>{{ location }}</b> konumunda stokta",
+    "items_added_to_cart_single": "1 ürün sepete eklendi"
   },
   "gift_cards": {
     "issued": {
@@ -334,19 +324,10 @@
       "add_to_apple_wallet": "Apple Wallet'a ekle",
       "qr_image_alt": "QR kodu: Hediye kartını kullanmak için tarayın",
       "copy_code": "Hediye kartı kodunu kopyala",
-      "expiration_date": "Sona erme tarihi: {{ expires_on }}",
       "copy_code_success": "Kod başarıyla kopyalandı",
-      "expired": "Son kullanma tarihi dolmuş"
+      "expired": "Son kullanma tarihi dolmuş",
+      "expiration_date_html": "Son kullanma tarihi: <bdi>{{ expires_on }}</bdi>"
     }
-  },
-  "collection_hero": {
-    "breadcrumb_label": "Collection breadcrumb",
-    "home": "Home",
-    "gemstones": "Gemstones",
-    "trust_points_label": "Collection assurances",
-    "trust_natural": "Natural Gemstones",
-    "trust_certified": "Certified Quality",
-    "trust_shipping": "Worldwide Shipping"
   },
   "blogs": {
     "article": {
@@ -383,27 +364,6 @@
     "blog_post_description": "Blog gönderinizin içeriğinden bir alıntı"
   },
   "products": {
-    "gemstone": {
-      "quick_specs": "Gemstone quick specifications",
-      "shape": "Shape",
-      "color": "Color",
-      "carat_weight": "Carat weight",
-      "specifications": "Specifications",
-      "stone_type": "Stone type",
-      "group": "Group",
-      "weight": "Weight",
-      "dimensions": "Dimensions",
-      "shape_cut": "Shape / Cut",
-      "origin_treatment": "Origin & treatment",
-      "origin": "Origin",
-      "treatment": "Treatment",
-      "certification": "Certification",
-      "certification_status": "Certification status",
-      "laboratory": "Laboratory",
-      "certificate_number": "Certificate number",
-      "certificate_file": "Certificate file",
-      "view_certificate": "View certificate"
-    },
     "product": {
       "add_to_cart": "Sepete ekle",
       "adding_to_cart": "Ekleniyor...",

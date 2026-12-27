@@ -8,17 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "account_sheet": {
-    "name": "کسٹمر اکاؤنٹ کارڈ",
-    "enable": "ہاتھی دانت اور سنہری رنگ کا اکاؤنٹ کارڈ استعمال کریں",
-    "button_background": "بٹن کا پس منظر",
-    "button_text": "بٹن کا متن",
-    "serif_heading": "کلاسیکی سیرف عنوانات استعمال کریں"
-  },
-  "gemstone_search": {
-    "banner_image": "Search banner image",
-    "accent_color": "Search accent color"
-  },
   "categories": {
     "banners": "بینر",
     "basic": "بنیادی",
@@ -252,7 +241,9 @@
     "video_autoplay": "ویڈیو ڈیفالٹ کے طور پر میوٹ ہوں گی",
     "video_external": "کوئی YouTube یا Vimeo کا URL استعمال کریں",
     "pills_usage": "لاگو کردہ فلٹر، ڈسکاؤنٹ کوڈ، اور تلاش کی تجاویز کے لیے استعمال ہوتا ہے",
-    "media_type_info": "خصوصیات آپ کے مینو کے لنک سے پُر کی گئی ہیں"
+    "media_type_info": "خصوصیات آپ کے مینو کے لنک سے پُر کی گئی ہیں",
+    "shop_pay_payment_options": "دستیاب ہونے پر Shop Pay قسطیں اور HSA/FSA کے بیج دکھاتا ہے۔",
+    "show_physical_stores_help": "ایسی لوکیشن کو بھی فہرست میں شامل کریں جو فزیکل اسٹور فرنٹ کے طور پر نشان زد ہیں اور جہاں پروڈکٹ اسٹاک میں موجود ہے، چاہے وہ پک اپ کی سہولت فراہم نہ کرتی ہوں۔"
   },
   "names": {
     "column": "کالم",
@@ -286,7 +277,6 @@
     "collection_card": "کلیکشن کارڈ",
     "collection_card_image": "تصویر",
     "collection_container": "کلیکشن",
-    "collection_hero": "Collection hero",
     "collection_image": "کلیکشن کی تصویر",
     "collection_info": "کلیکشن کی معلومات",
     "collection_list": "کلیکشن کی فہرست",
@@ -478,6 +468,12 @@
     "dairy_free": "ڈیری فری",
     "default": "ڈیفالٹ",
     "diamond": "ڈائمنڈ",
+    "direction_bottom_start": "نیچے شروع",
+    "direction_center": "درمیان",
+    "direction_end": "آخر",
+    "direction_start": "شروع",
+    "direction_top_end": "اوپر آخر",
+    "direction_top_start": "اوپر شروع",
     "dissolve": "ڈزالو",
     "dots": "نقطے",
     "dotted": "نقطے دار",
@@ -594,6 +590,7 @@
     "perfume": "پرفیوم",
     "pill": "پل",
     "pills": "پل",
+    "pinterest": "Pinterest",
     "pixel": "پکسل",
     "plane": "جہاز",
     "plant": "پودا",
@@ -639,9 +636,11 @@
     "social_facebook": "سوشل: Facebook",
     "social_instagram": "سوشل: Instagram",
     "social_linkedin": "سوشل: LinkedIn",
+    "social_pinterest": "سوشل: Pinterest",
     "social_snapchat": "سوشل: Snapchat",
     "social_spotify": "سوشل: Spotify",
     "social_threads": "سوشل: Threads",
+    "social_tiktok": "سوشل: TikTok",
     "social_tumblr": "سوشل: Tumblr",
     "social_twitter": "سوشل: X (Twitter)",
     "social_whatsapp": "سوشل: WhatsApp",
@@ -667,6 +666,7 @@
     "threads": "Threads",
     "thumbnails": "تھمب نیل",
     "tight": "تنگ",
+    "tiktok": "TikTok",
     "top": "اوپر",
     "top_left": "اوپر بائیں",
     "top_right": "اوپر دائیں",
@@ -852,7 +852,6 @@
     "inventory_threshold": "کم اسٹاک کی حد",
     "inverse": "معکوس",
     "inverse_logo": "معکوس لوگو",
-    "installments": "اقساط",
     "integrated_button": "مربوط بٹن",
     "items_to_show": "دکھائے جانے والے آئٹم",
     "label": "لیبل",
@@ -1103,7 +1102,9 @@
     "top_row_text": "اوپری قطار کا متن",
     "bottom_row_background": "نچلی قطار کا پس منظر",
     "bottom_row_text": "نچلی قطار کا متن",
-    "tablet_aspect_ratio": "ٹیبلٹ پر تصویر کا تناسب"
+    "customer_account_menu": "کسٹمر اکاؤنٹ مینو",
+    "shop_pay_payment_options": "Shop Pay ادائیگی کے اختیارات دکھائیں",
+    "show_physical_stores": "فزیکل اسٹور دکھائیں"
   },
   "text_defaults": {
     "accordion_heading": "ایکارڈین کی سرخی",

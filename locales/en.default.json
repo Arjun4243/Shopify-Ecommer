@@ -8,49 +8,6 @@
  * ------------------------------------------------------------
  */
 {
-  "catalog_price": {
-    "up_to": "Up to"
-  },
-  "customer_profile": {
-    "description": "Your personal details and saved addresses, all in one place.",
-    "personal_details": "Personal details",
-    "edit_profile": "Edit profile",
-    "addresses": "Addresses",
-    "manage_addresses": "Manage addresses",
-    "no_address": "You have not added an address yet.",
-    "sign_in_heading": "Welcome to your account",
-    "sign_in_message": "Sign in to view your personal details and saved addresses."
-  },
-  "gemstone_search": {
-    "breadcrumb": "Breadcrumb",
-    "home": "Home",
-    "heading": "Search results for",
-    "summary": "Showing {{ count }} results related to “{{ terms }}”",
-    "result_count": "Showing {{ count }} results",
-    "count": "{{ count }} products found",
-    "filters": "Filter results",
-    "availability": "Availability",
-    "type": "Gemstone type",
-    "weight": "Carat weight",
-    "shape": "Shape",
-    "color": "Color",
-    "price": "Price range",
-    "min_price": "Minimum price",
-    "max_price": "Maximum price",
-    "sort": "Sort by:",
-    "relevance": "Relevance",
-    "price_ascending": "Price: low to high",
-    "price_descending": "Price: high to low",
-    "title_ascending": "Name: A to Z",
-    "title_descending": "Name: Z to A",
-    "grid_view": "Grid view",
-    "list_view": "List view",
-    "in_stock": "In stock",
-    "out_of_stock": "Out of stock",
-    "carat_unit": "ct",
-    "empty": "No products match your search and filters.",
-    "page_filters": "Filters apply to products on this page. Use pagination to browse more search results."
-  },
   "accessibility": {
     "account": "Account",
     "active_filters": "Active filters:",
@@ -77,6 +34,7 @@
     "inventory_status": "Inventory status",
     "localization_region_and_language": "Region and language selector",
     "menu": "Menu",
+    // This is the label for the header navigation menu when using screen readers, it will read "Primary navigation"
     "header_navigation_label": "Primary",
     "nested_product": "{{ product_title }} for {{ parent_title }}",
     "new_window": "Opens in a new window.",
@@ -103,50 +61,71 @@
     "slideshow_play": "Play slideshow",
     "slideshow_previous": "Previous slide",
     "unit_price": "Unit price",
-    "wishlist": "Wishlist",
     "find_country": "Find country",
     "view_disclosure_information_for_product": "View disclosure information for {{ product_title }}",
     "view_pricing_info": "View pricing information",
     "price_filter_low": "Low price",
-    "price_filter_high": "High price"
+    "price_filter_high": "High price",
+    // Screen reader name for a link to a store resource. {{ title }} is the title of the product, collection, page, blog, article, or policy
+    "link_to_product": "Product: {{ title }}",
+    "link_to_collection": "Collection: {{ title }}",
+    "link_to_page": "Page: {{ title }}",
+    "link_to_blog": "Blog: {{ title }}",
+    "link_to_article": "Article: {{ title }}",
+    "link_to_policy": "Policy: {{ title }}",
+    // Screen reader names for links to the home page, the page that lists all products (/collections/all), and the page that lists all collections (/collections)
+    "link_to_home": "Home",
+    "link_to_catalog": "All products",
+    "link_to_collections": "All collections"
   },
   "actions": {
+    // Quick add button on product cards, shortened version of add to cart
     "add": "Add",
     "add_to_cart": "Add to cart",
+    // Success message shown after adding item to cart
     "added": "Added",
+    // Button to apply discount code to cart
     "apply": "Apply",
     "back": "Back",
     "back_to": "Back to {{ title }}",
     "back_to_main_menu": "Back to main menu",
     "choose": "Choose",
+    // Button to reset current selection or input
     "clear": "Clear",
+    // Button to remove all applied product filters
     "clear_all": "Clear all",
     "close": "Close",
     "open": "Open",
+    // Continue shopping link on the cart page which takes the user back to a collection page
     "continue_shopping": "Continue shopping",
     "enter_password": "Enter password",
     "log_in_html": "Have an account? <a href=\"{{ link }}\">Log in</a> to check out faster.",
     "log_in": "Sign in",
     "log_out": "Log out",
     "open_image_in_full_screen": "Open image in full screen",
+    // Button to remove applied filters from search/collection results
     "remove": "Remove",
     "remove_discount": "Remove discount {{ code }}",
+    // Button to expand hidden product variant options
     "show_all_options": "Show all options",
     "see_items": {
       "one": "See {{ count }} item",
+      // Button to view filtered product results and close filter dialog
       "other": "See {{ count }} items"
     },
     "show_filters": "Filter",
     "show_less": "Show less",
     "show_more": "Show more",
     "sign_in_options": "Other sign in options",
+    // AR button to view 3D product model in physical space
     "view_in_your_space": "View in your space",
+    // Button to view complete collection/product list
     "view_all": "View all",
     "more": "More",
-    "more_items": "More links",
     "zoom": "Zoom",
     "zoom_media": "Zoom media {{ index }}",
     "close_dialog": "Close dialog",
+    // Button to clear search filter and restore default view
     "reset": "Reset",
     "enter_using_password": "Enter using password",
     "sign_up": "Sign up",
@@ -174,42 +153,13 @@
     "payment_methods": "Payment methods",
     "slider_label": "Slider"
   },
-  "collection_hero": {
-    "breadcrumb_label": "Collection breadcrumb",
-    "home": "Home",
-    "gemstones": "Gemstones",
-    "trust_points_label": "Collection assurances",
-    "trust_natural": "Natural Gemstones",
-    "trust_certified": "Certified Quality",
-    "trust_shipping": "Worldwide Shipping"
-  },
   "blogs": {
-    "gemstone": {
-      "title": "Learn Gemstones",
-      "intro": "Find out gemstones benefits, how to use, jewellery ideas & much more",
-      "search_label": "Search articles",
-      "search_placeholder": "Search articles, gemstones, jewellery ideas...",
-      "search_button": "Search",
-      "topics": "Topics",
-      "all_articles": "All articles",
-      "read_more": "Read More",
-      "empty_search": "No articles match your search."
-    },
     "article": {
       "comments_heading": {
         "one": "{{ count }} comment",
         "other": "{{ count }} comments"
       },
-      "comment_author_separator": "•",
-      "table_of_contents": "Table of Contents",
-      "related_articles": "Related Articles",
-      "load_more": "More Articles",
-      "promo_eyebrow": "Explore Our",
-      "promo_title": "Gemstone Collection",
-      "promo_button": "Shop Gemstones",
-      "toc_promo_eyebrow": "Explore",
-      "toc_promo_title": "Rare Gemstones",
-      "toc_promo_button": "View All"
+      "comment_author_separator": "•"
     },
     "comment_form": {
       "email": "Email",
@@ -244,14 +194,22 @@
     "discounts": "Discounts",
     "duties_and_taxes_included": "Duties and taxes included.",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Duties and taxes included. Discounts and <a href=\"{{ link }}\">shipping</a> calculated at checkout.",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Duties and taxes included. Discounts, fees and <a href=\"{{ link }}\">shipping</a> calculated at checkout.",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_html": "Duties and taxes included. Shipping is calculated at checkout.",
+    "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Duties and taxes included. Fees and shipping calculated at checkout.",
     "duties_and_taxes_included_shipping_at_checkout_without_policy": "Duties and taxes included. Discounts and shipping calculated at checkout.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_with_fees": "Duties and taxes included. Discounts, fees and shipping calculated at checkout.",
     "duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts": "Duties and taxes included. Shipping is calculated at checkout.",
+    "duties_and_taxes_included_shipping_at_checkout_without_policy_without_discounts_with_fees": "Duties and taxes included. Fees and shipping calculated at checkout.",
     "duties_included": "Duties included.",
     "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_html": "Duties included. Taxes, discounts and <a href=\"{{ link }}\">shipping</a> calculated at checkout.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Duties included. Taxes, discounts, fees and <a href=\"{{ link }}\">shipping</a> calculated at checkout.",
     "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_html": "Duties included. Shipping is calculated at checkout.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Duties included. Fees and shipping calculated at checkout.",
     "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy": "Duties included. Taxes, discounts and shipping calculated at checkout.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Duties included. Taxes, discounts, fees and shipping calculated at checkout.",
     "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts": "Duties included. Shipping is calculated at checkout.",
+    "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Duties included. Fees and shipping calculated at checkout.",
     "featured_products": "Featured products",
     "filters": "Filters",
     "grid_view": {
@@ -288,6 +246,10 @@
     "pickup_available_in": "Pickup available, {{ pickup_time }}",
     "pickup_not_available": "Pickup currently not available",
     "pickup_ready_in": "{{ pickup_time }}",
+    "in_store_available_at_html": "In stock at <b>{{ location }}</b>",
+    "in_store_available": "In stock in store",
+    "in_store_only": "Buy in person at this store. Pickup isn't offered here.",
+    "in_store_also_available": "Also sold in store — you can buy this here in person",
     "powered_by": "This shop will be powered by",
     "price": "Price",
     "price_compare_at": "Compare at price",
@@ -322,6 +284,7 @@
     "search_results_no_results_check_spelling": "No results found for \"{{ terms }}\". Check the spelling or use a different word or phrase.",
     "search_results_resource_articles": "Blog posts",
     "search_results_resource_collections": "Collections",
+    // Section heading for Shopify store pages in search results
     "search_results_resource_pages": "Pages",
     "search_results_resource_products": "Products",
     "search_results_resource_products_count": {
@@ -335,26 +298,36 @@
     "view_cart": "View cart",
     "your_cart": "Your cart",
     "items_added_to_cart": {
-      "one": "1 item added to cart",
+      "one": "{{ count }} item added to cart",
       "other": "{{ count }} items added to cart"
     },
+    "items_added_to_cart_single": "1 item added to cart",
+    // Button to go from search preview to full search results page
     "search_results_view_all": "View all",
     "search_results_view_all_button": "View all",
+    // Label for customer's note to seller during checkout
     "seller_note": "Special instructions",
     "shipping_policy": "Shipping calculated at checkout.",
     "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
     "store_owner_link_html": "Are you the store owner? <a href=\"{{ link }}\">Log in here</a>",
     "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Taxes, discounts and <a href=\"{{ link }}\">shipping</a> calculated at checkout.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_with_fees_html": "Taxes, discounts, fees and <a href=\"{{ link }}\">shipping</a> calculated at checkout.",
     "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_html": "Taxes and <a href=\"{{ link }}\">shipping</a> calculated at checkout.",
+    "taxes_at_checkout_shipping_at_checkout_with_policy_without_discounts_with_fees_html": "Taxes, fees and <a href=\"{{ link }}\">shipping</a> calculated at checkout.",
     "taxes_at_checkout_shipping_at_checkout_without_policy": "Taxes, discounts and shipping calculated at checkout.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_with_fees": "Taxes, discounts, fees and shipping calculated at checkout.",
     "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts": "Taxes and shipping calculated at checkout.",
+    "taxes_at_checkout_shipping_at_checkout_without_policy_without_discounts_with_fees": "Taxes, fees and shipping calculated at checkout.",
     "taxes_included": "Taxes included.",
     "taxes_included_shipping_at_checkout_with_policy_html": "Taxes included. Discounts and <a href=\"{{ link }}\">shipping</a> calculated at checkout.",
+    "taxes_included_shipping_at_checkout_with_policy_with_fees_html": "Taxes included. Discounts, fees and <a href=\"{{ link }}\">shipping</a> calculated at checkout.",
     "taxes_included_shipping_at_checkout_with_policy_without_discounts_html": "Taxes included. Shipping is calculated at checkout.",
     "taxes_included_shipping_at_checkout_without_policy": "Taxes included. Discounts and shipping calculated at checkout.",
+    "taxes_included_shipping_at_checkout_without_policy_with_fees": "Taxes included. Discounts, fees and shipping calculated at checkout.",
     "taxes_included_shipping_at_checkout_without_policy_without_discounts": "Taxes included. Shipping is calculated at checkout.",
     "unavailable": "Unavailable",
     "use_fewer_filters_html": "Try using fewer filters, or <a class=\"{{ class }}\" href=\"{{ link }}\">clear all filters</a>.",
+    // Link or button to expand additional information
     "view_more_details": "View more details",
     "volume_pricing_available": "Volume pricing available",
     "volume_pricing": "Volume pricing",
@@ -367,6 +340,7 @@
     "product_count": "Product count",
     "errors": "Errors",
     "wrong_password": "Wrong password",
+    // Legend text for gift card delivery options
     "recipient_form_send_to": "Send to",
     "recipient_form_email_label": "Recipient’s email",
     "recipient_form_email_label_my_email": "My email",
@@ -382,6 +356,7 @@
     "product_custom_property_character_count": "{{ used_chars }}/{{ max_chars }} characters used"
   },
   "fields": {
+    // Separates min and max values in price range filter
     "separator": "to"
   },
   "gift_cards": {
@@ -393,7 +368,7 @@
       "add_to_apple_wallet": "Add to Apple Wallet",
       "qr_image_alt": "QR code — scan to redeem gift card",
       "copy_code": "Copy gift card code",
-      "expiration_date": "Expires {{ expires_on }}",
+      "expiration_date_html": "Expires <bdi>{{ expires_on }}</bdi>",
       "copy_code_success": "Code copied successfully",
       "expired": "Expired"
     }
@@ -409,93 +384,7 @@
     "blog_post_date": "Date",
     "blog_post_description": "An excerpt of your blog post's content"
   },
-  "sections": {
-    "gemstone_editorial_home": {
-      "origins_label": "Explore gemstone origins",
-      "email_label": "Email address",
-      "email_placeholder": "Enter your email address",
-      "newsletter_success": "Thanks for subscribing."
-    }
-  },
   "products": {
-    "gemstone": {
-      "quick_specs": "Gemstone quick specifications",
-      "spec_panel_label": "Gemstone specifications and product details",
-      "product_information_tabs": "Product information tabs",
-      "description_tab": "Description",
-      "description_empty": "Product details will be updated soon.",
-      "additional_information_tab": "Additional information",
-      "reviews_tab": "Reviews",
-      "write_review": "Write a review",
-      "reviews_note": "Customer reviews and ratings for this gemstone will appear here.",
-      "shipping_returns_tab": "Shipping & returns",
-      "sku": "SKU",
-      "sku_not_available": "N/A",
-      "shape": "Shape",
-      "cut": "Cut",
-      "color": "Color",
-      "carat_weight": "Carat weight",
-      "specifications": "Specifications",
-      "stone_type": "Stone type",
-      "group": "Group",
-      "weight": "Weight",
-      "dimensions": "Dimensions",
-      "shape_cut": "Shape / Cut",
-      "origin_treatment": "Origin & treatment",
-      "origin": "Origin",
-      "treatment": "Treatment",
-      "certification": "Certification",
-      "certification_status": "Certification status",
-      "laboratory": "Laboratory",
-      "certificate_number": "Certificate number",
-      "certificate": "Certificate",
-      "certificate_file": "Certificate file",
-      "view_certificate": "View certificate",
-      "gemstone_specifications": "Gemstone Specifications",
-      "weight_carats": "Weight (Carats)",
-      "assurance_badges": "Gemstone assurance badges",
-      "unheated_natural": "Unheated & natural",
-      "certified_natural": "Certified natural",
-      "trusted_collectors": "Trusted by collectors",
-      "worldwide_shipping": "Worldwide shipping",
-      "people_viewing": "{{ count }} people are viewing this right now",
-      "highlights": "Highlights",
-      "highlight_rare": "Rare natural star effect",
-      "highlight_natural": "100% natural gemstone",
-      "highlight_transparency": "Excellent color and transparency",
-      "highlight_collection": "Ideal for fine jewelry or collection",
-      "highlight_quality": "Trusted quality from Orelle Gemstones and Jewellery LLC, Dubai",
-      "price_per_carat": "Price per carat",
-      "price_value": "Price & Value",
-      "price_value_note": "Excellent value for a natural, untreated star ruby with strong asterism and high demand in the market.",
-      "purchase_tools": "Product purchase tools",
-      "wishlist": "Wishlist",
-      "add_to_wishlist": "Add to wishlist",
-      "added_to_wishlist": "Added to wishlist",
-      "wishlist_empty": "Your wishlist is empty.",
-      "wishlist_title": "My Wishlist",
-      "wishlist_saved_favourites": "Your saved favourites",
-      "wishlist_intro": "Keep track of the gemstones and jewellery you love.",
-      "wishlist_count": {
-        "one": "1 item in your wishlist",
-        "other": "{{ count }} items in your wishlist"
-      },
-      "share_wishlist": "Share Wishlist",
-      "wishlist_empty_title": "Your wishlist is empty",
-      "wishlist_empty_body": "Save your favourite gemstones and jewellery to view them here.",
-      "remove_from_wishlist": "Remove {{ product }} from wishlist",
-      "view_product": "View product",
-      "ask_question": "Ask a question",
-      "share": "Share",
-      "whatsapp_message": "Hello, I want to enquire about {{ product }}: {{ url }}",
-      "enquire_whatsapp": "Enquire on WhatsApp",
-      "chat_with_team": "Chat with our team about this gemstone",
-      "policy_badges": "Store policy badges",
-      "return_policy": "15 days return policy",
-      "secure_payment": "Secure payments",
-      "worldwide_delivery": "Worldwide delivery",
-      "genuine_gemstones": "100% genuine gemstones"
-    },
     "product": {
       "add_to_cart": "Add to cart",
       "adding_to_cart": "Adding...",

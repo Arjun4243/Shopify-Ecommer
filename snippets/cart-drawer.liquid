@@ -42,8 +42,8 @@
 
   <theme-drawer
     id="cart-drawer"
-    data-overlay
     data-skip-node-update
+    close-on-outside-click
   >
     <dialog
       ref="panel"
@@ -163,7 +163,6 @@
     background-color: var(--color-background);
     flex-grow: 1;
     overflow-y: auto;
-    margin-top:13px;
   }
 
   .cart-drawer__items {
